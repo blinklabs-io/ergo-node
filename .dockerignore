@@ -1,4 +1,5 @@
 # .git stays in the build context: the Makefile reads the version from it.
+.env
 .github/
 .worktrees/
 Dockerfile

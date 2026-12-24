@@ -16,9 +16,13 @@ package main
 
 import (
 	"bytes"
+	"encoding/json"
+	"os"
+	"path/filepath"
 	"testing"
 
 	"github.com/blinklabs-io/ergo-node/internal/version"
+	"github.com/blinklabs-io/ergo-node/params"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
@@ -43,4 +47,34 @@ func TestUnknownCommandFails(t *testing.T) {
 	cmd := rootCommand()
 	cmd.SetArgs([]string{"no-such-command"})
 	require.Error(t, cmd.Execute())
+}
+
+func TestFlagsOverrideConfigFile(t *testing.T) {
+	t.Parallel()
+	path := filepath.Join(t.TempDir(), "config.yaml")
+	require.NoError(t, os.WriteFile(
+		path,
+		[]byte("network: testnet\ndataDir: from-file\n"),
+		0o600,
+	))
+	var out bytes.Buffer
+	cmd := rootCommand()
+	cmd.SetErr(&out)
+	cmd.SetArgs([]string{"--config", path, "--network", "devnet"})
+	require.ErrorIs(t, cmd.Execute(), errNoServices)
+
+	var line map[string]any
+	require.NoError(t, json.Unmarshal(out.Bytes(), &line))
+	assert.Equal(t, "devnet", line["network"])
+	assert.Equal(t, "from-file", line["dataDir"])
+}
+
+func TestInvalidConfigurationStopsStartup(t *testing.T) {
+	t.Parallel()
+	var out bytes.Buffer
+	cmd := rootCommand()
+	cmd.SetErr(&out)
+	cmd.SetArgs([]string{"--network", "nope"})
+	require.ErrorIs(t, cmd.Execute(), params.ErrUnknownNetwork)
+	assert.Empty(t, out.String())
 }

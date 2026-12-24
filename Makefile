@@ -1,8 +1,8 @@
 # Determine root directory
 ROOT_DIR=$(shell dirname $(realpath $(firstword $(MAKEFILE_LIST))))
 
-# Gather all .go files for use in dependencies below. Exclude local git
-# worktrees so sibling checkouts do not affect formatting or rebuild inputs.
+# Gather all .go files for formatting. Exclude local git
+# worktrees so sibling checkouts do not affect formatting.
 GO_FILES=$(shell find $(ROOT_DIR) -path '$(ROOT_DIR)/.worktrees' -prune -o -name '*.go' -print)
 
 # Gather list of expected binaries
@@ -17,7 +17,9 @@ GOMODULE=$(shell grep ^module $(ROOT_DIR)/go.mod | awk '{ print $$2 }')
 # Set version strings based on git tag and current ref
 GO_LDFLAGS=-ldflags "-s -w -X '$(GOMODULE)/internal/version.Version=$(shell git describe --tags --exact-match 2>/dev/null)' -X '$(GOMODULE)/internal/version.CommitHash=$(shell git rev-parse --short HEAD 2>/dev/null)'"
 
-.PHONY: all build mod-tidy clean format golines lint test
+# Binaries are phony so that a new tag or commit restamps the version. The Go
+# build cache keeps an unchanged rebuild cheap.
+.PHONY: all build mod-tidy clean format golines lint test fixtures $(BINARY_OUTPUTS)
 
 all: format build
 
@@ -42,9 +44,18 @@ lint:
 test:
 	go test -v -race ./...
 
+# Rewrite the values extracted from the reference node and show what changed.
+# Needs Docker. The file is replaced only when extraction succeeds.
+ORACLE_IMAGE ?= ergo-node-oracle
+REFERENCE_PARAMS = params/testdata/reference.json
+fixtures:
+	docker build -q -t $(ORACLE_IMAGE) conformance/oracle
+	docker run --rm $(ORACLE_IMAGE) NetworkParams > $(REFERENCE_PARAMS).tmp
+	mv $(REFERENCE_PARAMS).tmp $(REFERENCE_PARAMS)
+	git diff --stat -- $(REFERENCE_PARAMS)
+
 # Build our program binaries
-# Depends on GO_FILES to determine when rebuild is needed
-$(BINARY_OUTPUTS): $(GO_FILES) go.mod go.sum
+$(BINARY_OUTPUTS):
 	CGO_ENABLED=0 \
 	go build -trimpath \
 		$(GO_LDFLAGS) \

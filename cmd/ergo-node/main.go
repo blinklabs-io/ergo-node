@@ -16,14 +16,19 @@
 package main
 
 import (
+	"errors"
 	"fmt"
 	"os"
 
+	"github.com/blinklabs-io/ergo-node/internal/config"
+	"github.com/blinklabs-io/ergo-node/internal/logging"
 	"github.com/blinklabs-io/ergo-node/internal/version"
 	"github.com/spf13/cobra"
 )
 
 const programName = "ergo-node"
+
+var errNoServices = errors.New("this build has no node services to run")
 
 func main() {
 	if err := rootCommand().Execute(); err != nil {
@@ -32,17 +37,67 @@ func main() {
 	}
 }
 
+// flags holds the command-line settings. Only flags given on the command line
+// override the configuration.
+type flags struct {
+	configFile string
+	network    string
+	dataDir    string
+	logLevel   string
+	logFormat  string
+}
+
 func rootCommand() *cobra.Command {
+	var f flags
 	cmd := &cobra.Command{
 		Use:           programName,
 		Short:         "Full node for the Ergo blockchain",
 		Version:       version.String(),
 		SilenceErrors: true,
 		SilenceUsage:  true,
+		RunE: func(cmd *cobra.Command, _ []string) error {
+			return run(cmd, f)
+		},
 	}
+	defaults := config.Default()
+	fs := cmd.Flags()
+	fs.StringVar(&f.configFile, "config", "", "path to the configuration file")
+	fs.StringVar(&f.network, "network", defaults.Network, "mainnet, testnet or devnet")
+	fs.StringVar(&f.dataDir, "data-dir", defaults.DataDir, "directory for chain data")
+	fs.StringVar(&f.logLevel, "log-level", defaults.Logging.Level, "debug, info, warn or error")
+	fs.StringVar(&f.logFormat, "log-format", defaults.Logging.Format, "json or text")
 	cmd.SetVersionTemplate(programName + " {{.Version}}\n")
 	cmd.AddCommand(versionCommand())
 	return cmd
+}
+
+func run(cmd *cobra.Command, f flags) error {
+	cfg, err := config.Load(f.configFile, func(c *config.Config) {
+		for name, set := range map[string]func(){
+			"network":    func() { c.Network = f.network },
+			"data-dir":   func() { c.DataDir = f.dataDir },
+			"log-level":  func() { c.Logging.Level = f.logLevel },
+			"log-format": func() { c.Logging.Format = f.logFormat },
+		} {
+			if cmd.Flags().Changed(name) {
+				set()
+			}
+		}
+	})
+	if err != nil {
+		return err
+	}
+	log, err := logging.New(cmd.ErrOrStderr(), cfg.Logging)
+	if err != nil {
+		return err
+	}
+	log.Info(
+		"configuration loaded",
+		"version", version.String(),
+		"network", cfg.Network,
+		"dataDir", cfg.DataDir,
+	)
+	return errNoServices
 }
 
 func versionCommand() *cobra.Command {

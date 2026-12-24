@@ -6,7 +6,8 @@ implemented; the table fixes where each responsibility belongs.
 
 | Layer | Package | Responsibility |
 |---|---|---|
-| Foundation | `codec` | Variable-length integers, bounded readers and writers |
+| Foundation | `params` | Consensus and network parameters of each network |
+| | `codec` | Variable-length integers, bounded readers and writers |
 | | `crypto` | Hashes, Merkle trees, group elements, Autolykos proof of work |
 | | `avltree` | Authenticated AVL+ tree, its proofs and digests |
 | Scripts | `sigma` | Types, values, ErgoTree, evaluation, costs, sigma protocols |
@@ -20,7 +21,8 @@ implemented; the table fixes where each responsibility belongs.
 | | `index` | Optional address, token and transaction index |
 | | `mining` | Block candidates |
 | | `api` | REST API |
-| Program | `internal/config` | Network parameters and node configuration |
+| Program | `internal/config` | Node configuration |
+| | `internal/logging` | Structured logger |
 | | `internal/version` | Build version |
 | | `cmd/ergo-node` | Command line and component lifecycle |
 
@@ -35,6 +37,12 @@ implemented; the table fixes where each responsibility belongs.
 - `network` and `api` do not import each other.
 - Network parameters are passed in as values. Packages other than the command
   do not read configuration.
+
+## Reference values
+
+`conformance/oracle` runs the reference node's own classes from its release
+image. `make fixtures` writes what it prints to `testdata` directories, and the
+Go tests compare against those files without needing Docker or a JVM.
 
 ## State changes
 
