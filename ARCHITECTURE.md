@@ -1,7 +1,8 @@
 # Architecture
 
-ergo-node is one Go module. Packages form layers, and a package imports only
-from layers above it in the table below. Packages are added as they are
+ergo-node is one Go module. Packages form layers. A package may import packages
+from the layers above its own in the table below, and packages listed before it
+in its own layer, never ones listed after it. Packages are added as they are
 implemented; the table fixes where each responsibility belongs.
 
 | Layer | Package | Responsibility |
@@ -21,9 +22,9 @@ implemented; the table fixes where each responsibility belongs.
 | | `index` | Optional address, token and transaction index |
 | | `mining` | Block candidates |
 | | `api` | REST API |
-| Program | `internal/config` | Node configuration |
+| Program | `internal/version` | Build version |
+| | `internal/config` | Node configuration |
 | | `internal/logging` | Structured logger |
-| | `internal/version` | Build version |
 | | `cmd/ergo-node` | Command line and component lifecycle |
 
 ## Dependency rules
@@ -35,7 +36,7 @@ implemented; the table fixes where each responsibility belongs.
 - `consensus` decides whether data is valid. `state` and `chain` ask it before
   applying anything and contain no validation rules of their own.
 - `network` and `api` do not import each other.
-- Network parameters are passed in as values. Packages other than the command
+- Network parameters are passed in as values. Packages outside the program layer
   do not read configuration.
 
 ## Reference values
