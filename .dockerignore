@@ -1,0 +1,5 @@
+# .git stays in the build context: the Makefile reads the version from it.
+.github/
+.worktrees/
+Dockerfile
+ergo-node
