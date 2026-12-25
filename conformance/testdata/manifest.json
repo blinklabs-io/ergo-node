@@ -23,7 +23,7 @@
     {
       "name": "transactions.responses.jsonl",
       "command": "docker run --rm -i ergo-node-oracle < transactions.requests.jsonl",
-      "sha256": "b7c8f233d2abcbffbbafbc79b2750a24d5517f648fff9f522d5d5677921be330",
+      "sha256": "4d415adb0d6b94d42087397fa610a6d6d8a741a8316c36db24e595da12c5fa66",
       "requestsSha256": "0ec0ed417f41d4919226fb679d1e9e53fff4fda55b1afeb97ffbb2c89e78d3bd"
     }
   ]

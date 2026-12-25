@@ -34,7 +34,7 @@ explains a rejection and is not something to match.
 |---|---|---|
 | `params` | | Chain and network settings of every network |
 | `parse` | `type`, `bytes`, `scriptVersion` for `ergoTree` and `value` | The object serialized again, its `id` where it has one, and how many bytes were left unread |
-| `script` | A spend and `input`, the index to evaluate | Reduced proposition, whether the proof verifies, and cost before and after proof verification |
+| `script` | A spend and `input`, the index to evaluate | Whether the input verifies and its total cost, and the reduced proposition with the cost of reduction where the script can be reduced |
 | `transaction` | A spend | Validation cost, and the binary form of everything in the request |
 | `blocks` | `network`, `blocks` from height 1 | State digest and cost after each block, up to the first rejected one |
 

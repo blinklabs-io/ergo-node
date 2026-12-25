@@ -152,14 +152,16 @@ object Oracle extends ApiCodecs {
     )
     val interpreter = ErgoInterpreter(spend.context.currentParameters)
     val tree = spend.inputs(index).ergoTree
-    val reduced = interpreter.fullReduction(tree, context)
     val (verified, cost) = interpreter.verify(tree, context, proof, spend.tx.messageToSign).get
-    Json.obj(
-      "proposition" -> Algos.encode(SigmaBoolean.serializer.toBytes(reduced.value)).asJson,
-      "reductionCost" -> reduced.cost.asJson,
-      "verified" -> verified.asJson,
-      "cost" -> cost.asJson
-    )
+    // The node accepts storage rent claims and scripts of a future version without reducing them, so
+    // a failed reduction is not a failed verification.
+    val reduction = Try(interpreter.fullReduction(tree, context)).toOption.fold(Json.obj()) { reduced =>
+      Json.obj(
+        "proposition" -> Algos.encode(SigmaBoolean.serializer.toBytes(reduced.value)).asJson,
+        "reductionCost" -> reduced.cost.asJson
+      )
+    }
+    reduction.deepMerge(Json.obj("verified" -> verified.asJson, "cost" -> cost.asJson))
   }
 
   private def transaction(request: Json): Json = {
@@ -233,6 +235,9 @@ object Oracle extends ApiCodecs {
 
   // ---- inputs
 
+  /** A mistake in a request, as opposed to an input that the node rejects. It stops the oracle. */
+  private class BadRequest(message: String) extends IllegalArgumentException(message)
+
   /** A transaction with the boxes it reads and the state it is validated against. */
   private case class Spend(tx: ErgoTransaction,
                            inputs: IndexedSeq[ErgoBox],
@@ -256,12 +261,21 @@ object Oracle extends ApiCodecs {
         ErgoValidationSettings.parseExtension(epoch).get,
         VotingData.empty
       )(chain)
-      def boxes(name: String): IndexedSeq[ErgoBox] =
-        field[Seq[Json]](request, name).map(b => orThrow(b.as[ErgoBox])).toIndexedSeq
+      val tx = orThrow(field[Json](request, "transaction").as[ErgoTransaction])
+      // The node looks boxes up by id and validateStateful relies on that. A missing box is a valid
+      // request, because the node checks for it.
+      def boxes(name: String, ids: Seq[ErgoBox.BoxId]): IndexedSeq[ErgoBox] = {
+        val found = field[Seq[Json]](request, name).map(b => orThrow(b.as[ErgoBox])).toIndexedSeq
+        found.zip(ids).foreach { case (box, id) =>
+          if (!box.id.sameElements(id))
+            throw new BadRequest(s"$name has box ${Algos.encode(box.id)} where the transaction uses ${Algos.encode(id)}")
+        }
+        found
+      }
       Spend(
-        orThrow(field[Json](request, "transaction").as[ErgoTransaction]),
-        boxes("inputs"),
-        boxes("dataInputs"),
+        tx,
+        boxes("inputs", tx.inputs.map(_.boxId)),
+        boxes("dataInputs", tx.dataInputs.map(_.boxId)),
         epoch,
         context
       )
@@ -290,7 +304,7 @@ object Oracle extends ApiCodecs {
   }
 
   private def attempt(result: => Json): Json =
-    Try(result).recover { case e => Json.obj("error" -> s"${e.getClass.getSimpleName}: ${e.getMessage}".asJson) }.get
+    Try(result).recover { case e if !e.isInstanceOf[BadRequest] => Json.obj("error" -> s"${e.getClass.getSimpleName}: ${e.getMessage}".asJson) }.get
 
   private def field[T: Decoder](json: Json, name: String): T = orThrow(json.hcursor.get[T](name))
 

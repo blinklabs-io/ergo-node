@@ -60,9 +60,12 @@ func run(ctx context.Context) error {
 	if match == nil {
 		return errors.New("no reference image in the oracle Dockerfile")
 	}
-	if _, err := docker(ctx, nil, "build", "--quiet", "--tag", image, oracleDir); err != nil {
+	built, err := docker(ctx, nil, "build", "--quiet", "--tag", image, oracleDir)
+	if err != nil {
 		return err
 	}
+	// Another checkout can move the tag, so every suite runs this exact build.
+	id := strings.TrimSpace(string(built))
 
 	paths, err := filepath.Glob(filepath.Join(dataDir, "*.requests.jsonl"))
 	if err != nil {
@@ -75,7 +78,7 @@ func run(ctx context.Context) error {
 		if err != nil {
 			return err
 		}
-		responses, err := docker(ctx, requests, "run", "--rm", "-i", image)
+		responses, err := docker(ctx, requests, "run", "--rm", "-i", id)
 		if err != nil {
 			return fmt.Errorf("%s: %w", path, err)
 		}
