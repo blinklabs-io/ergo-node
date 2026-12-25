@@ -25,7 +25,8 @@ import (
 // Badger limits the size of a transaction, and a valid block can change more of
 // the state than fits. A larger batch is made atomic with a journal:
 //
-//  1. Write the whole batch to journal chunks.
+//  1. Encode the whole batch and write it as journal chunks. A chunk can end in
+//     the middle of a write.
 //  2. Write a marker holding the number of chunks. From here on the batch is
 //     durable.
 //  3. Apply the batch in as many transactions as it needs. No snapshot can be
@@ -98,27 +99,32 @@ func (b *Badger) commitJournaled(writes []write) error {
 
 func (b *Badger) writeJournal(writes []write) (uint32, error) {
 	var chunks uint32
-	var chunk []byte
-	flush := func() error {
-		err := b.update([]write{{key: journalChunkKey(chunks), value: chunk}}, stepPartJournaled)
+	var pending []byte
+	flush := func(size int) error {
+		err := b.update(
+			[]write{{key: journalChunkKey(chunks), value: pending[:size]}},
+			stepPartJournaled,
+		)
 		if err != nil {
 			return err
 		}
 		chunks++
 		// Badger has written the chunk, so its memory can be used again.
-		chunk = chunk[:0]
+		pending = pending[:copy(pending, pending[size:])]
 		return b.reached(stepPartJournaled)
 	}
 	for _, w := range writes {
-		if len(chunk) > 0 && len(chunk)+len(w.key)+len(w.value) > journalChunkSize {
-			if err := flush(); err != nil {
+		pending = appendWrite(pending, w)
+		for len(pending) >= journalChunkSize {
+			if err := flush(journalChunkSize); err != nil {
 				return 0, err
 			}
 		}
-		chunk = appendWrite(chunk, w)
 	}
-	if err := flush(); err != nil {
-		return 0, err
+	if len(pending) > 0 {
+		if err := flush(len(pending)); err != nil {
+			return 0, err
+		}
 	}
 	return chunks, b.reached(stepJournaled)
 }
@@ -173,7 +179,7 @@ func (b *Badger) clearJournal() error {
 }
 
 func (b *Badger) recoverJournal() error {
-	var writes []write
+	var journal []byte
 	err := b.db.View(func(txn *badger.Txn) error {
 		item, err := txn.Get(journalMarkerKey)
 		if errors.Is(err, badger.ErrKeyNotFound) {
@@ -194,16 +200,20 @@ func (b *Badger) recoverJournal() error {
 			if err != nil {
 				return fmt.Errorf("journal chunk %d: %w", n, err)
 			}
-			chunk, err := item.ValueCopy(nil)
+			err = item.Value(func(chunk []byte) error {
+				journal = append(journal, chunk...)
+				return nil
+			})
 			if err != nil {
-				return err
-			}
-			if writes, err = decodeWrites(writes, chunk); err != nil {
 				return fmt.Errorf("journal chunk %d: %w", n, err)
 			}
 		}
 		return nil
 	})
+	if err != nil {
+		return err
+	}
+	writes, err := decodeWrites(journal)
 	if err != nil {
 		return err
 	}
@@ -228,7 +238,8 @@ func appendWrite(buf []byte, w write) []byte {
 	return append(buf, w.value...)
 }
 
-func decodeWrites(writes []write, buf []byte) ([]write, error) {
+func decodeWrites(buf []byte) ([]write, error) {
+	var writes []write
 	for len(buf) > 0 {
 		if len(buf) < writeHeaderSize {
 			return nil, errors.New("truncated journal")

@@ -165,6 +165,9 @@ func (b *Badger) Snapshot() (Snapshot, error) {
 	if b.incomplete {
 		return nil, ErrIncomplete
 	}
+	if b.db.IsClosed() {
+		return nil, badger.ErrDBClosed
+	}
 	return &badgerSnapshot{txn: b.db.NewTransaction(false)}, nil
 }
 

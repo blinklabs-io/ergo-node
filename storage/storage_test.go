@@ -310,6 +310,61 @@ func TestFailedApplyBlocksUseUntilReopened(t *testing.T) {
 	require.NoError(t, db.Close())
 }
 
+// Badger moves large values to its value log, where deleted ones keep their
+// space, so the journal must split them.
+func TestJournalSplitsLargeValues(t *testing.T) {
+	t.Parallel()
+	dir := t.TempDir()
+	db := openDir(t, dir)
+	large := bytes.Repeat([]byte("0123456789abcdef!"), 2<<20/17)
+	b := db.NewBatch()
+	b.Put([]byte("a"), large)
+	for i := range uint32(30_000) {
+		b.Put(BestChainKey(i), nil)
+	}
+	b.Put([]byte("z"), large)
+	errStop := errors.New("stop")
+	largest := int64(0)
+	db.testHook = func(s step) error {
+		if s != stepMarked {
+			return nil
+		}
+		assert.NoError(t, db.db.View(func(txn *badger.Txn) error {
+			it := txn.NewIterator(badger.IteratorOptions{Prefix: journalChunkPrefix})
+			defer it.Close()
+			for it.Rewind(); it.Valid(); it.Next() {
+				largest = max(largest, it.Item().ValueSize())
+			}
+			return nil
+		}))
+		return errStop
+	}
+	require.ErrorIs(t, b.Commit(), errStop)
+	require.Positive(t, largest)
+	require.LessOrEqual(t, largest, int64(journalChunkSize))
+	require.NoError(t, db.Close())
+
+	db = openDir(t, dir)
+	t.Cleanup(func() { assert.NoError(t, db.Close()) })
+	s := snapshot(t, db)
+	for _, key := range []string{"a", "z"} {
+		got, err := s.Get([]byte(key))
+		require.NoError(t, err)
+		require.True(t, bytes.Equal(large, got), key)
+	}
+	_, err := s.Get(BestChainKey(29_999))
+	require.NoError(t, err)
+}
+
+func TestSnapshotOfClosedDatabase(t *testing.T) {
+	t.Parallel()
+	db, err := OpenMemory()
+	require.NoError(t, err)
+	require.NoError(t, db.Close())
+	_, err = db.Snapshot()
+	require.Error(t, err)
+}
+
 func TestSchema(t *testing.T) {
 	t.Parallel()
 	setRaw := func(t *testing.T, dir string, key, value []byte) {

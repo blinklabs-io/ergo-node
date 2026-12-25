@@ -70,6 +70,7 @@ func crashChild(dir, at string) error {
 		}
 		db.testHook = func(s step) error {
 			if s == step(want) {
+				fmt.Print(at)
 				killSelf()
 			}
 			return nil
@@ -166,7 +167,11 @@ func TestKilledAtEachStepOfALargeBatch(t *testing.T) {
 			require.NoError(t, largeBatch(db, 1).Commit())
 			require.NoError(t, db.Close())
 
-			require.Error(t, child(t, dir, strconv.Itoa(int(at))).Run(), "child was not killed")
+			// The child reports the step just before it dies. Other failures exit
+			// without a report.
+			reached, err := child(t, dir, strconv.Itoa(int(at))).Output()
+			require.Error(t, err)
+			require.Equal(t, strconv.Itoa(int(at)), string(reached))
 
 			db = openDir(t, dir)
 			assert.Equal(t, want, largeGeneration(t, db))

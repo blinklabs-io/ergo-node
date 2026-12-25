@@ -81,8 +81,10 @@ func benchDB(b *testing.B, entries uint64) *Badger {
 	return db
 }
 
-// tableBytes is how much Badger has written to its sorted files so far. The
-// write-ahead log adds about the size of the data itself.
+// tableBytes estimates how much Badger has written to its sorted files so far:
+// the output of compactions, plus the entries put in memory tables, which stand
+// in for the files that those tables are flushed to. The write-ahead log is not
+// included.
 func tableBytes(b *testing.B) int64 {
 	b.Helper()
 	l0, ok := expvar.Get("badger_write_bytes_l0").(*expvar.Int)
@@ -114,7 +116,7 @@ func BenchmarkWriteBlock(b *testing.B) {
 	}
 	b.StopTimer()
 	written := float64(b.N) * benchBlockNodes * (benchKeySize + benchValueSize)
-	b.ReportMetric(float64(tableBytes(b)-before)/written, "table-bytes/byte")
+	b.ReportMetric(float64(tableBytes(b)-before)/written, "est-table-bytes/byte")
 }
 
 func BenchmarkRandomRead(b *testing.B) {
