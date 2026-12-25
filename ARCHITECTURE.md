@@ -41,9 +41,11 @@ implemented; the table fixes where each responsibility belongs.
 
 ## Reference values
 
-`conformance/oracle` runs the reference node's own classes from its release
-image. `make fixtures` writes what it prints to `testdata` directories, and the
-Go tests compare against those files without needing Docker or a JVM.
+`conformance/oracle` answers requests by calling the reference node's own classes
+from its release image. `make fixtures` asks it every committed request and
+stores the answers, and tests read them through package `conformance` without
+needing Docker or a JVM. Only tests import `conformance`. See
+[conformance/README.md](conformance/README.md).
 
 ## State changes
 

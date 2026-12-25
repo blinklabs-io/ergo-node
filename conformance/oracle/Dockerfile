@@ -1,10 +1,17 @@
-# The reference node release that supplies expected values. Changing this tag and
-# digest is the only edit needed to move to another release.
+# The reference node release that supplies expected values. Changing this line is
+# the only edit needed to move to another release.
 FROM ergoplatform/ergo:v6.0.8@sha256:83a58d1b48fa5a8b6412b99c1cb6ea34777039803eaf14b22be426cc4f3429aa AS reference
 
-FROM eclipse-temurin:11-jdk
-COPY --from=reference /home/ergo/ergo.jar /oracle/ergo.jar
+FROM eclipse-temurin:11-jdk@sha256:a03ee444ecf147b139b84f7b920ce004a4197a3fae368c7a9ddf01e76e0ed339
 WORKDIR /oracle
-COPY *.java ./
-RUN javac -cp ergo.jar -d classes *.java
-ENTRYPOINT ["java", "-cp", "classes:ergo.jar"]
+ADD --checksum=sha256:c88676d75c69721b717ea6c441ece04fff262abab9d210a2936abc2be3731fa2 \
+  https://repo1.maven.org/maven2/org/scala-lang/scala-compiler/2.12.20/scala-compiler-2.12.20.jar scalac/
+ADD --checksum=sha256:5f1914cdc7a70580ea6038d929ebb25736ecf2234f677e2d47f8a4b2bc81e1fb \
+  https://repo1.maven.org/maven2/org/scala-lang/scala-reflect/2.12.20/scala-reflect-2.12.20.jar scalac/
+ADD --checksum=sha256:4d8a8f984cce31a329a24f10b0bf336f042cb62aeb435290a1b20243154cfccb \
+  https://repo1.maven.org/maven2/org/scala-lang/scala-library/2.12.20/scala-library-2.12.20.jar scalac/
+COPY --from=reference /home/ergo/ergo.jar ergo.jar
+COPY Oracle.scala ./
+RUN mkdir classes && java -cp 'scalac/*' scala.tools.nsc.Main \
+  -deprecation -Xfatal-warnings -cp ergo.jar -d classes Oracle.scala
+ENTRYPOINT ["java", "-cp", "classes:ergo.jar", "Oracle"]

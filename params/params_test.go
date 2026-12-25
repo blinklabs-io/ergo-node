@@ -16,18 +16,16 @@ package params_test
 
 import (
 	"encoding/hex"
-	"encoding/json"
-	"os"
 	"testing"
 	"time"
 
+	"github.com/blinklabs-io/ergo-node/conformance"
 	"github.com/blinklabs-io/ergo-node/params"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
 
-// reference mirrors testdata/reference.json, which conformance/oracle extracts
-// from the reference node.
+// reference is the reference node's answer to the "params" request.
 type reference struct {
 	RuleActivationHeights struct {
 		DataInputsUnique    uint32
@@ -76,12 +74,11 @@ type reference struct {
 
 func loadReference(t *testing.T) reference {
 	t.Helper()
-	data, err := os.ReadFile("testdata/reference.json")
+	responses, err := conformance.Responses[reference]("params")
 	require.NoError(t, err)
-	var ref reference
-	require.NoError(t, json.Unmarshal(data, &ref))
-	require.Len(t, ref.Networks, 3)
-	return ref
+	require.Len(t, responses, 1)
+	require.Len(t, responses[0].Networks, 3)
+	return responses[0]
 }
 
 func hexID(id *params.ID) string {

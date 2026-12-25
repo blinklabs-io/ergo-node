@@ -9,6 +9,7 @@ package or an import between packages.
 make          # format and build
 make test     # tests with the race detector
 make lint     # golangci-lint
+make fixtures # regenerate expected values from the reference node (Docker)
 ```
 
 ## Conformance
@@ -18,6 +19,8 @@ make lint     # golangci-lint
   cost is a consensus failure.
 - Expected values in consensus tests come from mainnet data, the reference node
   or a published vector suite, never from this code.
+- `conformance/README.md` says how to get an expected value from the reference
+  node. Never edit a response file by hand.
 - Where sources disagree, mainnet decides, then the reference node.
 - Rules activate by block version, by height or by miner vote. Check which one
   the reference uses before gating a rule.

@@ -1,0 +1,306 @@
+import java.nio.ByteBuffer
+import java.nio.file.{Files, Path}
+
+import ch.qos.logback.classic.{Level, Logger}
+import com.typesafe.config.{Config, ConfigFactory, ConfigRenderOptions, ConfigValueFactory}
+import io.circe.{Decoder, Json}
+import io.circe.parser.parse
+import io.circe.syntax._
+import org.ergoplatform.{ErgoBox, Version}
+import org.ergoplatform.http.api.ApiCodecs
+import org.ergoplatform.modifiers.{BlockSection, ErgoFullBlock}
+import org.ergoplatform.modifiers.history.{ADProofsSerializer, BlockTransactionsSerializer}
+import org.ergoplatform.modifiers.history.extension.{Extension, ExtensionSerializer}
+import org.ergoplatform.modifiers.history.header.{Header, HeaderSerializer}
+import org.ergoplatform.modifiers.mempool.{ErgoTransaction, ErgoTransactionSerializer}
+import org.ergoplatform.nodeView.ErgoContext
+import org.ergoplatform.nodeView.history.ErgoHistory
+import org.ergoplatform.nodeView.state.{ErgoState, ErgoStateContext, UtxoState, VotingData}
+import org.ergoplatform.sdk.wallet.protocol.context.TransactionContext
+import org.ergoplatform.settings.{Algos, ErgoSettings, ErgoSettingsReader, ErgoValidationSettings, Parameters, ValidationRules}
+import org.ergoplatform.wallet.boxes.ErgoBoxSerializer
+import org.ergoplatform.wallet.interpreter.ErgoInterpreter
+import org.ergoplatform.wallet.protocol.context.InputContext
+import org.slf4j.LoggerFactory
+import scorex.util.ByteArrayBuilder
+import scorex.util.serialization.{Reader, Serializer, VLQByteBufferReader, VLQByteBufferWriter, Writer}
+import sigma.VersionContext
+import sigma.data.SigmaBoolean
+import sigma.serialization.{ErgoTreeSerializer, SigmaSerializer, ValueSerializer}
+
+import scala.collection.JavaConverters._
+import scala.util.{Failure, Success, Try}
+
+/**
+  * Answers questions about the reference node by calling its own classes.
+  *
+  * Reads one JSON request per line and writes one JSON response per line. Every response repeats the
+  * request's "name". README.md documents the operations.
+  */
+object Oracle extends ApiCodecs {
+
+  private type ReferenceSerializer[T] = Serializer[T, T, Reader, Writer]
+
+  private val networks = Seq("mainnet", "testnet", "devnet")
+
+  def main(args: Array[String]): Unit = {
+    silenceLogs()
+    scala.io.Source.stdin.getLines().filter(_.trim.nonEmpty).foreach { line =>
+      val request = orThrow(parse(line))
+      val name = field[String](request, "name")
+      val result = field[String](request, "op") match {
+        case "params"      => params()
+        case "parse"       => attempt(parseObject(request))
+        case "script"      => attempt(script(request))
+        case "transaction" => attempt(transaction(request))
+        case "blocks"      => blocks(request)
+        case op            => throw new IllegalArgumentException(s"$name: unknown op $op")
+      }
+      println(result.deepMerge(Json.obj("name" -> name.asJson)).noSpaces)
+    }
+  }
+
+  // The node logs to stdout, which carries the responses.
+  private def silenceLogs(): Unit =
+    LoggerFactory.getLogger(org.slf4j.Logger.ROOT_LOGGER_NAME).asInstanceOf[Logger].setLevel(Level.OFF)
+
+  // ---- operations
+
+  private def params(): Json = {
+    val perNetwork = networks.map { network =>
+      val cfg = config(network)
+      def raw(path: String): Json =
+        orThrow(parse(cfg.getConfig(path).root().render(ConfigRenderOptions.concise())))
+      network -> Json.obj(
+        "chain" -> raw("ergo.chain"),
+        "blockIntervalMillis" -> cfg.getDuration("ergo.chain.blockInterval").toMillis.asJson,
+        "magicBytes" -> cfg.getIntList("scorex.network.magicBytes").asScala.map(_.toInt).asJson,
+        "p2pAddress" -> cfg.getString("scorex.network.bindAddress").asJson,
+        "knownPeers" -> cfg.getStringList("scorex.network.knownPeers").asScala.asJson,
+        "apiAddress" -> cfg.getString("scorex.restApi.bindAddress").asJson,
+        "checkpoint" -> (if (cfg.hasPath("ergo.node.checkpoint")) raw("ergo.node.checkpoint") else Json.Null)
+      )
+    }
+    Json.obj(
+      "referenceVersion" -> Version.VersionString.asJson,
+      "ruleActivationHeights" -> Json.obj(
+        "dataInputsUnique" -> ErgoTransaction.DataInputsUniquenessHeight.asJson,
+        "rentDistinctOutputs" -> ValidationRules.StorageRentDistinctOutputsActivationHeight.asJson
+      ),
+      "networks" -> Json.obj(perNetwork: _*)
+    )
+  }
+
+  private def parseObject(request: Json): Json = {
+    val bytes = hex(field[String](request, "bytes"))
+
+    def section[T](serializer: ReferenceSerializer[T])(id: T => String): Json = {
+      val reader = new VLQByteBufferReader(ByteBuffer.wrap(bytes))
+      val value = serializer.parse(reader)
+      parsed(Some(id(value)), encode(serializer, value), reader.remaining)
+    }
+
+    field[String](request, "type") match {
+      case "transaction"       => section(ErgoTransactionSerializer)(t => t.id)
+      case "header"            => section(HeaderSerializer)(h => h.id)
+      case "blockTransactions" => section(BlockTransactionsSerializer)(s => s.id)
+      case "extension"         => section(ExtensionSerializer)(s => s.id)
+      case "adProofs"          => section(ADProofsSerializer)(s => s.id)
+      case "box"               => section(ErgoBoxSerializer)(b => Algos.encode(b.id))
+      case "ergoTree" =>
+        withScriptVersion(request) {
+          val reader = SigmaSerializer.startReader(bytes)
+          val tree = ErgoTreeSerializer.DefaultSerializer.deserializeErgoTree(reader, SigmaSerializer.MaxPropositionSize)
+          // An unparseable sized tree is kept as raw bytes, which is a success for the node.
+          parsed(None, Algos.encode(ErgoTreeSerializer.DefaultSerializer.serializeErgoTree(tree)), reader.remaining)
+            .deepMerge(Json.obj("unparsed" -> tree.root.isLeft.asJson))
+        }
+      case "value" =>
+        withScriptVersion(request) {
+          val reader = SigmaSerializer.startReader(bytes)
+          val value = ValueSerializer.deserialize(reader)
+          parsed(None, Algos.encode(ValueSerializer.serialize(value)), reader.remaining)
+        }
+      case other => throw new IllegalArgumentException(s"unknown type $other")
+    }
+  }
+
+  private def parsed(id: Option[String], bytes: String, remaining: Int): Json = {
+    val fields = id.map("id" -> _.asJson).toSeq ++
+      Seq("bytes" -> bytes.asJson, "remaining" -> remaining.asJson)
+    Json.obj(fields: _*)
+  }
+
+  // "scriptVersion" is the activated script version, which is the block version minus one.
+  private def withScriptVersion(request: Json)(block: => Json): Json = {
+    val version = field[Int](request, "scriptVersion").toByte
+    VersionContext.withVersions(version, version)(block)
+  }
+
+  /** Reduces and verifies the script of one input, starting from zero cost. */
+  private def script(request: Json): Json = {
+    val spend = Spend(request)
+    val index = field[Int](request, "input")
+    val input = spend.tx.inputs(index)
+    val proof = input.spendingProof
+    val context = new ErgoContext(
+      spend.context,
+      TransactionContext(spend.inputs, spend.dataInputs, spend.tx),
+      InputContext(index.toShort, proof.extension),
+      costLimit = spend.context.currentParameters.maxBlockCost.toLong,
+      initCost = 0
+    )
+    val interpreter = ErgoInterpreter(spend.context.currentParameters)
+    val tree = spend.inputs(index).ergoTree
+    val reduced = interpreter.fullReduction(tree, context)
+    val (verified, cost) = interpreter.verify(tree, context, proof, spend.tx.messageToSign).get
+    Json.obj(
+      "proposition" -> Algos.encode(SigmaBoolean.serializer.toBytes(reduced.value)).asJson,
+      "reductionCost" -> reduced.cost.asJson,
+      "verified" -> verified.asJson,
+      "cost" -> cost.asJson
+    )
+  }
+
+  private def transaction(request: Json): Json = {
+    val spend = Spend(request)
+    val encoded = Json.obj(
+      "id" -> spend.tx.id.asJson,
+      "transaction" -> encode(ErgoTransactionSerializer, spend.tx).asJson,
+      "inputs" -> spend.inputs.map(encode(ErgoBoxSerializer, _)).asJson,
+      "dataInputs" -> spend.dataInputs.map(encode(ErgoBoxSerializer, _)).asJson,
+      "headers" -> spend.context.lastHeaders.map(encode(HeaderSerializer, _)).asJson,
+      "epochExtension" -> encode(ExtensionSerializer, spend.epoch).asJson
+    )
+    encoded.deepMerge(attempt {
+      spend.tx.statelessValidity().get
+      val verifier = ErgoInterpreter(spend.context.currentParameters)
+      val cost = spend.tx
+        .validateStateful(spend.inputs, spend.dataInputs, spend.context, 0L)(verifier)
+        .result.toTry.get
+      Json.obj("cost" -> cost.asJson)
+    })
+  }
+
+  /**
+    * Applies blocks from genesis to an empty node: header and section checks through its history,
+    * then transactions through its UTXO state. Stops at the first block it rejects.
+    */
+  private def blocks(request: Json): Json = {
+    val dir = Files.createTempDirectory("oracle")
+    val node = settings(field[String](request, "network"), dir)
+    val history = ErgoHistory.readOrGenerate(node)(null)
+    var state: UtxoState = ErgoState.generateGenesisUtxoState(ErgoState.stateDir(node), node)._1
+    val genesis = Algos.encode(state.rootDigest)
+
+    def applyBlock(block: ErgoFullBlock): Json = {
+      def append(section: BlockSection): Unit = history.append(section).get
+      append(block.header)
+      append(block.blockTransactions)
+      append(block.extension)
+      val context = state.stateContext.appendFullBlock(block).get
+      val created = block.transactions.flatMap(_.outputs).map(b => Algos.encode(b.id) -> b).toMap
+      val cost = ErgoState.execTransactions(block.transactions, context, node.nodeSettings) { id =>
+        created.get(Algos.encode(id)).orElse(state.boxById(id))
+          .fold[Try[ErgoBox]](Failure(new NoSuchElementException(Algos.encode(id))))(Success(_))
+      }.toTry.get
+      state = state.applyModifier(block, None)(_ => ()).get
+      history.reportModifierIsValid(block).get
+      Json.obj("stateDigest" -> Algos.encode(state.rootDigest).asJson, "cost" -> cost.asJson)
+    }
+
+    try {
+      val results = field[Seq[Json]](request, "blocks").toStream.map { json =>
+        attempt {
+          val block = orThrow(json.as[ErgoFullBlock])
+          val sections = Json.obj(
+            "id" -> block.id.asJson,
+            "height" -> block.height.asJson,
+            "header" -> encode(HeaderSerializer, block.header).asJson,
+            "blockTransactions" -> encode(BlockTransactionsSerializer, block.blockTransactions).asJson,
+            "extension" -> encode(ExtensionSerializer, block.extension).asJson
+          )
+          sections.deepMerge(attempt(applyBlock(block)))
+        }
+      }
+      val (accepted, rest) = results.span(_.hcursor.downField("error").failed)
+      Json.obj("genesisStateDigest" -> genesis.asJson, "blocks" -> (accepted ++ rest.take(1)).toList.asJson)
+    } finally {
+      history.closeStorage()
+      state.closeStorage()
+    }
+  }
+
+  // ---- inputs
+
+  /** A transaction with the boxes it reads and the state it is validated against. */
+  private case class Spend(tx: ErgoTransaction,
+                           inputs: IndexedSeq[ErgoBox],
+                           dataInputs: IndexedSeq[ErgoBox],
+                           epoch: Extension,
+                           context: ErgoStateContext)
+
+  private object Spend {
+    def apply(request: Json): Spend = {
+      val chain = settings(field[String](request, "network"), Path.of("/nonexistent")).chainSettings
+      // Newest first. The first header is that of the block containing the transaction.
+      val headers = field[Seq[Json]](request, "headers").map(h => orThrow(h.as[Header]))
+      // The first block of a voting epoch carries every parameter in its extension.
+      val epoch = orThrow(field[Json](request, "epochExtension").as[Extension])
+      val epochHeight = headers.head.height / chain.voting.votingLength * chain.voting.votingLength
+      val context = new ErgoStateContext(
+        headers,
+        None,
+        chain.genesisStateDigest,
+        Parameters.parseExtension(epochHeight, epoch).get,
+        ErgoValidationSettings.parseExtension(epoch).get,
+        VotingData.empty
+      )(chain)
+      def boxes(name: String): IndexedSeq[ErgoBox] =
+        field[Seq[Json]](request, name).map(b => orThrow(b.as[ErgoBox])).toIndexedSeq
+      Spend(
+        orThrow(field[Json](request, "transaction").as[ErgoTransaction]),
+        boxes("inputs"),
+        boxes("dataInputs"),
+        epoch,
+        context
+      )
+    }
+  }
+
+  private def config(network: String): Config =
+    ConfigFactory.defaultOverrides()
+      .withFallback(ConfigFactory.parseResources(s"$network.conf"))
+      .withFallback(ConfigFactory.parseResources("application.conf"))
+      .withFallback(ConfigFactory.defaultReference())
+      .resolve()
+
+  // The default checkpoint would skip transaction validation below its height, and the default
+  // header age limit would refuse the sections of old blocks.
+  private def settings(network: String, dir: Path): ErgoSettings = {
+    val result = ErgoSettingsReader.fromConfig(
+      config(network)
+        .withoutPath("ergo.node.checkpoint")
+        .withValue("ergo.node.headerChainDiff", ConfigValueFactory.fromAnyRef(10000000))
+        .withValue("ergo.directory", ConfigValueFactory.fromAnyRef(dir.toString))
+    )
+    // Reading settings applies the configured log level.
+    silenceLogs()
+    result
+  }
+
+  private def attempt(result: => Json): Json =
+    Try(result).recover { case e => Json.obj("error" -> s"${e.getClass.getSimpleName}: ${e.getMessage}".asJson) }.get
+
+  private def field[T: Decoder](json: Json, name: String): T = orThrow(json.hcursor.get[T](name))
+
+  private def orThrow[T](result: Either[Throwable, T]): T = result.fold(throw _, identity)
+
+  private def encode[T](serializer: ReferenceSerializer[T], value: T): String = {
+    val writer = new VLQByteBufferWriter(new ByteArrayBuilder())
+    serializer.serialize(value, writer)
+    Algos.encode(writer.result().toBytes)
+  }
+
+  private def hex(s: String): Array[Byte] = Algos.decode(s).get
+}

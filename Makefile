@@ -44,15 +44,10 @@ lint:
 test:
 	go test -v -race ./...
 
-# Rewrite the values extracted from the reference node and show what changed.
-# Needs Docker. The file is replaced only when extraction succeeds.
-ORACLE_IMAGE ?= ergo-node-oracle
-REFERENCE_PARAMS = params/testdata/reference.json
+# Ask the reference node every committed conformance request again and report
+# what changed. Needs Docker.
 fixtures:
-	docker build -q -t $(ORACLE_IMAGE) conformance/oracle
-	docker run --rm $(ORACLE_IMAGE) NetworkParams > $(REFERENCE_PARAMS).tmp
-	mv $(REFERENCE_PARAMS).tmp $(REFERENCE_PARAMS)
-	git diff --stat -- $(REFERENCE_PARAMS)
+	go run ./conformance/regenerate
 
 # Build our program binaries
 $(BINARY_OUTPUTS):
