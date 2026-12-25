@@ -24,7 +24,8 @@ import (
 var (
 	// ErrNotFound reports that a key is absent.
 	ErrNotFound = errors.New("key not found")
-	// ErrInvalidKey reports a key that is empty or reserved by this package.
+	// ErrInvalidKey reports a key that is empty, longer than 65,000 bytes or
+	// reserved by this package.
 	ErrInvalidKey = errors.New("invalid key")
 	// ErrSchema reports a database that this version cannot read.
 	ErrSchema = errors.New("unsupported database schema")
@@ -68,7 +69,7 @@ type Batch interface {
 // Range selects the keys of a scan.
 type Range struct {
 	Prefix []byte
-	// Start, when set, is the first key to consider: the lowest one, or the
+	// Start, when not nil, is the first key to consider: the lowest one, or the
 	// highest one in a reverse scan. It need not exist.
 	Start   []byte
 	Reverse bool

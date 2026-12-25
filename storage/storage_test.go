@@ -128,6 +128,9 @@ func TestScan(t *testing.T) {
 		{"reverse from missing start", Range{Prefix: []byte("b"), Start: []byte("b\x02"), Reverse: true}, "b\x01=,b\x00="},
 		{"reverse start before prefix", Range{Prefix: []byte("b"), Start: []byte("a"), Reverse: true}, ""},
 		{"reverse start after prefix", Range{Prefix: []byte("b"), Start: []byte("c"), Reverse: true}, "b\xff\xff=,b\xff=,b\x01=,b\x00="},
+		{"empty start", Range{Prefix: []byte("b"), Start: []byte{}}, "b\x00=,b\x01=,b\xff=,b\xff\xff="},
+		{"reverse empty start", Range{Start: []byte{}, Reverse: true}, ""},
+		{"reverse prefix empty start", Range{Prefix: []byte("b"), Start: []byte{}, Reverse: true}, ""},
 		{"reverse unbounded prefix", Range{Prefix: []byte("\xff"), Reverse: true}, "\xff\xff="},
 	}
 	fill := func(db DB) {
@@ -255,6 +258,33 @@ func journalEntries(t *testing.T, db *Badger) int {
 
 // A failure while a journaled batch is being applied leaves a partial state in
 // the running process, which must not be readable.
+// Badger rejects a long key only when it is applied, which is too late for a
+// journaled batch.
+func TestKeyLengthLimitInLargeBatch(t *testing.T) {
+	t.Parallel()
+	dir := t.TempDir()
+	db := openDir(t, dir)
+	commit := func(last []byte) error {
+		b := db.NewBatch()
+		for i := range uint32(30_000) {
+			b.Put(BestChainKey(i), nil)
+		}
+		b.Put(last, []byte("v"))
+		return b.Commit()
+	}
+	longest := bytes.Repeat([]byte("k"), 65_000)
+	require.ErrorIs(t, commit(append(longest, 'k')), ErrInvalidKey)
+	require.NoError(t, db.Close())
+
+	db = openDir(t, dir)
+	t.Cleanup(func() { assert.NoError(t, db.Close()) })
+	require.Empty(t, scan(t, snapshot(t, db), Range{}))
+	require.NoError(t, commit(longest))
+	got, err := snapshot(t, db).Get(longest)
+	require.NoError(t, err)
+	require.Equal(t, "v", string(got))
+}
+
 func TestFailedApplyBlocksUseUntilReopened(t *testing.T) {
 	t.Parallel()
 	dir := t.TempDir()

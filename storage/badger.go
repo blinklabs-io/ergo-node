@@ -190,6 +190,10 @@ func (s *badgerSnapshot) Get(key []byte) ([]byte, error) {
 
 func (s *badgerSnapshot) Scan(r Range) iter.Seq2[Entry, error] {
 	return func(yield func(Entry, error) bool) {
+		if r.Reverse && r.Start != nil && len(r.Start) == 0 {
+			// No key is at or below the empty key, but Badger would rewind.
+			return
+		}
 		opts := badger.DefaultIteratorOptions
 		opts.Reverse = r.Reverse
 		if !r.Reverse {
@@ -259,8 +263,13 @@ func highest(keys ...[]byte) []byte {
 	return top
 }
 
+// maxKeySize is Badger's limit. A longer key must fail before a batch is
+// journaled, because Badger would also reject it whenever the journal is
+// applied again.
+const maxKeySize = 65000
+
 func validKey(key []byte) bool {
-	return len(key) > 0 && key[0] != metaPrefix && !bytes.HasPrefix(key, []byte("!badger!"))
+	return len(key) > 0 && len(key) <= maxKeySize && key[0] != metaPrefix && !bytes.HasPrefix(key, []byte("!badger!"))
 }
 
 // write is a Put, or a Delete.
@@ -294,7 +303,7 @@ func (b *batch) Delete(key []byte) { b.add(write{key: key, remove: true}) }
 
 func (b *batch) add(w write) {
 	if !validKey(w.key) && b.err == nil {
-		b.err = fmt.Errorf("%w: %x", ErrInvalidKey, w.key)
+		b.err = fmt.Errorf("%w: %.32x", ErrInvalidKey, w.key)
 	}
 	b.writes = append(b.writes, w)
 }
