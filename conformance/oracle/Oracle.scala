@@ -50,6 +50,7 @@ object Oracle extends ApiCodecs {
       val name = field[String](request, "name")
       val result = field[String](request, "op") match {
         case "params"      => params()
+        case "read"        => read(request)
         case "parse"       => attempt(parseObject(request))
         case "script"      => attempt(script(request))
         case "transaction" => attempt(transaction(request))
@@ -89,6 +90,43 @@ object Oracle extends ApiCodecs {
       ),
       "networks" -> Json.obj(perNetwork: _*)
     )
+  }
+
+  /** Reads primitives in the order of "as", up to the first failure, and writes each one again. */
+  private def read(request: Json): Json = {
+    val reader = SigmaSerializer.startReader(hex(field[String](request, "bytes")))
+    orThrow(request.hcursor.get[Option[Int]]("limit")).foreach(reader.positionLimit = _)
+    val writer = new VLQByteBufferWriter(new ByteArrayBuilder())
+
+    def readOne(kind: String): Json = kind.split(':') match {
+      case Array("byte")   => val x = reader.getUByte(); writer.putUByte(x); x.asJson
+      case Array("peek")   => (reader.peekByte() & 0xFF).asJson
+      case Array("int16")  => val x = reader.getShort(); writer.putShort(x); x.asJson
+      case Array("uint16") => val x = reader.getUShort(); writer.putUShort(x); x.asJson
+      case Array("int32")  => val x = reader.getInt(); writer.putInt(x); x.asJson
+      case Array("uint32") => val x = reader.getUInt(); writer.putUInt(x); x.asJson
+      case Array("uint31") => val x = reader.getUIntExact; writer.putUInt(x.toLong); x.asJson
+      case Array("int64")  => val x = reader.getLong(); writer.putLong(x); x.asJson
+      case Array("uint64") =>
+        val x = reader.getULong()
+        writer.putULong(x)
+        Json.fromBigInt(BigInt(java.lang.Long.toUnsignedString(x)))
+      case Array("option") =>
+        val x = reader.getOption(())
+        writer.putOption(x)((_, _) => ())
+        x.isDefined.asJson
+      case Array("bytes", n)     => val x = reader.getBytes(n.toInt); writer.putBytes(x); Algos.encode(x).asJson
+      case Array("bytesUpTo", n) => val x = reader.getBytesUnsafe(n.toInt); writer.putBytes(x); Algos.encode(x).asJson
+      case Array("bits", n)      => val x = reader.getBits(n.toInt); writer.putBits(x); x.asJson
+      case _                     => throw new BadRequest(s"unknown primitive $kind")
+    }
+
+    var values = Vector.empty[Json]
+    val outcome = attempt {
+      field[Seq[String]](request, "as").foreach(kind => values :+= readOne(kind))
+      Json.obj("remaining" -> reader.remaining.asJson)
+    }
+    Json.obj("values" -> values.asJson, "written" -> Algos.encode(writer.toBytes).asJson).deepMerge(outcome)
   }
 
   private def parseObject(request: Json): Json = {
@@ -304,7 +342,12 @@ object Oracle extends ApiCodecs {
   }
 
   private def attempt(result: => Json): Json =
-    Try(result).recover { case e if !e.isInstanceOf[BadRequest] => Json.obj("error" -> s"${e.getClass.getSimpleName}: ${e.getMessage}".asJson) }.get
+    Try(result).recover {
+      case e if !e.isInstanceOf[BadRequest] =>
+        // Object addresses differ from run to run.
+        val message = String.valueOf(e.getMessage).replaceAll("@[0-9a-f]+", "")
+        Json.obj("error" -> s"${e.getClass.getSimpleName}: $message".asJson)
+    }.get
 
   private def field[T: Decoder](json: Json, name: String): T = orThrow(json.hcursor.get[T](name))
 

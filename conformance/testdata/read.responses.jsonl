@@ -1,0 +1,307 @@
+{"name":"int16 from 0","remaining":0,"values":[0],"written":"00"}
+{"name":"uint16 from 0","remaining":0,"values":[0],"written":"00"}
+{"name":"int32 from 0","remaining":0,"values":[0],"written":"00"}
+{"name":"uint32 from 0","remaining":0,"values":[0],"written":"00"}
+{"name":"uint31 from 0","remaining":0,"values":[0],"written":"00"}
+{"name":"int64 from 0","remaining":0,"values":[0],"written":"00"}
+{"name":"uint64 from 0","remaining":0,"values":[0],"written":"00"}
+{"name":"int16 from 1","remaining":0,"values":[-1],"written":"01"}
+{"name":"uint16 from 1","remaining":0,"values":[1],"written":"01"}
+{"name":"int32 from 1","remaining":0,"values":[-1],"written":"01"}
+{"name":"uint32 from 1","remaining":0,"values":[1],"written":"01"}
+{"name":"uint31 from 1","remaining":0,"values":[1],"written":"01"}
+{"name":"int64 from 1","remaining":0,"values":[-1],"written":"01"}
+{"name":"uint64 from 1","remaining":0,"values":[1],"written":"01"}
+{"name":"int16 from 2","remaining":0,"values":[1],"written":"02"}
+{"name":"uint16 from 2","remaining":0,"values":[2],"written":"02"}
+{"name":"int32 from 2","remaining":0,"values":[1],"written":"02"}
+{"name":"uint32 from 2","remaining":0,"values":[2],"written":"02"}
+{"name":"uint31 from 2","remaining":0,"values":[2],"written":"02"}
+{"name":"int64 from 2","remaining":0,"values":[1],"written":"02"}
+{"name":"uint64 from 2","remaining":0,"values":[2],"written":"02"}
+{"name":"int16 from 127","remaining":0,"values":[-64],"written":"7f"}
+{"name":"uint16 from 127","remaining":0,"values":[127],"written":"7f"}
+{"name":"int32 from 127","remaining":0,"values":[-64],"written":"7f"}
+{"name":"uint32 from 127","remaining":0,"values":[127],"written":"7f"}
+{"name":"uint31 from 127","remaining":0,"values":[127],"written":"7f"}
+{"name":"int64 from 127","remaining":0,"values":[-64],"written":"7f"}
+{"name":"uint64 from 127","remaining":0,"values":[127],"written":"7f"}
+{"name":"int16 from 128","remaining":0,"values":[64],"written":"8001"}
+{"name":"uint16 from 128","remaining":0,"values":[128],"written":"8001"}
+{"name":"int32 from 128","remaining":0,"values":[64],"written":"8001"}
+{"name":"uint32 from 128","remaining":0,"values":[128],"written":"8001"}
+{"name":"uint31 from 128","remaining":0,"values":[128],"written":"8001"}
+{"name":"int64 from 128","remaining":0,"values":[64],"written":"8001"}
+{"name":"uint64 from 128","remaining":0,"values":[128],"written":"8001"}
+{"name":"int16 from 129","remaining":0,"values":[-65],"written":"8101"}
+{"name":"uint16 from 129","remaining":0,"values":[129],"written":"8101"}
+{"name":"int32 from 129","remaining":0,"values":[-65],"written":"8101"}
+{"name":"uint32 from 129","remaining":0,"values":[129],"written":"8101"}
+{"name":"uint31 from 129","remaining":0,"values":[129],"written":"8101"}
+{"name":"int64 from 129","remaining":0,"values":[-65],"written":"8101"}
+{"name":"uint64 from 129","remaining":0,"values":[129],"written":"8101"}
+{"name":"int16 from 16383","remaining":0,"values":[-8192],"written":"ff7f"}
+{"name":"uint16 from 16383","remaining":0,"values":[16383],"written":"ff7f"}
+{"name":"int32 from 16383","remaining":0,"values":[-8192],"written":"ff7f"}
+{"name":"uint32 from 16383","remaining":0,"values":[16383],"written":"ff7f"}
+{"name":"uint31 from 16383","remaining":0,"values":[16383],"written":"ff7f"}
+{"name":"int64 from 16383","remaining":0,"values":[-8192],"written":"ff7f"}
+{"name":"uint64 from 16383","remaining":0,"values":[16383],"written":"ff7f"}
+{"name":"int16 from 16384","remaining":0,"values":[8192],"written":"808001"}
+{"name":"uint16 from 16384","remaining":0,"values":[16384],"written":"808001"}
+{"name":"int32 from 16384","remaining":0,"values":[8192],"written":"808001"}
+{"name":"uint32 from 16384","remaining":0,"values":[16384],"written":"808001"}
+{"name":"uint31 from 16384","remaining":0,"values":[16384],"written":"808001"}
+{"name":"int64 from 16384","remaining":0,"values":[8192],"written":"808001"}
+{"name":"uint64 from 16384","remaining":0,"values":[16384],"written":"808001"}
+{"name":"int16 from 32767","remaining":0,"values":[-16384],"written":"ffff01"}
+{"name":"uint16 from 32767","remaining":0,"values":[32767],"written":"ffff01"}
+{"name":"int32 from 32767","remaining":0,"values":[-16384],"written":"ffff01"}
+{"name":"uint32 from 32767","remaining":0,"values":[32767],"written":"ffff01"}
+{"name":"uint31 from 32767","remaining":0,"values":[32767],"written":"ffff01"}
+{"name":"int64 from 32767","remaining":0,"values":[-16384],"written":"ffff01"}
+{"name":"uint64 from 32767","remaining":0,"values":[32767],"written":"ffff01"}
+{"name":"int16 from 32768","remaining":0,"values":[16384],"written":"808002"}
+{"name":"uint16 from 32768","remaining":0,"values":[32768],"written":"808002"}
+{"name":"int32 from 32768","remaining":0,"values":[16384],"written":"808002"}
+{"name":"uint32 from 32768","remaining":0,"values":[32768],"written":"808002"}
+{"name":"uint31 from 32768","remaining":0,"values":[32768],"written":"808002"}
+{"name":"int64 from 32768","remaining":0,"values":[16384],"written":"808002"}
+{"name":"uint64 from 32768","remaining":0,"values":[32768],"written":"808002"}
+{"name":"int16 from 65535","remaining":0,"values":[-32768],"written":"ffff03"}
+{"name":"uint16 from 65535","remaining":0,"values":[65535],"written":"ffff03"}
+{"name":"int32 from 65535","remaining":0,"values":[-32768],"written":"ffff03"}
+{"name":"uint32 from 65535","remaining":0,"values":[65535],"written":"ffff03"}
+{"name":"uint31 from 65535","remaining":0,"values":[65535],"written":"ffff03"}
+{"name":"int64 from 65535","remaining":0,"values":[-32768],"written":"ffff03"}
+{"name":"uint64 from 65535","remaining":0,"values":[65535],"written":"ffff03"}
+{"name":"int16 from 65536","remaining":0,"values":[-32768],"written":"ffff03"}
+{"name":"uint16 from 65536","error":"IllegalArgumentException: requirement failed: 65536 is out of unsigned short range","values":[],"written":""}
+{"name":"int32 from 65536","remaining":0,"values":[32768],"written":"808004"}
+{"name":"uint32 from 65536","remaining":0,"values":[65536],"written":"808004"}
+{"name":"uint31 from 65536","remaining":0,"values":[65536],"written":"808004"}
+{"name":"int64 from 65536","remaining":0,"values":[32768],"written":"808004"}
+{"name":"uint64 from 65536","remaining":0,"values":[65536],"written":"808004"}
+{"name":"int16 from 1073741823","remaining":0,"values":[0],"written":"00"}
+{"name":"uint16 from 1073741823","error":"IllegalArgumentException: requirement failed: 1073741823 is out of unsigned short range","values":[],"written":""}
+{"name":"int32 from 1073741823","remaining":0,"values":[-536870912],"written":"ffffffff03"}
+{"name":"uint32 from 1073741823","remaining":0,"values":[1073741823],"written":"ffffffff03"}
+{"name":"uint31 from 1073741823","remaining":0,"values":[1073741823],"written":"ffffffff03"}
+{"name":"int64 from 1073741823","remaining":0,"values":[-536870912],"written":"ffffffff03"}
+{"name":"uint64 from 1073741823","remaining":0,"values":[1073741823],"written":"ffffffff03"}
+{"name":"int16 from 1073741824","remaining":0,"values":[0],"written":"00"}
+{"name":"uint16 from 1073741824","error":"IllegalArgumentException: requirement failed: 1073741824 is out of unsigned short range","values":[],"written":""}
+{"name":"int32 from 1073741824","remaining":0,"values":[536870912],"written":"8080808004"}
+{"name":"uint32 from 1073741824","remaining":0,"values":[1073741824],"written":"8080808004"}
+{"name":"uint31 from 1073741824","remaining":0,"values":[1073741824],"written":"8080808004"}
+{"name":"int64 from 1073741824","remaining":0,"values":[536870912],"written":"8080808004"}
+{"name":"uint64 from 1073741824","remaining":0,"values":[1073741824],"written":"8080808004"}
+{"name":"int16 from 2147483647","remaining":0,"values":[0],"written":"00"}
+{"name":"uint16 from 2147483647","error":"IllegalArgumentException: requirement failed: 2147483647 is out of unsigned short range","values":[],"written":""}
+{"name":"int32 from 2147483647","remaining":0,"values":[-1073741824],"written":"ffffffff07"}
+{"name":"uint32 from 2147483647","remaining":0,"values":[2147483647],"written":"ffffffff07"}
+{"name":"uint31 from 2147483647","remaining":0,"values":[2147483647],"written":"ffffffff07"}
+{"name":"int64 from 2147483647","remaining":0,"values":[-1073741824],"written":"ffffffff07"}
+{"name":"uint64 from 2147483647","remaining":0,"values":[2147483647],"written":"ffffffff07"}
+{"name":"int16 from 2147483648","remaining":0,"values":[0],"written":"00"}
+{"name":"uint16 from 2147483648","error":"IllegalArgumentException: requirement failed: -2147483648 is out of unsigned short range","values":[],"written":""}
+{"name":"int32 from 2147483648","remaining":0,"values":[1073741824],"written":"80808080f8ffffffff01"}
+{"name":"uint32 from 2147483648","remaining":0,"values":[2147483648],"written":"8080808008"}
+{"name":"uint31 from 2147483648","error":"ArithmeticException: Int overflow","values":[],"written":""}
+{"name":"int64 from 2147483648","remaining":0,"values":[1073741824],"written":"8080808008"}
+{"name":"uint64 from 2147483648","remaining":0,"values":[2147483648],"written":"8080808008"}
+{"name":"int16 from 2147483649","remaining":0,"values":[-1],"written":"01"}
+{"name":"uint16 from 2147483649","error":"IllegalArgumentException: requirement failed: -2147483647 is out of unsigned short range","values":[],"written":""}
+{"name":"int32 from 2147483649","remaining":0,"values":[-1073741825],"written":"81808080f8ffffffff01"}
+{"name":"uint32 from 2147483649","remaining":0,"values":[2147483649],"written":"8180808008"}
+{"name":"uint31 from 2147483649","error":"ArithmeticException: Int overflow","values":[],"written":""}
+{"name":"int64 from 2147483649","remaining":0,"values":[-1073741825],"written":"8180808008"}
+{"name":"uint64 from 2147483649","remaining":0,"values":[2147483649],"written":"8180808008"}
+{"name":"int16 from 4294967295","remaining":0,"values":[0],"written":"00"}
+{"name":"uint16 from 4294967295","error":"IllegalArgumentException: requirement failed: -1 is out of unsigned short range","values":[],"written":""}
+{"name":"int32 from 4294967295","remaining":0,"values":[-2147483648],"written":"ffffffffffffffffff01"}
+{"name":"uint32 from 4294967295","remaining":0,"values":[4294967295],"written":"ffffffff0f"}
+{"name":"uint31 from 4294967295","error":"ArithmeticException: Int overflow","values":[],"written":""}
+{"name":"int64 from 4294967295","remaining":0,"values":[-2147483648],"written":"ffffffff0f"}
+{"name":"uint64 from 4294967295","remaining":0,"values":[4294967295],"written":"ffffffff0f"}
+{"name":"int16 from 4294967296","remaining":0,"values":[0],"written":"00"}
+{"name":"uint16 from 4294967296","remaining":0,"values":[0],"written":"00"}
+{"name":"int32 from 4294967296","remaining":0,"values":[0],"written":"00"}
+{"name":"uint32 from 4294967296","error":"IllegalArgumentException: requirement failed: 4294967296 is out of unsigned int range","values":[],"written":""}
+{"name":"uint31 from 4294967296","error":"IllegalArgumentException: requirement failed: 4294967296 is out of unsigned int range","values":[],"written":""}
+{"name":"int64 from 4294967296","remaining":0,"values":[2147483648],"written":"8080808010"}
+{"name":"uint64 from 4294967296","remaining":0,"values":[4294967296],"written":"8080808010"}
+{"name":"int16 from 4294967301","remaining":0,"values":[-3],"written":"05"}
+{"name":"uint16 from 4294967301","remaining":0,"values":[5],"written":"05"}
+{"name":"int32 from 4294967301","remaining":0,"values":[-3],"written":"05"}
+{"name":"uint32 from 4294967301","error":"IllegalArgumentException: requirement failed: 4294967301 is out of unsigned int range","values":[],"written":""}
+{"name":"uint31 from 4294967301","error":"IllegalArgumentException: requirement failed: 4294967301 is out of unsigned int range","values":[],"written":""}
+{"name":"int64 from 4294967301","remaining":0,"values":[-2147483651],"written":"8580808010"}
+{"name":"uint64 from 4294967301","remaining":0,"values":[4294967301],"written":"8580808010"}
+{"name":"int16 from 8589934591","remaining":0,"values":[0],"written":"00"}
+{"name":"uint16 from 8589934591","error":"IllegalArgumentException: requirement failed: -1 is out of unsigned short range","values":[],"written":""}
+{"name":"int32 from 8589934591","remaining":0,"values":[-2147483648],"written":"ffffffffffffffffff01"}
+{"name":"uint32 from 8589934591","error":"IllegalArgumentException: requirement failed: 8589934591 is out of unsigned int range","values":[],"written":""}
+{"name":"uint31 from 8589934591","error":"IllegalArgumentException: requirement failed: 8589934591 is out of unsigned int range","values":[],"written":""}
+{"name":"int64 from 8589934591","remaining":0,"values":[-4294967296],"written":"ffffffff1f"}
+{"name":"uint64 from 8589934591","remaining":0,"values":[8589934591],"written":"ffffffff1f"}
+{"name":"int16 from 281474976776191","remaining":0,"values":[-32768],"written":"ffff03"}
+{"name":"uint16 from 281474976776191","remaining":0,"values":[65535],"written":"ffff03"}
+{"name":"int32 from 281474976776191","remaining":0,"values":[-32768],"written":"ffff03"}
+{"name":"uint32 from 281474976776191","error":"IllegalArgumentException: requirement failed: 281474976776191 is out of unsigned int range","values":[],"written":""}
+{"name":"uint31 from 281474976776191","error":"IllegalArgumentException: requirement failed: 281474976776191 is out of unsigned int range","values":[],"written":""}
+{"name":"int64 from 281474976776191","remaining":0,"values":[-140737488388096],"written":"ffff8380808040"}
+{"name":"uint64 from 281474976776191","remaining":0,"values":[281474976776191],"written":"ffff8380808040"}
+{"name":"int16 from 9223372036854775807","remaining":0,"values":[0],"written":"00"}
+{"name":"uint16 from 9223372036854775807","error":"IllegalArgumentException: requirement failed: -1 is out of unsigned short range","values":[],"written":""}
+{"name":"int32 from 9223372036854775807","remaining":0,"values":[-2147483648],"written":"ffffffffffffffffff01"}
+{"name":"uint32 from 9223372036854775807","error":"IllegalArgumentException: requirement failed: 9223372036854775807 is out of unsigned int range","values":[],"written":""}
+{"name":"uint31 from 9223372036854775807","error":"IllegalArgumentException: requirement failed: 9223372036854775807 is out of unsigned int range","values":[],"written":""}
+{"name":"int64 from 9223372036854775807","remaining":0,"values":[-4611686018427387904],"written":"ffffffffffffffff7f"}
+{"name":"uint64 from 9223372036854775807","remaining":0,"values":[9223372036854775807],"written":"ffffffffffffffff7f"}
+{"name":"int16 from 9223372036854775808","remaining":0,"values":[0],"written":"00"}
+{"name":"uint16 from 9223372036854775808","remaining":0,"values":[0],"written":"00"}
+{"name":"int32 from 9223372036854775808","remaining":0,"values":[0],"written":"00"}
+{"name":"uint32 from 9223372036854775808","error":"IllegalArgumentException: requirement failed: -9223372036854775808 is out of unsigned int range","values":[],"written":""}
+{"name":"uint31 from 9223372036854775808","error":"IllegalArgumentException: requirement failed: -9223372036854775808 is out of unsigned int range","values":[],"written":""}
+{"name":"int64 from 9223372036854775808","remaining":0,"values":[4611686018427387904],"written":"80808080808080808001"}
+{"name":"uint64 from 9223372036854775808","remaining":0,"values":[9223372036854775808],"written":"80808080808080808001"}
+{"name":"int16 from 18446744073709551614","remaining":0,"values":[-1],"written":"01"}
+{"name":"uint16 from 18446744073709551614","error":"IllegalArgumentException: requirement failed: -2 is out of unsigned short range","values":[],"written":""}
+{"name":"int32 from 18446744073709551614","remaining":0,"values":[2147483647],"written":"feffffffffffffffff01"}
+{"name":"uint32 from 18446744073709551614","error":"IllegalArgumentException: requirement failed: -2 is out of unsigned int range","values":[],"written":""}
+{"name":"uint31 from 18446744073709551614","error":"IllegalArgumentException: requirement failed: -2 is out of unsigned int range","values":[],"written":""}
+{"name":"int64 from 18446744073709551614","remaining":0,"values":[9223372036854775807],"written":"feffffffffffffffff01"}
+{"name":"uint64 from 18446744073709551614","remaining":0,"values":[18446744073709551614],"written":"feffffffffffffffff01"}
+{"name":"int16 from 18446744073709551615","remaining":0,"values":[0],"written":"00"}
+{"name":"uint16 from 18446744073709551615","error":"IllegalArgumentException: requirement failed: -1 is out of unsigned short range","values":[],"written":""}
+{"name":"int32 from 18446744073709551615","remaining":0,"values":[-2147483648],"written":"ffffffffffffffffff01"}
+{"name":"uint32 from 18446744073709551615","error":"IllegalArgumentException: requirement failed: -1 is out of unsigned int range","values":[],"written":""}
+{"name":"uint31 from 18446744073709551615","error":"IllegalArgumentException: requirement failed: -1 is out of unsigned int range","values":[],"written":""}
+{"name":"int64 from 18446744073709551615","remaining":0,"values":[-9223372036854775808],"written":"ffffffffffffffffff01"}
+{"name":"uint64 from 18446744073709551615","remaining":0,"values":[18446744073709551615],"written":"ffffffffffffffffff01"}
+{"name":"int16: no bytes","error":"BufferUnderflowException: null","values":[],"written":""}
+{"name":"uint16: no bytes","error":"BufferUnderflowException: null","values":[],"written":""}
+{"name":"int32: no bytes","error":"BufferUnderflowException: null","values":[],"written":""}
+{"name":"uint32: no bytes","error":"BufferUnderflowException: null","values":[],"written":""}
+{"name":"uint31: no bytes","error":"BufferUnderflowException: null","values":[],"written":""}
+{"name":"int64: no bytes","error":"BufferUnderflowException: null","values":[],"written":""}
+{"name":"uint64: no bytes","error":"BufferUnderflowException: null","values":[],"written":""}
+{"name":"int16: only continuation","error":"BufferUnderflowException: null","values":[],"written":""}
+{"name":"uint16: only continuation","error":"BufferUnderflowException: null","values":[],"written":""}
+{"name":"int32: only continuation","error":"BufferUnderflowException: null","values":[],"written":""}
+{"name":"uint32: only continuation","error":"BufferUnderflowException: null","values":[],"written":""}
+{"name":"uint31: only continuation","error":"BufferUnderflowException: null","values":[],"written":""}
+{"name":"int64: only continuation","error":"BufferUnderflowException: null","values":[],"written":""}
+{"name":"uint64: only continuation","error":"BufferUnderflowException: null","values":[],"written":""}
+{"name":"int16: truncated","error":"BufferUnderflowException: null","values":[],"written":""}
+{"name":"uint16: truncated","error":"BufferUnderflowException: null","values":[],"written":""}
+{"name":"int32: truncated","error":"BufferUnderflowException: null","values":[],"written":""}
+{"name":"uint32: truncated","error":"BufferUnderflowException: null","values":[],"written":""}
+{"name":"uint31: truncated","error":"BufferUnderflowException: null","values":[],"written":""}
+{"name":"int64: truncated","error":"BufferUnderflowException: null","values":[],"written":""}
+{"name":"uint64: truncated","error":"BufferUnderflowException: null","values":[],"written":""}
+{"name":"int16: zero in two bytes","remaining":0,"values":[0],"written":"00"}
+{"name":"uint16: zero in two bytes","remaining":0,"values":[0],"written":"00"}
+{"name":"int32: zero in two bytes","remaining":0,"values":[0],"written":"00"}
+{"name":"uint32: zero in two bytes","remaining":0,"values":[0],"written":"00"}
+{"name":"uint31: zero in two bytes","remaining":0,"values":[0],"written":"00"}
+{"name":"int64: zero in two bytes","remaining":0,"values":[0],"written":"00"}
+{"name":"uint64: zero in two bytes","remaining":0,"values":[0],"written":"00"}
+{"name":"int16: one in ten bytes","remaining":0,"values":[-1],"written":"01"}
+{"name":"uint16: one in ten bytes","remaining":0,"values":[1],"written":"01"}
+{"name":"int32: one in ten bytes","remaining":0,"values":[-1],"written":"01"}
+{"name":"uint32: one in ten bytes","remaining":0,"values":[1],"written":"01"}
+{"name":"uint31: one in ten bytes","remaining":0,"values":[1],"written":"01"}
+{"name":"int64: one in ten bytes","remaining":0,"values":[-1],"written":"01"}
+{"name":"uint64: one in ten bytes","remaining":0,"values":[1],"written":"01"}
+{"name":"int16: tenth byte 1","remaining":0,"values":[0],"written":"00"}
+{"name":"uint16: tenth byte 1","remaining":0,"values":[0],"written":"00"}
+{"name":"int32: tenth byte 1","remaining":0,"values":[0],"written":"00"}
+{"name":"uint32: tenth byte 1","error":"IllegalArgumentException: requirement failed: -9223372036854775808 is out of unsigned int range","values":[],"written":""}
+{"name":"uint31: tenth byte 1","error":"IllegalArgumentException: requirement failed: -9223372036854775808 is out of unsigned int range","values":[],"written":""}
+{"name":"int64: tenth byte 1","remaining":0,"values":[4611686018427387904],"written":"80808080808080808001"}
+{"name":"uint64: tenth byte 1","remaining":0,"values":[9223372036854775808],"written":"80808080808080808001"}
+{"name":"int16: tenth byte 2 loses its bits","remaining":0,"values":[0],"written":"00"}
+{"name":"uint16: tenth byte 2 loses its bits","remaining":0,"values":[0],"written":"00"}
+{"name":"int32: tenth byte 2 loses its bits","remaining":0,"values":[0],"written":"00"}
+{"name":"uint32: tenth byte 2 loses its bits","remaining":0,"values":[0],"written":"00"}
+{"name":"uint31: tenth byte 2 loses its bits","remaining":0,"values":[0],"written":"00"}
+{"name":"int64: tenth byte 2 loses its bits","remaining":0,"values":[0],"written":"00"}
+{"name":"uint64: tenth byte 2 loses its bits","remaining":0,"values":[0],"written":"00"}
+{"name":"int16: tenth byte 7f keeps one bit","remaining":0,"values":[0],"written":"00"}
+{"name":"uint16: tenth byte 7f keeps one bit","error":"IllegalArgumentException: requirement failed: -1 is out of unsigned short range","values":[],"written":""}
+{"name":"int32: tenth byte 7f keeps one bit","remaining":0,"values":[-2147483648],"written":"ffffffffffffffffff01"}
+{"name":"uint32: tenth byte 7f keeps one bit","error":"IllegalArgumentException: requirement failed: -1 is out of unsigned int range","values":[],"written":""}
+{"name":"uint31: tenth byte 7f keeps one bit","error":"IllegalArgumentException: requirement failed: -1 is out of unsigned int range","values":[],"written":""}
+{"name":"int64: tenth byte 7f keeps one bit","remaining":0,"values":[-9223372036854775808],"written":"ffffffffffffffffff01"}
+{"name":"uint64: tenth byte 7f keeps one bit","remaining":0,"values":[18446744073709551615],"written":"ffffffffffffffffff01"}
+{"name":"int16: tenth byte continues","error":"RuntimeException: Cannot deserialize Long value. Unexpected reader scorex.util.serialization.VLQByteBufferReader with bytes remaining 1","values":[],"written":""}
+{"name":"uint16: tenth byte continues","error":"RuntimeException: Cannot deserialize Long value. Unexpected reader scorex.util.serialization.VLQByteBufferReader with bytes remaining 1","values":[],"written":""}
+{"name":"int32: tenth byte continues","error":"RuntimeException: Cannot deserialize Long value. Unexpected reader scorex.util.serialization.VLQByteBufferReader with bytes remaining 1","values":[],"written":""}
+{"name":"uint32: tenth byte continues","error":"RuntimeException: Cannot deserialize Long value. Unexpected reader scorex.util.serialization.VLQByteBufferReader with bytes remaining 1","values":[],"written":""}
+{"name":"uint31: tenth byte continues","error":"RuntimeException: Cannot deserialize Long value. Unexpected reader scorex.util.serialization.VLQByteBufferReader with bytes remaining 1","values":[],"written":""}
+{"name":"int64: tenth byte continues","error":"RuntimeException: Cannot deserialize Long value. Unexpected reader scorex.util.serialization.VLQByteBufferReader with bytes remaining 1","values":[],"written":""}
+{"name":"uint64: tenth byte continues","error":"RuntimeException: Cannot deserialize Long value. Unexpected reader scorex.util.serialization.VLQByteBufferReader with bytes remaining 1","values":[],"written":""}
+{"name":"int16: tenth byte continues at the end","error":"RuntimeException: Cannot deserialize Long value. Unexpected reader scorex.util.serialization.VLQByteBufferReader with bytes remaining 0","values":[],"written":""}
+{"name":"uint16: tenth byte continues at the end","error":"RuntimeException: Cannot deserialize Long value. Unexpected reader scorex.util.serialization.VLQByteBufferReader with bytes remaining 0","values":[],"written":""}
+{"name":"int32: tenth byte continues at the end","error":"RuntimeException: Cannot deserialize Long value. Unexpected reader scorex.util.serialization.VLQByteBufferReader with bytes remaining 0","values":[],"written":""}
+{"name":"uint32: tenth byte continues at the end","error":"RuntimeException: Cannot deserialize Long value. Unexpected reader scorex.util.serialization.VLQByteBufferReader with bytes remaining 0","values":[],"written":""}
+{"name":"uint31: tenth byte continues at the end","error":"RuntimeException: Cannot deserialize Long value. Unexpected reader scorex.util.serialization.VLQByteBufferReader with bytes remaining 0","values":[],"written":""}
+{"name":"int64: tenth byte continues at the end","error":"RuntimeException: Cannot deserialize Long value. Unexpected reader scorex.util.serialization.VLQByteBufferReader with bytes remaining 0","values":[],"written":""}
+{"name":"uint64: tenth byte continues at the end","error":"RuntimeException: Cannot deserialize Long value. Unexpected reader scorex.util.serialization.VLQByteBufferReader with bytes remaining 0","values":[],"written":""}
+{"name":"byte ff","remaining":0,"values":[255],"written":"ff"}
+{"name":"byte at end","error":"BufferUnderflowException: null","values":[],"written":""}
+{"name":"peek does not advance","remaining":1,"values":[7,7,8],"written":"07"}
+{"name":"peek at end","error":"ArrayIndexOutOfBoundsException: Index 1 out of bounds for length 1","values":[7],"written":"07"}
+{"name":"option tag 00","remaining":0,"values":[false],"written":"00"}
+{"name":"option tag 01","remaining":0,"values":[true],"written":"01"}
+{"name":"option tag 02","remaining":0,"values":[true],"written":"01"}
+{"name":"option tag 80","remaining":0,"values":[true],"written":"01"}
+{"name":"option tag ff","remaining":0,"values":[true],"written":"01"}
+{"name":"option at end","error":"BufferUnderflowException: null","values":[],"written":""}
+{"name":"bytes 0 of 3","remaining":3,"values":[""],"written":""}
+{"name":"bytes up to 0 of 3","remaining":3,"values":[""],"written":""}
+{"name":"bytes 3 of 3","remaining":0,"values":["616263"],"written":"616263"}
+{"name":"bytes up to 3 of 3","remaining":0,"values":["616263"],"written":"616263"}
+{"name":"bytes 4 of 3","error":"IllegalArgumentException: requirement failed: Not enough bytes in the buffer: 4","values":[],"written":""}
+{"name":"bytes up to 4 of 3","remaining":0,"values":["616263"],"written":"616263"}
+{"name":"bytes -1 of 3","error":"NegativeArraySizeException: -1","values":[],"written":""}
+{"name":"bytes up to -1 of 3","error":"NegativeArraySizeException: -1","values":[],"written":""}
+{"name":"huge bytes length","error":"IllegalArgumentException: requirement failed: Not enough bytes in the buffer: 2147483647","values":[],"written":""}
+{"name":"bits 0 of 16","remaining":2,"values":[[]],"written":""}
+{"name":"bits 1 of 16","remaining":1,"values":[[true]],"written":"01"}
+{"name":"bits 7 of 16","remaining":1,"values":[[true,false,true,false,false,true,false]],"written":"25"}
+{"name":"bits 8 of 16","remaining":1,"values":[[true,false,true,false,false,true,false,true]],"written":"a5"}
+{"name":"bits 9 of 16","remaining":0,"values":[[true,false,true,false,false,true,false,true,true]],"written":"a501"}
+{"name":"bits 16 of 16","remaining":0,"values":[[true,false,true,false,false,true,false,true,true,false,false,false,false,false,false,true]],"written":"a581"}
+{"name":"bits 17 of 16","error":"IllegalArgumentException: requirement failed: Not enough bytes in the buffer: 3","values":[],"written":""}
+{"name":"bits -1 of 16","error":"NegativeArraySizeException: -1","values":[],"written":""}
+{"name":"bits -8 of 16","error":"NegativeArraySizeException: -1","values":[],"written":""}
+{"name":"bits -9 of 16","error":"NegativeArraySizeException: -1","values":[],"written":""}
+{"name":"bits drop padding","remaining":0,"values":[[true,true,true]],"written":"07"}
+{"name":"bits all false","remaining":0,"values":[[false,false,false,false,false,false,false,false,false]],"written":"0000"}
+{"name":"huge bits length","error":"NegativeArraySizeException: -268435456","values":[],"written":""}
+{"name":"largest bits length","error":"IllegalArgumentException: requirement failed: Not enough bytes in the buffer: 268435455","values":[],"written":""}
+{"name":"sequence","remaining":0,"values":[300,true,"6162",-3],"written":"ac0201616205"}
+{"name":"sequence stops at failure","error":"BufferUnderflowException: null","values":[5],"written":"05"}
+{"name":"byte at the limit","remaining":1,"values":["0101",1],"written":"010101"}
+{"name":"byte past the limit","error":"ValidationException: Validation failed on ValidationRule(1014,Check that the Reader has not exceeded the position limit.) with args List()","values":["010101"],"written":"010101"}
+{"name":"uint64 at the limit","remaining":1,"values":["0101",1],"written":"010101"}
+{"name":"uint64 past the limit","error":"ValidationException: Validation failed on ValidationRule(1014,Check that the Reader has not exceeded the position limit.) with args List()","values":["010101"],"written":"010101"}
+{"name":"option at the limit","remaining":1,"values":["0101",true],"written":"010101"}
+{"name":"option past the limit","error":"ValidationException: Validation failed on ValidationRule(1014,Check that the Reader has not exceeded the position limit.) with args List()","values":["010101"],"written":"010101"}
+{"name":"bytes:1 at the limit","remaining":1,"values":["0101","01"],"written":"010101"}
+{"name":"bytes:1 past the limit","error":"ValidationException: Validation failed on ValidationRule(1014,Check that the Reader has not exceeded the position limit.) with args List()","values":["010101"],"written":"010101"}
+{"name":"bytesUpTo:1 at the limit","remaining":1,"values":["0101","01"],"written":"010101"}
+{"name":"bytesUpTo:1 past the limit","error":"ValidationException: Validation failed on ValidationRule(1014,Check that the Reader has not exceeded the position limit.) with args List()","values":["010101"],"written":"010101"}
+{"name":"bits:1 at the limit","remaining":1,"values":["0101",[true]],"written":"010101"}
+{"name":"bits:1 past the limit","error":"ValidationException: Validation failed on ValidationRule(1014,Check that the Reader has not exceeded the position limit.) with args List()","values":["010101"],"written":"010101"}
+{"name":"peek at the limit","remaining":2,"values":["0101",1],"written":"0101"}
+{"name":"peek past the limit","remaining":1,"values":["010101",1],"written":"010101"}
+{"name":"bytes:0 at the limit","remaining":2,"values":["0101",""],"written":"0101"}
+{"name":"bytes:0 past the limit","error":"ValidationException: Validation failed on ValidationRule(1014,Check that the Reader has not exceeded the position limit.) with args List()","values":["010101"],"written":"010101"}
+{"name":"bits:0 at the limit","remaining":2,"values":["0101",[]],"written":"0101"}
+{"name":"bits:0 past the limit","error":"ValidationException: Validation failed on ValidationRule(1014,Check that the Reader has not exceeded the position limit.) with args List()","values":["010101"],"written":"010101"}
+{"name":"read across the limit","remaining":0,"values":["0101010101"],"written":"0101010101"}
+{"name":"integer across the limit","remaining":0,"values":[1,16384],"written":"01808001"}
