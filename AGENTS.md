@@ -12,6 +12,9 @@ make lint     # golangci-lint
 make fixtures # regenerate expected values from the reference node (Docker)
 ```
 
+CI also checks formatting that `make format` does not apply. Run
+`golangci-lint fmt`, then `golangci-lint fmt --enable=gofumpt`.
+
 ## Conformance
 
 - The node accepts every block the reference node accepts and rejects every
