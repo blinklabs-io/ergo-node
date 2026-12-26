@@ -52,3 +52,22 @@ needing Docker or a JVM. Only tests import `conformance`. See
 One writer applies blocks. A block's state changes, the new root digest and the
 chain index commit in a single atomic batch, so a crash leaves either the old
 state or the new one.
+
+## Storage
+
+`storage.DB` offers atomic batches, snapshots and ordered scans. The only
+implementation uses Badger. `storage/keys.go` documents the key formats, and a
+database records the schema version they belong to. A database of any other
+version does not open.
+
+Badger limits the size of a transaction, and one valid block can change more of
+the state than fits. Larger batches go through a journal that is completed when
+the database is next opened, so callers never split a batch. See
+`storage/journal.go`.
+
+No value may reach 1 MiB, because Badger would move it to its value log, where it
+logs some failures instead of returning them. Block sections can be larger, so
+`storage.PutSection` stores them in parts.
+
+Commits reach the disk before they return unless `Options.NoSync` is set. A
+killed process loses no committed batch either way.
