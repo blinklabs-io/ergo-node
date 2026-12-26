@@ -1,0 +1,17 @@
+# Generated automatically by org-governance-bot. Do not edit manually.
+name: "govulncheck"
+
+on:
+  schedule:
+    - cron: 0 0 * * 1
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  security-events: write
+
+jobs:
+  orchestrate:
+    uses: blinklabs-io/shared-actions/.github/workflows/reuseable-govulncheck.yml@a9b733b6fa031ab612bcc7de128e976dddfd37cf
+    with:
+      go-version: 1.26.x
