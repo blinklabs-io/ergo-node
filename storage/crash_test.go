@@ -28,7 +28,10 @@ import (
 )
 
 // The crash tests run this test binary again as a child that writes to a
-// database until it is killed.
+// database until it is killed. They must not run in parallel with other tests:
+// between fork and exec a child shares every open file of this process,
+// including Badger's directory locks, so a database another test has just
+// closed can still be locked when that test reopens it.
 const (
 	childDirEnv  = "ERGO_NODE_TEST_CRASH_DIR"
 	childStepEnv = "ERGO_NODE_TEST_CRASH_STEP"
@@ -113,7 +116,6 @@ func child(t *testing.T, dir, at string) *exec.Cmd {
 }
 
 func TestKilledWhileCommitting(t *testing.T) {
-	t.Parallel()
 	dir := t.TempDir()
 	for round := range 8 {
 		cmd := child(t, dir, "")
@@ -151,7 +153,6 @@ func TestKilledWhileCommitting(t *testing.T) {
 }
 
 func TestKilledAtEachStepOfALargeBatch(t *testing.T) {
-	t.Parallel()
 	for at, want := range map[step]uint32{
 		stepPartJournaled: 1,
 		stepJournaled:     1,
@@ -161,7 +162,6 @@ func TestKilledAtEachStepOfALargeBatch(t *testing.T) {
 		stepUnmarked:      2,
 	} {
 		t.Run(strconv.Itoa(int(at)), func(t *testing.T) {
-			t.Parallel()
 			dir := t.TempDir()
 			db := openDir(t, dir)
 			require.NoError(t, largeBatch(db, 1).Commit())
