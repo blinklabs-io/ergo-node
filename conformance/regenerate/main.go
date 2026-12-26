@@ -139,7 +139,33 @@ func replace(path string, data []byte) error {
 	for _, line := range difference(old, data) {
 		fmt.Printf("%s: %s\n", path, line)
 	}
-	return os.WriteFile(path, data, 0o600)
+	return writeFile(path, data)
+}
+
+// writeFile swaps in a complete new file, so a failed or interrupted write
+// leaves the old one as it was.
+func writeFile(path string, data []byte) (err error) {
+	mode := fs.FileMode(0o600)
+	if info, err := os.Stat(path); err == nil {
+		mode = info.Mode().Perm()
+	}
+	tmp, err := os.CreateTemp(filepath.Dir(path), filepath.Base(path)+".*.tmp")
+	if err != nil {
+		return err
+	}
+	defer func() {
+		if err != nil {
+			err = errors.Join(err, os.Remove(tmp.Name()))
+		}
+	}()
+	_, err = tmp.Write(data)
+	if err == nil {
+		err = tmp.Chmod(mode)
+	}
+	if err = errors.Join(err, tmp.Close()); err != nil {
+		return err
+	}
+	return os.Rename(tmp.Name(), path)
 }
 
 // difference describes how the lines of a file changed, naming the first byte

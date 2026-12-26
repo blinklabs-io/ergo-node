@@ -15,9 +15,12 @@
 package main
 
 import (
+	"os"
+	"path/filepath"
 	"testing"
 
 	"github.com/stretchr/testify/assert"
+	"github.com/stretchr/testify/require"
 )
 
 func TestDifference(t *testing.T) {
@@ -34,4 +37,35 @@ func TestDifference(t *testing.T) {
 		[]string{"line 2 removed"},
 		difference([]byte("same\nold"), []byte("same")),
 	)
+}
+
+func TestReplaceNeverWritesIntoTheOldFile(t *testing.T) {
+	t.Parallel()
+	dir := t.TempDir()
+	path, old := filepath.Join(dir, "fixture"), filepath.Join(dir, "old")
+	require.NoError(t, os.WriteFile(path, []byte("before"), 0o600))
+	// A second link still shows the old file's content after the swap.
+	require.NoError(t, os.Link(path, old))
+
+	require.NoError(t, replace(path, []byte("after")))
+	got, err := os.ReadFile(path)
+	require.NoError(t, err)
+	assert.Equal(t, "after", string(got))
+	got, err = os.ReadFile(old)
+	require.NoError(t, err)
+	assert.Equal(t, "before", string(got))
+}
+
+func TestFailedWriteLeavesNoTemporaryFile(t *testing.T) {
+	t.Parallel()
+	dir := t.TempDir()
+	// A directory cannot be replaced by a file, so the rename fails.
+	path := filepath.Join(dir, "fixture")
+	require.NoError(t, os.Mkdir(path, 0o700))
+
+	require.Error(t, writeFile(path, []byte("after")))
+	entries, err := os.ReadDir(dir)
+	require.NoError(t, err)
+	require.Len(t, entries, 1)
+	assert.Equal(t, "fixture", entries[0].Name())
 }
