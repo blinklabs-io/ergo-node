@@ -1,0 +1,170 @@
+[
+  {
+    "network": "mainnet",
+    "height": 1,
+    "headerId": "b0244dfc267baca974a4caee06120321562784303a8a688976ae56170e4d175b",
+    "covers": "Genesis",
+    "sha256": "21694cea551756918f9aea4341bfceb260df36796a27c8e678276134507bc568"
+  },
+  {
+    "network": "mainnet",
+    "height": 417791,
+    "headerId": "b21a1c00412b84033185f3cf6cdd345c4276628f3dda1e63b8502a4923c8e2bc",
+    "covers": "Last Autolykos v1 block",
+    "sha256": "da27c70d3bde6e4c8ba6e985ac25697db6b1e36393de5d47b5b01e48c4175967"
+  },
+  {
+    "network": "mainnet",
+    "height": 417792,
+    "headerId": "0ba60a7db44877aade553beb05200f7d67b586945418d733e455840d283e0508",
+    "covers": "Autolykos v2 and block version 2",
+    "sha256": "01da8abd888478827621c686ee26d89061de6586331b5d5ee600c4c8a0dd435d"
+  },
+  {
+    "network": "mainnet",
+    "height": 777216,
+    "headerId": "bf8e3ed922d8cae66522b72342e2b95e071290ea3cbc2157540908bb56f62853",
+    "covers": "Last block before EIP-27",
+    "sha256": "518ba5da89f5fc8a38d43e56d881f6fb6738530d98a05bcc72a2013f3c8f2f5d"
+  },
+  {
+    "network": "mainnet",
+    "height": 777217,
+    "headerId": "c16599b77e47bd81aabaf35efad2aac5af4f99a759bf3237fe4acb12e037e4b4",
+    "covers": "EIP-27 re-emission",
+    "sha256": "fd5d286bfe7d6aeb48115946ad3ad56dc0352705e4fcead7d1d29c881f398a53"
+  },
+  {
+    "network": "mainnet",
+    "height": 824320,
+    "headerId": "cf237375bc13610ea0e6804e12bf2d7bf85fcf3c047f92dac909e755fcd3ea42",
+    "covers": "Start of the voting for block version 3 and a voted change of the output cost",
+    "sha256": "95c4c4c9225a0b2ab601caf2ecef831c548dc9d756cef34069c381759630a15e"
+  },
+  {
+    "network": "mainnet",
+    "height": 844672,
+    "headerId": "2c1c2e96f0d601242d0da085867d7309215bcfcc58428fe9ac19ae63868b932c",
+    "covers": "Last block before EIP-37",
+    "sha256": "7e36234b4791e0305b45cd757878244be4057d546d792983db363298522a6cf2"
+  },
+  {
+    "network": "mainnet",
+    "height": 844673,
+    "headerId": "eb5d4fecc4b76d1c754fa2a3d257b0d025940edcc6d66e406096e916688865f8",
+    "covers": "EIP-37 difficulty",
+    "sha256": "9448de1fc33a0c29d71d21c25ac1263b0495365a4808f23fe5344a203b6b0c34"
+  },
+  {
+    "network": "mainnet",
+    "height": 845824,
+    "headerId": "41b0eaf04bdcd134f941fe3fad7f8d54171f1b3f482d689dd81e7ad98e78e5d2",
+    "covers": "Voted change of the input cost",
+    "sha256": "bb3b75f5ea319edc22623d1f6efce85e503ee3aeee1955ab82f25a4d453a0cfd"
+  },
+  {
+    "network": "mainnet",
+    "height": 889855,
+    "headerId": "731ca1c06203fb498fbaecec1b9bf232baa67c2b6f3f0cea4a8e0303158fcd2e",
+    "covers": "Last block of version 2",
+    "sha256": "0e8040510f8ea20a49212a675c46d238c61186fde4732f74a3189563cb5316f4"
+  },
+  {
+    "network": "mainnet",
+    "height": 889856,
+    "headerId": "a87839560f94f86c38757e1781fa6a7dd0116c358f9568f9ee674eeae8cc2058",
+    "covers": "Block version 3",
+    "sha256": "36de2343a6a3f27753ae9d3e5cfb84a82e8e9356ef81ff0fbc8b03aadf1453dc"
+  },
+  {
+    "network": "mainnet",
+    "height": 1051312,
+    "headerId": "b2140e60ba6b3934dc60bfd79ac37f31d646437533978ff7039b4e3b219f45bd",
+    "covers": "Storage rent spends",
+    "sha256": "5ecf1274b0c617c6b9cf66019e7c90cb814dedabd8e588b55b4a203ea3d94edb"
+  },
+  {
+    "network": "mainnet",
+    "height": 1336330,
+    "headerId": "2282f6a6b049817ce34b352f08a60a99fedcd4a5f9dfcc24ce04348056baf2b9",
+    "covers": "Storage rent spends in several transactions",
+    "sha256": "ed32d9e05f98045313a6cea8aebbb4b103ea9659030ccd7ac4e603f7c38735ed"
+  },
+  {
+    "network": "mainnet",
+    "height": 1551360,
+    "headerId": "c22afdc663ab6cc2c38176d1198d119cacfbd5885d42df1c2261d7759cb98b74",
+    "covers": "Validation rule changes proposed for block version 4",
+    "sha256": "97534eaeff34b751c22bfbaf2cdf3cff8069c238b2f7ebdba35e3cfc8e6f59a5"
+  },
+  {
+    "network": "mainnet",
+    "height": 1628159,
+    "headerId": "e8804b6cc821feb1222dd47b044a8c29b2f23a9246005cf7c5be8ba4a0db7e93",
+    "covers": "Last block of version 3",
+    "sha256": "df8bf33ca06169757703749feb9d27a316fbe8cb6b100ca866e31c78e3004fdd"
+  },
+  {
+    "network": "mainnet",
+    "height": 1628160,
+    "headerId": "90d5fadaaabbc5f2bda3b6368691ecfcb5ee4c5c668badb1ce22c77751804110",
+    "covers": "Block version 4",
+    "sha256": "f4980bd72e26faaedf2b2ae1ce5b5fb75b37a056af3b0ae06b270d2e7a60997b"
+  },
+  {
+    "network": "mainnet",
+    "height": 1629184,
+    "headerId": "17948f8d01a1cc3c2af8487292ee196f6c2d3ebfbb690f77d1610399de99b86b",
+    "covers": "First parameters after block version 4, with sub-blocks",
+    "sha256": "b694071aeec10f93b4a605707e6dbb9aae73667e342fc31101bcf7c4395f119a"
+  },
+  {
+    "network": "mainnet",
+    "height": 1645589,
+    "headerId": "f1ce3426629cf057747ec6632d4acee4aefac23f7c8a1eb98b7febe48910b883",
+    "covers": "Storage rent spends in block version 4",
+    "sha256": "0d6028a2e8c520cdb20c18639c5e4dc68ad59e5cd686e0a59c15a028466e698d"
+  },
+  {
+    "network": "mainnet",
+    "height": 1677771,
+    "headerId": "33d5c5fbee555af94da976259612161f0300751b0bf6510c068db6b80a676145",
+    "covers": "Storage rent spends of whole boxes",
+    "sha256": "b38705db6ab3808006fbe9a45670ab80b4fb42641f03bcc041a8203e9a1aa70e"
+  },
+  {
+    "network": "mainnet",
+    "height": 1884999,
+    "headerId": "f1877bb6aa026f0f20c1ae9354f50bf66ccec4e4a41703fa9660423a01f5847b",
+    "covers": "Last block before the height-gated transaction rules",
+    "sha256": "606440493f31ed39ae4a8e00ea4ca4a6c4ca71bcbc8a55340648880c5c2bc95b"
+  },
+  {
+    "network": "mainnet",
+    "height": 1885000,
+    "headerId": "a248e07efb442b5e92ad05693773d05bd14887c4fb0b5cfcb45f41a8c4d25c9c",
+    "covers": "Height-gated transaction rules",
+    "sha256": "491500a24864344875fe8c3e9d3dcb722888e48200f9435ec739c942a8d6de6b"
+  },
+  {
+    "network": "testnet",
+    "height": 599349,
+    "headerId": "f4295e889b542a8ee4456473f3e2f0c5366f3bb865bba3a5ef96fa725ea0881a",
+    "covers": "Many outputs with version 4 scripts",
+    "sha256": "7bde4cb006785823094cb795bd93fd1e7c2584c84888cf619f57a14d0c02a989"
+  },
+  {
+    "network": "testnet",
+    "height": 682872,
+    "headerId": "e1b6e02224959b945e8a63a8daa72002849dbe97d96283ba9548f3b465979eb3",
+    "covers": "Version 4 scripts with large AD proofs",
+    "sha256": "b0c22fa29505f62815b5eda1171f4221b31727d96d322db7c9df9775e698f851"
+  },
+  {
+    "network": "testnet",
+    "height": 693109,
+    "headerId": "cca3e358b65fc7c4ec5575567efe80b8b099e7138b054c59fd05bd8e52e6cdb1",
+    "covers": "Version 4 scripts",
+    "sha256": "082e67318869fcb49db960c05542600e5f9c4d7728bd1300c378120f1232a165"
+  }
+]

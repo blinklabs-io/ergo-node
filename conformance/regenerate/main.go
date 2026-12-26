@@ -27,19 +27,17 @@ import (
 	"fmt"
 	"io/fs"
 	"os"
-	"os/exec"
 	"path/filepath"
 	"regexp"
 	"strings"
 
 	"github.com/blinklabs-io/ergo-node/conformance"
+	"github.com/blinklabs-io/ergo-node/conformance/internal/oracle"
 )
 
 const (
-	oracleDir = "conformance/oracle"
 	dataDir   = "conformance/testdata"
-	image     = "ergo-node-oracle"
-	runOracle = "docker run --rm -i " + image
+	runOracle = "docker run --rm -i " + oracle.Image
 )
 
 var referenceImage = regexp.MustCompile(`(?m)^FROM (\S+) AS reference$`)
@@ -52,7 +50,7 @@ func main() {
 }
 
 func run(ctx context.Context) error {
-	dockerfile, err := os.ReadFile(filepath.Join(oracleDir, "Dockerfile"))
+	dockerfile, err := os.ReadFile(filepath.Join(oracle.Dir, "Dockerfile"))
 	if err != nil {
 		return err
 	}
@@ -60,12 +58,10 @@ func run(ctx context.Context) error {
 	if match == nil {
 		return errors.New("no reference image in the oracle Dockerfile")
 	}
-	built, err := docker(ctx, nil, "build", "--quiet", "--tag", image, oracleDir)
+	reference, err := oracle.Build(ctx)
 	if err != nil {
 		return err
 	}
-	// Another checkout can move the tag, so every suite runs this exact build.
-	id := strings.TrimSpace(string(built))
 
 	paths, err := filepath.Glob(filepath.Join(dataDir, "*.requests.jsonl"))
 	if err != nil {
@@ -78,7 +74,7 @@ func run(ctx context.Context) error {
 		if err != nil {
 			return err
 		}
-		responses, err := docker(ctx, requests, "run", "--rm", "-i", id)
+		responses, err := reference.Ask(ctx, requests)
 		if err != nil {
 			return fmt.Errorf("%s: %w", path, err)
 		}
@@ -119,18 +115,6 @@ func run(ctx context.Context) error {
 	return nil
 }
 
-func docker(ctx context.Context, stdin []byte, command string, args ...string) ([]byte, error) {
-	args = append([]string{command}, args...)
-	cmd := exec.CommandContext(ctx, "docker", args...) //nolint:gosec // callers pass constants
-	cmd.Stdin = bytes.NewReader(stdin)
-	cmd.Stderr = os.Stderr
-	out, err := cmd.Output()
-	if err != nil {
-		return nil, fmt.Errorf("docker %s: %w", command, err)
-	}
-	return out, nil
-}
-
 func replace(path string, data []byte) error {
 	old, err := os.ReadFile(path)
 	if err != nil && !errors.Is(err, fs.ErrNotExist) {
@@ -139,33 +123,7 @@ func replace(path string, data []byte) error {
 	for _, line := range difference(old, data) {
 		fmt.Printf("%s: %s\n", path, line)
 	}
-	return writeFile(path, data)
-}
-
-// writeFile swaps in a complete new file, so a failed or interrupted write
-// leaves the old one as it was.
-func writeFile(path string, data []byte) (err error) {
-	mode := fs.FileMode(0o600)
-	if info, err := os.Stat(path); err == nil {
-		mode = info.Mode().Perm()
-	}
-	tmp, err := os.CreateTemp(filepath.Dir(path), filepath.Base(path)+".*.tmp")
-	if err != nil {
-		return err
-	}
-	defer func() {
-		if err != nil {
-			err = errors.Join(err, os.Remove(tmp.Name()))
-		}
-	}()
-	_, err = tmp.Write(data)
-	if err == nil {
-		err = tmp.Chmod(mode)
-	}
-	if err = errors.Join(err, tmp.Close()); err != nil {
-		return err
-	}
-	return os.Rename(tmp.Name(), path)
+	return oracle.WriteFile(path, data)
 }
 
 // difference describes how the lines of a file changed, naming the first byte

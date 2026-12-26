@@ -15,6 +15,24 @@
       "requestsSha256": "7a5c3b73c51e499eb6cb7071d7380683019191939c64ae147ab34a1011c3cc26"
     },
     {
+      "name": "hash.responses.jsonl",
+      "command": "docker run --rm -i ergo-node-oracle < hash.requests.jsonl",
+      "sha256": "2c4dfef063c22d3e07b3acb7fef4e8323b6f9e17850c3938e92f0c17947bf8bd",
+      "requestsSha256": "b708138bdeba408e62fb80cee5f5fd14a72e103d98e39793bb9f4156bf2a0715"
+    },
+    {
+      "name": "merkle.responses.jsonl",
+      "command": "docker run --rm -i ergo-node-oracle < merkle.requests.jsonl",
+      "sha256": "a0a61f306bb29c4a4b8e68c94f9bdbbb142d20b56384d4a3aa07d6695d341bef",
+      "requestsSha256": "607ee5ef24a4b685acb41a49731b317de15cdc3bac64cadd937e0ecc6eed9d62"
+    },
+    {
+      "name": "merkleproof.responses.jsonl",
+      "command": "docker run --rm -i ergo-node-oracle < merkleproof.requests.jsonl",
+      "sha256": "d87bb7af94406dbf5ebd527b720c0f011e998387251212ec867eb1365e8c761e",
+      "requestsSha256": "132ddcba9f341edc5821931ffa0e44b4f159a0f096eb2f099d7ed9f33585a9b2"
+    },
+    {
       "name": "params.responses.jsonl",
       "command": "docker run --rm -i ergo-node-oracle < params.requests.jsonl",
       "sha256": "317935e63111f6a15d3ce33b9ea9327ba69df23adbb20da1288fb9dd5abc82d6",

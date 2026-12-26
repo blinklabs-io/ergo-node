@@ -11,7 +11,11 @@ the answers it gave, so tests need neither Docker nor a JVM.
 | `testdata/<suite>.responses.jsonl` | Answers in the same order. Generated. |
 | `testdata/manifest.json` | Reference version, commands and checksums. Generated. |
 
-Tests read a suite with `conformance.Requests` and `conformance.Responses`.
+| `corpus/index.json` | Captured blocks and why each is there. Checksums are generated. |
+| `corpus/<network>-<height>.json.gz` | A captured block. Generated. |
+
+Tests read a suite with `conformance.Requests` and `conformance.Responses`, and
+the captured blocks with `conformance.Corpus`.
 
 ## Adding or updating values
 
@@ -24,6 +28,25 @@ Tests read a suite with `conformance.Requests` and `conformance.Responses`.
 To move to another reference release, change the tag and digest of the
 `reference` image in `oracle/Dockerfile` and run `make fixtures`.
 
+## Captured blocks
+
+`corpus` holds real blocks from both sides of every rule change, from voting
+epochs that changed parameters, and with storage rent spends and version 4
+scripts. Each has its binary sections with AD proofs, the ten headers below it
+and the extension that carries its epoch's parameters. The oracle checked every
+section against the header.
+
+To add a block, add it to `corpus/index.json` with an empty `sha256` and run the
+capture tool with the REST API of a node that has the block and its AD proofs:
+
+```
+go run ./conformance/capture -mainnet URL -testnet URL
+```
+
+Nodes discard old AD proofs, so blocks of this size are kept in Git: they may
+not be available again. Do not commit a file over 1 MiB. Add data of that size
+to a test by downloading it and checking it against a recorded checksum.
+
 ## Requests
 
 Every request has a unique `name`, which its answer repeats, and an `op`. An
@@ -35,6 +58,10 @@ explains a rejection and is not something to match.
 | `params` | | Chain and network settings of every network |
 | `read` | `bytes`, `as`, optional `limit` | The primitives in `bytes`, up to the first that cannot be read, their bytes when written again, and how many bytes were left unread |
 | `group` | `function`, `points`, and `exponent` for `exponentiate` | The resulting group element |
+| `hash` | `bytes` | Blake2b-256 and SHA-256 |
+| `merkle` | `leaves`, `indices` | The root, a proof of each leaf, and a batch proof of `indices` |
+| `merkleProof` | `batch`, `root` | The batch proof when written again, and whether it is valid |
+| `sections` | `network`, `block`, `parents`, `epochExtension` | A captured block. The capture tool asks this. |
 | `parse` | `type`, `bytes`, `scriptVersion` for `ergoTree` and `value` | The object serialized again, its `id` where it has one, and how many bytes were left unread |
 | `script` | A spend and `input`, the index to evaluate | Whether the input verifies and its total cost, and the reduced proposition with the cost of reduction where the script can be reduced |
 | `transaction` | A spend | Validation cost, and the binary form of everything in the request |
