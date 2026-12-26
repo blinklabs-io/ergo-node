@@ -60,7 +60,11 @@ Unknown keys in the file and combinations the node cannot run with are errors.
 ```sh
 make test
 make lint
+make fixtures   # needs Docker
 ```
+
+`make fixtures` regenerates the expected values that the tests take from the
+reference node. See [conformance/README.md](conformance/README.md).
 
 [ARCHITECTURE.md](ARCHITECTURE.md) describes the package layout and dependency
 rules.

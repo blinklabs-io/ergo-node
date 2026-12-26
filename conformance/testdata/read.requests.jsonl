@@ -1,0 +1,307 @@
+{"name": "int16 from 0", "op": "read", "bytes": "00", "as": ["int16"]}
+{"name": "uint16 from 0", "op": "read", "bytes": "00", "as": ["uint16"]}
+{"name": "int32 from 0", "op": "read", "bytes": "00", "as": ["int32"]}
+{"name": "uint32 from 0", "op": "read", "bytes": "00", "as": ["uint32"]}
+{"name": "uint31 from 0", "op": "read", "bytes": "00", "as": ["uint31"]}
+{"name": "int64 from 0", "op": "read", "bytes": "00", "as": ["int64"]}
+{"name": "uint64 from 0", "op": "read", "bytes": "00", "as": ["uint64"]}
+{"name": "int16 from 1", "op": "read", "bytes": "01", "as": ["int16"]}
+{"name": "uint16 from 1", "op": "read", "bytes": "01", "as": ["uint16"]}
+{"name": "int32 from 1", "op": "read", "bytes": "01", "as": ["int32"]}
+{"name": "uint32 from 1", "op": "read", "bytes": "01", "as": ["uint32"]}
+{"name": "uint31 from 1", "op": "read", "bytes": "01", "as": ["uint31"]}
+{"name": "int64 from 1", "op": "read", "bytes": "01", "as": ["int64"]}
+{"name": "uint64 from 1", "op": "read", "bytes": "01", "as": ["uint64"]}
+{"name": "int16 from 2", "op": "read", "bytes": "02", "as": ["int16"]}
+{"name": "uint16 from 2", "op": "read", "bytes": "02", "as": ["uint16"]}
+{"name": "int32 from 2", "op": "read", "bytes": "02", "as": ["int32"]}
+{"name": "uint32 from 2", "op": "read", "bytes": "02", "as": ["uint32"]}
+{"name": "uint31 from 2", "op": "read", "bytes": "02", "as": ["uint31"]}
+{"name": "int64 from 2", "op": "read", "bytes": "02", "as": ["int64"]}
+{"name": "uint64 from 2", "op": "read", "bytes": "02", "as": ["uint64"]}
+{"name": "int16 from 127", "op": "read", "bytes": "7f", "as": ["int16"]}
+{"name": "uint16 from 127", "op": "read", "bytes": "7f", "as": ["uint16"]}
+{"name": "int32 from 127", "op": "read", "bytes": "7f", "as": ["int32"]}
+{"name": "uint32 from 127", "op": "read", "bytes": "7f", "as": ["uint32"]}
+{"name": "uint31 from 127", "op": "read", "bytes": "7f", "as": ["uint31"]}
+{"name": "int64 from 127", "op": "read", "bytes": "7f", "as": ["int64"]}
+{"name": "uint64 from 127", "op": "read", "bytes": "7f", "as": ["uint64"]}
+{"name": "int16 from 128", "op": "read", "bytes": "8001", "as": ["int16"]}
+{"name": "uint16 from 128", "op": "read", "bytes": "8001", "as": ["uint16"]}
+{"name": "int32 from 128", "op": "read", "bytes": "8001", "as": ["int32"]}
+{"name": "uint32 from 128", "op": "read", "bytes": "8001", "as": ["uint32"]}
+{"name": "uint31 from 128", "op": "read", "bytes": "8001", "as": ["uint31"]}
+{"name": "int64 from 128", "op": "read", "bytes": "8001", "as": ["int64"]}
+{"name": "uint64 from 128", "op": "read", "bytes": "8001", "as": ["uint64"]}
+{"name": "int16 from 129", "op": "read", "bytes": "8101", "as": ["int16"]}
+{"name": "uint16 from 129", "op": "read", "bytes": "8101", "as": ["uint16"]}
+{"name": "int32 from 129", "op": "read", "bytes": "8101", "as": ["int32"]}
+{"name": "uint32 from 129", "op": "read", "bytes": "8101", "as": ["uint32"]}
+{"name": "uint31 from 129", "op": "read", "bytes": "8101", "as": ["uint31"]}
+{"name": "int64 from 129", "op": "read", "bytes": "8101", "as": ["int64"]}
+{"name": "uint64 from 129", "op": "read", "bytes": "8101", "as": ["uint64"]}
+{"name": "int16 from 16383", "op": "read", "bytes": "ff7f", "as": ["int16"]}
+{"name": "uint16 from 16383", "op": "read", "bytes": "ff7f", "as": ["uint16"]}
+{"name": "int32 from 16383", "op": "read", "bytes": "ff7f", "as": ["int32"]}
+{"name": "uint32 from 16383", "op": "read", "bytes": "ff7f", "as": ["uint32"]}
+{"name": "uint31 from 16383", "op": "read", "bytes": "ff7f", "as": ["uint31"]}
+{"name": "int64 from 16383", "op": "read", "bytes": "ff7f", "as": ["int64"]}
+{"name": "uint64 from 16383", "op": "read", "bytes": "ff7f", "as": ["uint64"]}
+{"name": "int16 from 16384", "op": "read", "bytes": "808001", "as": ["int16"]}
+{"name": "uint16 from 16384", "op": "read", "bytes": "808001", "as": ["uint16"]}
+{"name": "int32 from 16384", "op": "read", "bytes": "808001", "as": ["int32"]}
+{"name": "uint32 from 16384", "op": "read", "bytes": "808001", "as": ["uint32"]}
+{"name": "uint31 from 16384", "op": "read", "bytes": "808001", "as": ["uint31"]}
+{"name": "int64 from 16384", "op": "read", "bytes": "808001", "as": ["int64"]}
+{"name": "uint64 from 16384", "op": "read", "bytes": "808001", "as": ["uint64"]}
+{"name": "int16 from 32767", "op": "read", "bytes": "ffff01", "as": ["int16"]}
+{"name": "uint16 from 32767", "op": "read", "bytes": "ffff01", "as": ["uint16"]}
+{"name": "int32 from 32767", "op": "read", "bytes": "ffff01", "as": ["int32"]}
+{"name": "uint32 from 32767", "op": "read", "bytes": "ffff01", "as": ["uint32"]}
+{"name": "uint31 from 32767", "op": "read", "bytes": "ffff01", "as": ["uint31"]}
+{"name": "int64 from 32767", "op": "read", "bytes": "ffff01", "as": ["int64"]}
+{"name": "uint64 from 32767", "op": "read", "bytes": "ffff01", "as": ["uint64"]}
+{"name": "int16 from 32768", "op": "read", "bytes": "808002", "as": ["int16"]}
+{"name": "uint16 from 32768", "op": "read", "bytes": "808002", "as": ["uint16"]}
+{"name": "int32 from 32768", "op": "read", "bytes": "808002", "as": ["int32"]}
+{"name": "uint32 from 32768", "op": "read", "bytes": "808002", "as": ["uint32"]}
+{"name": "uint31 from 32768", "op": "read", "bytes": "808002", "as": ["uint31"]}
+{"name": "int64 from 32768", "op": "read", "bytes": "808002", "as": ["int64"]}
+{"name": "uint64 from 32768", "op": "read", "bytes": "808002", "as": ["uint64"]}
+{"name": "int16 from 65535", "op": "read", "bytes": "ffff03", "as": ["int16"]}
+{"name": "uint16 from 65535", "op": "read", "bytes": "ffff03", "as": ["uint16"]}
+{"name": "int32 from 65535", "op": "read", "bytes": "ffff03", "as": ["int32"]}
+{"name": "uint32 from 65535", "op": "read", "bytes": "ffff03", "as": ["uint32"]}
+{"name": "uint31 from 65535", "op": "read", "bytes": "ffff03", "as": ["uint31"]}
+{"name": "int64 from 65535", "op": "read", "bytes": "ffff03", "as": ["int64"]}
+{"name": "uint64 from 65535", "op": "read", "bytes": "ffff03", "as": ["uint64"]}
+{"name": "int16 from 65536", "op": "read", "bytes": "808004", "as": ["int16"]}
+{"name": "uint16 from 65536", "op": "read", "bytes": "808004", "as": ["uint16"]}
+{"name": "int32 from 65536", "op": "read", "bytes": "808004", "as": ["int32"]}
+{"name": "uint32 from 65536", "op": "read", "bytes": "808004", "as": ["uint32"]}
+{"name": "uint31 from 65536", "op": "read", "bytes": "808004", "as": ["uint31"]}
+{"name": "int64 from 65536", "op": "read", "bytes": "808004", "as": ["int64"]}
+{"name": "uint64 from 65536", "op": "read", "bytes": "808004", "as": ["uint64"]}
+{"name": "int16 from 1073741823", "op": "read", "bytes": "ffffffff03", "as": ["int16"]}
+{"name": "uint16 from 1073741823", "op": "read", "bytes": "ffffffff03", "as": ["uint16"]}
+{"name": "int32 from 1073741823", "op": "read", "bytes": "ffffffff03", "as": ["int32"]}
+{"name": "uint32 from 1073741823", "op": "read", "bytes": "ffffffff03", "as": ["uint32"]}
+{"name": "uint31 from 1073741823", "op": "read", "bytes": "ffffffff03", "as": ["uint31"]}
+{"name": "int64 from 1073741823", "op": "read", "bytes": "ffffffff03", "as": ["int64"]}
+{"name": "uint64 from 1073741823", "op": "read", "bytes": "ffffffff03", "as": ["uint64"]}
+{"name": "int16 from 1073741824", "op": "read", "bytes": "8080808004", "as": ["int16"]}
+{"name": "uint16 from 1073741824", "op": "read", "bytes": "8080808004", "as": ["uint16"]}
+{"name": "int32 from 1073741824", "op": "read", "bytes": "8080808004", "as": ["int32"]}
+{"name": "uint32 from 1073741824", "op": "read", "bytes": "8080808004", "as": ["uint32"]}
+{"name": "uint31 from 1073741824", "op": "read", "bytes": "8080808004", "as": ["uint31"]}
+{"name": "int64 from 1073741824", "op": "read", "bytes": "8080808004", "as": ["int64"]}
+{"name": "uint64 from 1073741824", "op": "read", "bytes": "8080808004", "as": ["uint64"]}
+{"name": "int16 from 2147483647", "op": "read", "bytes": "ffffffff07", "as": ["int16"]}
+{"name": "uint16 from 2147483647", "op": "read", "bytes": "ffffffff07", "as": ["uint16"]}
+{"name": "int32 from 2147483647", "op": "read", "bytes": "ffffffff07", "as": ["int32"]}
+{"name": "uint32 from 2147483647", "op": "read", "bytes": "ffffffff07", "as": ["uint32"]}
+{"name": "uint31 from 2147483647", "op": "read", "bytes": "ffffffff07", "as": ["uint31"]}
+{"name": "int64 from 2147483647", "op": "read", "bytes": "ffffffff07", "as": ["int64"]}
+{"name": "uint64 from 2147483647", "op": "read", "bytes": "ffffffff07", "as": ["uint64"]}
+{"name": "int16 from 2147483648", "op": "read", "bytes": "8080808008", "as": ["int16"]}
+{"name": "uint16 from 2147483648", "op": "read", "bytes": "8080808008", "as": ["uint16"]}
+{"name": "int32 from 2147483648", "op": "read", "bytes": "8080808008", "as": ["int32"]}
+{"name": "uint32 from 2147483648", "op": "read", "bytes": "8080808008", "as": ["uint32"]}
+{"name": "uint31 from 2147483648", "op": "read", "bytes": "8080808008", "as": ["uint31"]}
+{"name": "int64 from 2147483648", "op": "read", "bytes": "8080808008", "as": ["int64"]}
+{"name": "uint64 from 2147483648", "op": "read", "bytes": "8080808008", "as": ["uint64"]}
+{"name": "int16 from 2147483649", "op": "read", "bytes": "8180808008", "as": ["int16"]}
+{"name": "uint16 from 2147483649", "op": "read", "bytes": "8180808008", "as": ["uint16"]}
+{"name": "int32 from 2147483649", "op": "read", "bytes": "8180808008", "as": ["int32"]}
+{"name": "uint32 from 2147483649", "op": "read", "bytes": "8180808008", "as": ["uint32"]}
+{"name": "uint31 from 2147483649", "op": "read", "bytes": "8180808008", "as": ["uint31"]}
+{"name": "int64 from 2147483649", "op": "read", "bytes": "8180808008", "as": ["int64"]}
+{"name": "uint64 from 2147483649", "op": "read", "bytes": "8180808008", "as": ["uint64"]}
+{"name": "int16 from 4294967295", "op": "read", "bytes": "ffffffff0f", "as": ["int16"]}
+{"name": "uint16 from 4294967295", "op": "read", "bytes": "ffffffff0f", "as": ["uint16"]}
+{"name": "int32 from 4294967295", "op": "read", "bytes": "ffffffff0f", "as": ["int32"]}
+{"name": "uint32 from 4294967295", "op": "read", "bytes": "ffffffff0f", "as": ["uint32"]}
+{"name": "uint31 from 4294967295", "op": "read", "bytes": "ffffffff0f", "as": ["uint31"]}
+{"name": "int64 from 4294967295", "op": "read", "bytes": "ffffffff0f", "as": ["int64"]}
+{"name": "uint64 from 4294967295", "op": "read", "bytes": "ffffffff0f", "as": ["uint64"]}
+{"name": "int16 from 4294967296", "op": "read", "bytes": "8080808010", "as": ["int16"]}
+{"name": "uint16 from 4294967296", "op": "read", "bytes": "8080808010", "as": ["uint16"]}
+{"name": "int32 from 4294967296", "op": "read", "bytes": "8080808010", "as": ["int32"]}
+{"name": "uint32 from 4294967296", "op": "read", "bytes": "8080808010", "as": ["uint32"]}
+{"name": "uint31 from 4294967296", "op": "read", "bytes": "8080808010", "as": ["uint31"]}
+{"name": "int64 from 4294967296", "op": "read", "bytes": "8080808010", "as": ["int64"]}
+{"name": "uint64 from 4294967296", "op": "read", "bytes": "8080808010", "as": ["uint64"]}
+{"name": "int16 from 4294967301", "op": "read", "bytes": "8580808010", "as": ["int16"]}
+{"name": "uint16 from 4294967301", "op": "read", "bytes": "8580808010", "as": ["uint16"]}
+{"name": "int32 from 4294967301", "op": "read", "bytes": "8580808010", "as": ["int32"]}
+{"name": "uint32 from 4294967301", "op": "read", "bytes": "8580808010", "as": ["uint32"]}
+{"name": "uint31 from 4294967301", "op": "read", "bytes": "8580808010", "as": ["uint31"]}
+{"name": "int64 from 4294967301", "op": "read", "bytes": "8580808010", "as": ["int64"]}
+{"name": "uint64 from 4294967301", "op": "read", "bytes": "8580808010", "as": ["uint64"]}
+{"name": "int16 from 8589934591", "op": "read", "bytes": "ffffffff1f", "as": ["int16"]}
+{"name": "uint16 from 8589934591", "op": "read", "bytes": "ffffffff1f", "as": ["uint16"]}
+{"name": "int32 from 8589934591", "op": "read", "bytes": "ffffffff1f", "as": ["int32"]}
+{"name": "uint32 from 8589934591", "op": "read", "bytes": "ffffffff1f", "as": ["uint32"]}
+{"name": "uint31 from 8589934591", "op": "read", "bytes": "ffffffff1f", "as": ["uint31"]}
+{"name": "int64 from 8589934591", "op": "read", "bytes": "ffffffff1f", "as": ["int64"]}
+{"name": "uint64 from 8589934591", "op": "read", "bytes": "ffffffff1f", "as": ["uint64"]}
+{"name": "int16 from 281474976776191", "op": "read", "bytes": "ffff8380808040", "as": ["int16"]}
+{"name": "uint16 from 281474976776191", "op": "read", "bytes": "ffff8380808040", "as": ["uint16"]}
+{"name": "int32 from 281474976776191", "op": "read", "bytes": "ffff8380808040", "as": ["int32"]}
+{"name": "uint32 from 281474976776191", "op": "read", "bytes": "ffff8380808040", "as": ["uint32"]}
+{"name": "uint31 from 281474976776191", "op": "read", "bytes": "ffff8380808040", "as": ["uint31"]}
+{"name": "int64 from 281474976776191", "op": "read", "bytes": "ffff8380808040", "as": ["int64"]}
+{"name": "uint64 from 281474976776191", "op": "read", "bytes": "ffff8380808040", "as": ["uint64"]}
+{"name": "int16 from 9223372036854775807", "op": "read", "bytes": "ffffffffffffffff7f", "as": ["int16"]}
+{"name": "uint16 from 9223372036854775807", "op": "read", "bytes": "ffffffffffffffff7f", "as": ["uint16"]}
+{"name": "int32 from 9223372036854775807", "op": "read", "bytes": "ffffffffffffffff7f", "as": ["int32"]}
+{"name": "uint32 from 9223372036854775807", "op": "read", "bytes": "ffffffffffffffff7f", "as": ["uint32"]}
+{"name": "uint31 from 9223372036854775807", "op": "read", "bytes": "ffffffffffffffff7f", "as": ["uint31"]}
+{"name": "int64 from 9223372036854775807", "op": "read", "bytes": "ffffffffffffffff7f", "as": ["int64"]}
+{"name": "uint64 from 9223372036854775807", "op": "read", "bytes": "ffffffffffffffff7f", "as": ["uint64"]}
+{"name": "int16 from 9223372036854775808", "op": "read", "bytes": "80808080808080808001", "as": ["int16"]}
+{"name": "uint16 from 9223372036854775808", "op": "read", "bytes": "80808080808080808001", "as": ["uint16"]}
+{"name": "int32 from 9223372036854775808", "op": "read", "bytes": "80808080808080808001", "as": ["int32"]}
+{"name": "uint32 from 9223372036854775808", "op": "read", "bytes": "80808080808080808001", "as": ["uint32"]}
+{"name": "uint31 from 9223372036854775808", "op": "read", "bytes": "80808080808080808001", "as": ["uint31"]}
+{"name": "int64 from 9223372036854775808", "op": "read", "bytes": "80808080808080808001", "as": ["int64"]}
+{"name": "uint64 from 9223372036854775808", "op": "read", "bytes": "80808080808080808001", "as": ["uint64"]}
+{"name": "int16 from 18446744073709551614", "op": "read", "bytes": "feffffffffffffffff01", "as": ["int16"]}
+{"name": "uint16 from 18446744073709551614", "op": "read", "bytes": "feffffffffffffffff01", "as": ["uint16"]}
+{"name": "int32 from 18446744073709551614", "op": "read", "bytes": "feffffffffffffffff01", "as": ["int32"]}
+{"name": "uint32 from 18446744073709551614", "op": "read", "bytes": "feffffffffffffffff01", "as": ["uint32"]}
+{"name": "uint31 from 18446744073709551614", "op": "read", "bytes": "feffffffffffffffff01", "as": ["uint31"]}
+{"name": "int64 from 18446744073709551614", "op": "read", "bytes": "feffffffffffffffff01", "as": ["int64"]}
+{"name": "uint64 from 18446744073709551614", "op": "read", "bytes": "feffffffffffffffff01", "as": ["uint64"]}
+{"name": "int16 from 18446744073709551615", "op": "read", "bytes": "ffffffffffffffffff01", "as": ["int16"]}
+{"name": "uint16 from 18446744073709551615", "op": "read", "bytes": "ffffffffffffffffff01", "as": ["uint16"]}
+{"name": "int32 from 18446744073709551615", "op": "read", "bytes": "ffffffffffffffffff01", "as": ["int32"]}
+{"name": "uint32 from 18446744073709551615", "op": "read", "bytes": "ffffffffffffffffff01", "as": ["uint32"]}
+{"name": "uint31 from 18446744073709551615", "op": "read", "bytes": "ffffffffffffffffff01", "as": ["uint31"]}
+{"name": "int64 from 18446744073709551615", "op": "read", "bytes": "ffffffffffffffffff01", "as": ["int64"]}
+{"name": "uint64 from 18446744073709551615", "op": "read", "bytes": "ffffffffffffffffff01", "as": ["uint64"]}
+{"name": "int16: no bytes", "op": "read", "bytes": "", "as": ["int16"]}
+{"name": "uint16: no bytes", "op": "read", "bytes": "", "as": ["uint16"]}
+{"name": "int32: no bytes", "op": "read", "bytes": "", "as": ["int32"]}
+{"name": "uint32: no bytes", "op": "read", "bytes": "", "as": ["uint32"]}
+{"name": "uint31: no bytes", "op": "read", "bytes": "", "as": ["uint31"]}
+{"name": "int64: no bytes", "op": "read", "bytes": "", "as": ["int64"]}
+{"name": "uint64: no bytes", "op": "read", "bytes": "", "as": ["uint64"]}
+{"name": "int16: only continuation", "op": "read", "bytes": "80", "as": ["int16"]}
+{"name": "uint16: only continuation", "op": "read", "bytes": "80", "as": ["uint16"]}
+{"name": "int32: only continuation", "op": "read", "bytes": "80", "as": ["int32"]}
+{"name": "uint32: only continuation", "op": "read", "bytes": "80", "as": ["uint32"]}
+{"name": "uint31: only continuation", "op": "read", "bytes": "80", "as": ["uint31"]}
+{"name": "int64: only continuation", "op": "read", "bytes": "80", "as": ["int64"]}
+{"name": "uint64: only continuation", "op": "read", "bytes": "80", "as": ["uint64"]}
+{"name": "int16: truncated", "op": "read", "bytes": "ffffff", "as": ["int16"]}
+{"name": "uint16: truncated", "op": "read", "bytes": "ffffff", "as": ["uint16"]}
+{"name": "int32: truncated", "op": "read", "bytes": "ffffff", "as": ["int32"]}
+{"name": "uint32: truncated", "op": "read", "bytes": "ffffff", "as": ["uint32"]}
+{"name": "uint31: truncated", "op": "read", "bytes": "ffffff", "as": ["uint31"]}
+{"name": "int64: truncated", "op": "read", "bytes": "ffffff", "as": ["int64"]}
+{"name": "uint64: truncated", "op": "read", "bytes": "ffffff", "as": ["uint64"]}
+{"name": "int16: zero in two bytes", "op": "read", "bytes": "8000", "as": ["int16"]}
+{"name": "uint16: zero in two bytes", "op": "read", "bytes": "8000", "as": ["uint16"]}
+{"name": "int32: zero in two bytes", "op": "read", "bytes": "8000", "as": ["int32"]}
+{"name": "uint32: zero in two bytes", "op": "read", "bytes": "8000", "as": ["uint32"]}
+{"name": "uint31: zero in two bytes", "op": "read", "bytes": "8000", "as": ["uint31"]}
+{"name": "int64: zero in two bytes", "op": "read", "bytes": "8000", "as": ["int64"]}
+{"name": "uint64: zero in two bytes", "op": "read", "bytes": "8000", "as": ["uint64"]}
+{"name": "int16: one in ten bytes", "op": "read", "bytes": "81808080808080808000", "as": ["int16"]}
+{"name": "uint16: one in ten bytes", "op": "read", "bytes": "81808080808080808000", "as": ["uint16"]}
+{"name": "int32: one in ten bytes", "op": "read", "bytes": "81808080808080808000", "as": ["int32"]}
+{"name": "uint32: one in ten bytes", "op": "read", "bytes": "81808080808080808000", "as": ["uint32"]}
+{"name": "uint31: one in ten bytes", "op": "read", "bytes": "81808080808080808000", "as": ["uint31"]}
+{"name": "int64: one in ten bytes", "op": "read", "bytes": "81808080808080808000", "as": ["int64"]}
+{"name": "uint64: one in ten bytes", "op": "read", "bytes": "81808080808080808000", "as": ["uint64"]}
+{"name": "int16: tenth byte 1", "op": "read", "bytes": "80808080808080808001", "as": ["int16"]}
+{"name": "uint16: tenth byte 1", "op": "read", "bytes": "80808080808080808001", "as": ["uint16"]}
+{"name": "int32: tenth byte 1", "op": "read", "bytes": "80808080808080808001", "as": ["int32"]}
+{"name": "uint32: tenth byte 1", "op": "read", "bytes": "80808080808080808001", "as": ["uint32"]}
+{"name": "uint31: tenth byte 1", "op": "read", "bytes": "80808080808080808001", "as": ["uint31"]}
+{"name": "int64: tenth byte 1", "op": "read", "bytes": "80808080808080808001", "as": ["int64"]}
+{"name": "uint64: tenth byte 1", "op": "read", "bytes": "80808080808080808001", "as": ["uint64"]}
+{"name": "int16: tenth byte 2 loses its bits", "op": "read", "bytes": "80808080808080808002", "as": ["int16"]}
+{"name": "uint16: tenth byte 2 loses its bits", "op": "read", "bytes": "80808080808080808002", "as": ["uint16"]}
+{"name": "int32: tenth byte 2 loses its bits", "op": "read", "bytes": "80808080808080808002", "as": ["int32"]}
+{"name": "uint32: tenth byte 2 loses its bits", "op": "read", "bytes": "80808080808080808002", "as": ["uint32"]}
+{"name": "uint31: tenth byte 2 loses its bits", "op": "read", "bytes": "80808080808080808002", "as": ["uint31"]}
+{"name": "int64: tenth byte 2 loses its bits", "op": "read", "bytes": "80808080808080808002", "as": ["int64"]}
+{"name": "uint64: tenth byte 2 loses its bits", "op": "read", "bytes": "80808080808080808002", "as": ["uint64"]}
+{"name": "int16: tenth byte 7f keeps one bit", "op": "read", "bytes": "ffffffffffffffffff7f", "as": ["int16"]}
+{"name": "uint16: tenth byte 7f keeps one bit", "op": "read", "bytes": "ffffffffffffffffff7f", "as": ["uint16"]}
+{"name": "int32: tenth byte 7f keeps one bit", "op": "read", "bytes": "ffffffffffffffffff7f", "as": ["int32"]}
+{"name": "uint32: tenth byte 7f keeps one bit", "op": "read", "bytes": "ffffffffffffffffff7f", "as": ["uint32"]}
+{"name": "uint31: tenth byte 7f keeps one bit", "op": "read", "bytes": "ffffffffffffffffff7f", "as": ["uint31"]}
+{"name": "int64: tenth byte 7f keeps one bit", "op": "read", "bytes": "ffffffffffffffffff7f", "as": ["int64"]}
+{"name": "uint64: tenth byte 7f keeps one bit", "op": "read", "bytes": "ffffffffffffffffff7f", "as": ["uint64"]}
+{"name": "int16: tenth byte continues", "op": "read", "bytes": "ffffffffffffffffffff01", "as": ["int16"]}
+{"name": "uint16: tenth byte continues", "op": "read", "bytes": "ffffffffffffffffffff01", "as": ["uint16"]}
+{"name": "int32: tenth byte continues", "op": "read", "bytes": "ffffffffffffffffffff01", "as": ["int32"]}
+{"name": "uint32: tenth byte continues", "op": "read", "bytes": "ffffffffffffffffffff01", "as": ["uint32"]}
+{"name": "uint31: tenth byte continues", "op": "read", "bytes": "ffffffffffffffffffff01", "as": ["uint31"]}
+{"name": "int64: tenth byte continues", "op": "read", "bytes": "ffffffffffffffffffff01", "as": ["int64"]}
+{"name": "uint64: tenth byte continues", "op": "read", "bytes": "ffffffffffffffffffff01", "as": ["uint64"]}
+{"name": "int16: tenth byte continues at the end", "op": "read", "bytes": "80808080808080808080", "as": ["int16"]}
+{"name": "uint16: tenth byte continues at the end", "op": "read", "bytes": "80808080808080808080", "as": ["uint16"]}
+{"name": "int32: tenth byte continues at the end", "op": "read", "bytes": "80808080808080808080", "as": ["int32"]}
+{"name": "uint32: tenth byte continues at the end", "op": "read", "bytes": "80808080808080808080", "as": ["uint32"]}
+{"name": "uint31: tenth byte continues at the end", "op": "read", "bytes": "80808080808080808080", "as": ["uint31"]}
+{"name": "int64: tenth byte continues at the end", "op": "read", "bytes": "80808080808080808080", "as": ["int64"]}
+{"name": "uint64: tenth byte continues at the end", "op": "read", "bytes": "80808080808080808080", "as": ["uint64"]}
+{"name": "byte ff", "op": "read", "bytes": "ff", "as": ["byte"]}
+{"name": "byte at end", "op": "read", "bytes": "", "as": ["byte"]}
+{"name": "peek does not advance", "op": "read", "bytes": "0708", "as": ["peek", "byte", "peek"]}
+{"name": "peek at end", "op": "read", "bytes": "07", "as": ["byte", "peek"]}
+{"name": "option tag 00", "op": "read", "bytes": "00", "as": ["option"]}
+{"name": "option tag 01", "op": "read", "bytes": "01", "as": ["option"]}
+{"name": "option tag 02", "op": "read", "bytes": "02", "as": ["option"]}
+{"name": "option tag 80", "op": "read", "bytes": "80", "as": ["option"]}
+{"name": "option tag ff", "op": "read", "bytes": "ff", "as": ["option"]}
+{"name": "option at end", "op": "read", "bytes": "", "as": ["option"]}
+{"name": "bytes 0 of 3", "op": "read", "bytes": "616263", "as": ["bytes:0"]}
+{"name": "bytes up to 0 of 3", "op": "read", "bytes": "616263", "as": ["bytesUpTo:0"]}
+{"name": "bytes 3 of 3", "op": "read", "bytes": "616263", "as": ["bytes:3"]}
+{"name": "bytes up to 3 of 3", "op": "read", "bytes": "616263", "as": ["bytesUpTo:3"]}
+{"name": "bytes 4 of 3", "op": "read", "bytes": "616263", "as": ["bytes:4"]}
+{"name": "bytes up to 4 of 3", "op": "read", "bytes": "616263", "as": ["bytesUpTo:4"]}
+{"name": "bytes -1 of 3", "op": "read", "bytes": "616263", "as": ["bytes:-1"]}
+{"name": "bytes up to -1 of 3", "op": "read", "bytes": "616263", "as": ["bytesUpTo:-1"]}
+{"name": "huge bytes length", "op": "read", "bytes": "616263", "as": ["bytes:2147483647"]}
+{"name": "bits 0 of 16", "op": "read", "bytes": "a581", "as": ["bits:0"]}
+{"name": "bits 1 of 16", "op": "read", "bytes": "a581", "as": ["bits:1"]}
+{"name": "bits 7 of 16", "op": "read", "bytes": "a581", "as": ["bits:7"]}
+{"name": "bits 8 of 16", "op": "read", "bytes": "a581", "as": ["bits:8"]}
+{"name": "bits 9 of 16", "op": "read", "bytes": "a581", "as": ["bits:9"]}
+{"name": "bits 16 of 16", "op": "read", "bytes": "a581", "as": ["bits:16"]}
+{"name": "bits 17 of 16", "op": "read", "bytes": "a581", "as": ["bits:17"]}
+{"name": "bits -1 of 16", "op": "read", "bytes": "a581", "as": ["bits:-1"]}
+{"name": "bits -8 of 16", "op": "read", "bytes": "a581", "as": ["bits:-8"]}
+{"name": "bits -9 of 16", "op": "read", "bytes": "a581", "as": ["bits:-9"]}
+{"name": "bits drop padding", "op": "read", "bytes": "ff", "as": ["bits:3"]}
+{"name": "bits all false", "op": "read", "bytes": "0000", "as": ["bits:9"]}
+{"name": "huge bits length", "op": "read", "bytes": "ff", "as": ["bits:2147483647"]}
+{"name": "largest bits length", "op": "read", "bytes": "ff", "as": ["bits:2147483640"]}
+{"name": "sequence", "op": "read", "bytes": "ac0201616205", "as": ["uint16", "option", "bytes:2", "int32"]}
+{"name": "sequence stops at failure", "op": "read", "bytes": "05ff", "as": ["byte", "uint64", "byte"]}
+{"name": "byte at the limit", "op": "read", "bytes": "01010101", "as": ["bytes:2", "byte"], "limit": 2}
+{"name": "byte past the limit", "op": "read", "bytes": "01010101", "as": ["bytes:3", "byte"], "limit": 2}
+{"name": "uint64 at the limit", "op": "read", "bytes": "01010101", "as": ["bytes:2", "uint64"], "limit": 2}
+{"name": "uint64 past the limit", "op": "read", "bytes": "01010101", "as": ["bytes:3", "uint64"], "limit": 2}
+{"name": "option at the limit", "op": "read", "bytes": "01010101", "as": ["bytes:2", "option"], "limit": 2}
+{"name": "option past the limit", "op": "read", "bytes": "01010101", "as": ["bytes:3", "option"], "limit": 2}
+{"name": "bytes:1 at the limit", "op": "read", "bytes": "01010101", "as": ["bytes:2", "bytes:1"], "limit": 2}
+{"name": "bytes:1 past the limit", "op": "read", "bytes": "01010101", "as": ["bytes:3", "bytes:1"], "limit": 2}
+{"name": "bytesUpTo:1 at the limit", "op": "read", "bytes": "01010101", "as": ["bytes:2", "bytesUpTo:1"], "limit": 2}
+{"name": "bytesUpTo:1 past the limit", "op": "read", "bytes": "01010101", "as": ["bytes:3", "bytesUpTo:1"], "limit": 2}
+{"name": "bits:1 at the limit", "op": "read", "bytes": "01010101", "as": ["bytes:2", "bits:1"], "limit": 2}
+{"name": "bits:1 past the limit", "op": "read", "bytes": "01010101", "as": ["bytes:3", "bits:1"], "limit": 2}
+{"name": "peek at the limit", "op": "read", "bytes": "01010101", "as": ["bytes:2", "peek"], "limit": 2}
+{"name": "peek past the limit", "op": "read", "bytes": "01010101", "as": ["bytes:3", "peek"], "limit": 2}
+{"name": "bytes:0 at the limit", "op": "read", "bytes": "01010101", "as": ["bytes:2", "bytes:0"], "limit": 2}
+{"name": "bytes:0 past the limit", "op": "read", "bytes": "01010101", "as": ["bytes:3", "bytes:0"], "limit": 2}
+{"name": "bits:0 at the limit", "op": "read", "bytes": "01010101", "as": ["bytes:2", "bits:0"], "limit": 2}
+{"name": "bits:0 past the limit", "op": "read", "bytes": "01010101", "as": ["bytes:3", "bits:0"], "limit": 2}
+{"name": "read across the limit", "op": "read", "bytes": "0101010101", "as": ["bytes:5"], "limit": 2}
+{"name": "integer across the limit", "op": "read", "bytes": "01808001", "as": ["byte", "uint32"], "limit": 2}

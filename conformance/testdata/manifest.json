@@ -1,0 +1,42 @@
+{
+  "image": "ergoplatform/ergo:v6.0.8@sha256:83a58d1b48fa5a8b6412b99c1cb6ea34777039803eaf14b22be426cc4f3429aa",
+  "referenceVersion": "6.0.8-0-c1a69f65-20261013-0640-SNAPSHOT",
+  "files": [
+    {
+      "name": "blocks.responses.jsonl",
+      "command": "docker run --rm -i ergo-node-oracle < blocks.requests.jsonl",
+      "sha256": "d519da7c2595644d27cde7c33df9d63e92ab8040be6b080244eef9263a3d7382",
+      "requestsSha256": "b27f7643c0f80431d1d6f8aec87633a2fe3feed1a1ce013a5fc62755c90cb3c7"
+    },
+    {
+      "name": "group.responses.jsonl",
+      "command": "docker run --rm -i ergo-node-oracle < group.requests.jsonl",
+      "sha256": "932f883d6c5d26266c7c6cac12a296799917663cba5e3899276fe084801db473",
+      "requestsSha256": "7a5c3b73c51e499eb6cb7071d7380683019191939c64ae147ab34a1011c3cc26"
+    },
+    {
+      "name": "params.responses.jsonl",
+      "command": "docker run --rm -i ergo-node-oracle < params.requests.jsonl",
+      "sha256": "317935e63111f6a15d3ce33b9ea9327ba69df23adbb20da1288fb9dd5abc82d6",
+      "requestsSha256": "c584edf4cf3eafc6f41bc43b2bb7c134c295cdb59810559af96d11407e3d3446"
+    },
+    {
+      "name": "parse.responses.jsonl",
+      "command": "docker run --rm -i ergo-node-oracle < parse.requests.jsonl",
+      "sha256": "f031d563406cbdb21e0984b0009f1af46532a8e69bd3b3eaa05bb6709a39824d",
+      "requestsSha256": "e4f3bf1d89be5a5daa9c2288f766c7419efb5e02cb43da4c81737fc6b968ac6a"
+    },
+    {
+      "name": "read.responses.jsonl",
+      "command": "docker run --rm -i ergo-node-oracle < read.requests.jsonl",
+      "sha256": "44b61e9307067142acb10c4c4be15cd63e702c1205e22b305e7f1fb4634d9931",
+      "requestsSha256": "a686aca27d4bb1726c32e162afc98677297dd50574cebf690dc239f0c93c76a4"
+    },
+    {
+      "name": "transactions.responses.jsonl",
+      "command": "docker run --rm -i ergo-node-oracle < transactions.requests.jsonl",
+      "sha256": "4d415adb0d6b94d42087397fa610a6d6d8a741a8316c36db24e595da12c5fa66",
+      "requestsSha256": "0ec0ed417f41d4919226fb679d1e9e53fff4fda55b1afeb97ffbb2c89e78d3bd"
+    }
+  ]
+}

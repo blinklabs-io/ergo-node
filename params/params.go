@@ -13,8 +13,7 @@
 // limitations under the License.
 
 // Package params holds the consensus and network parameters of each Ergo
-// network. The values are those of the reference node; testdata/reference.json
-// is the copy extracted from it that the tests compare against.
+// network. The tests compare them with the values of the reference node.
 package params
 
 import (
