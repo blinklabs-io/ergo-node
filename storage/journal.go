@@ -52,8 +52,7 @@ var (
 	journalChunkPrefix = []byte{metaPrefix, 2}
 )
 
-// journalChunkSize is small enough for Badger to keep chunks out of its value
-// log, whose space is not reclaimed.
+// journalChunkSize must not exceed MaxValueSize.
 const journalChunkSize = 512 << 10
 
 func journalChunkKey(n uint32) []byte {

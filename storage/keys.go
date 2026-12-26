@@ -23,13 +23,14 @@ const SchemaVersion = 1
 // The first byte of a key says what it is. Heights are big-endian, so that
 // scans run in height order.
 //
-//	00 ...               this package: schema version and batch journal
-//	01 type(1) id(32)    block section or header, as received from the network
-//	02 id(32)            header information, such as height and total difficulty
-//	03 height(4) id(32)  every known header at a height, with an empty value
-//	04 height(4)         id of the best chain's header at a height
-//	05 name              chain metadata, such as the best header's id
-//	10 name              state metadata, such as the state version and digest
+//	00 ...                     this package: schema version and batch journal
+//	01 type(1) id(32) part(4)  part of a block section or header, as received
+//	                           from the network; see sections.go
+//	02 id(32)                  header information, such as height and total difficulty
+//	03 height(4) id(32)        every known header at a height, with an empty value
+//	04 height(4)               id of the best chain's header at a height
+//	05 name                    chain metadata, such as the best header's id
+//	10 name                    state metadata, such as the state version and digest
 const (
 	metaPrefix       = 0x00
 	sectionPrefix    = 0x01
@@ -40,9 +41,13 @@ const (
 	stateMetaPrefix  = 0x10
 )
 
-// SectionKey locates the bytes of a header or block section. typeID is its
-// network object type.
-func SectionKey(typeID byte, id [32]byte) []byte {
+// SectionKey locates one part of a header or block section, which PutSection and
+// GetSection split and join. typeID is its network object type.
+func SectionKey(typeID byte, id [32]byte, part uint32) []byte {
+	return binary.BigEndian.AppendUint32(sectionPrefixOf(typeID, id), part)
+}
+
+func sectionPrefixOf(typeID byte, id [32]byte) []byte {
 	return append([]byte{sectionPrefix, typeID}, id[:]...)
 }
 

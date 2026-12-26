@@ -305,8 +305,15 @@ func (b *batch) Put(key, value []byte) { b.add(write{key: key, value: value}) }
 func (b *batch) Delete(key []byte) { b.add(write{key: key, remove: true}) }
 
 func (b *batch) add(w write) {
-	if !validKey(w.key) && b.err == nil {
+	switch {
+	case b.err != nil:
+	case !validKey(w.key):
 		b.err = fmt.Errorf("%w: %.32x", ErrInvalidKey, w.key)
+	case len(w.value) > MaxValueSize:
+		// Badger would move it to its value log, whose sync and read errors it
+		// logs but does not return. In memory it would reject it only when
+		// applied, which is too late for a journaled batch.
+		b.err = fmt.Errorf("%w: %d bytes at %.32x", ErrValueTooLarge, len(w.value), w.key)
 	}
 	b.writes = append(b.writes, w)
 }

@@ -63,5 +63,9 @@ the state than fits. Larger batches go through a journal that is completed when
 the database is next opened, so callers never split a batch. See
 `storage/journal.go`.
 
+No value may reach 1 MiB, because Badger would move it to its value log, where it
+logs some failures instead of returning them. Block sections can be larger, so
+`storage.PutSection` stores them in parts.
+
 Commits reach the disk before they return unless `Options.NoSync` is set. A
 killed process loses no committed batch either way.

@@ -256,8 +256,6 @@ func journalEntries(t *testing.T, db *Badger) int {
 	return n
 }
 
-// A failure while a journaled batch is being applied leaves a partial state in
-// the running process, which must not be readable.
 // Badger rejects a long key only when it is applied, which is too late for a
 // journaled batch.
 func TestKeyLengthLimitInLargeBatch(t *testing.T) {
@@ -285,6 +283,8 @@ func TestKeyLengthLimitInLargeBatch(t *testing.T) {
 	require.Equal(t, "v", string(got))
 }
 
+// A failure while a journaled batch is being applied leaves a partial state in
+// the running process, which must not be readable.
 func TestFailedApplyBlocksUseUntilReopened(t *testing.T) {
 	t.Parallel()
 	dir := t.TempDir()
@@ -310,13 +310,12 @@ func TestFailedApplyBlocksUseUntilReopened(t *testing.T) {
 	require.NoError(t, db.Close())
 }
 
-// Badger moves large values to its value log, where deleted ones keep their
-// space, so the journal must split them.
+// Chunks have a bounded size, so a chunk can end in the middle of a value.
 func TestJournalSplitsLargeValues(t *testing.T) {
 	t.Parallel()
 	dir := t.TempDir()
 	db := openDir(t, dir)
-	large := bytes.Repeat([]byte("0123456789abcdef!"), 2<<20/17)
+	large := bytes.Repeat([]byte("0123456789abcdef!"), MaxValueSize/17)
 	b := db.NewBatch()
 	b.Put([]byte("a"), large)
 	for i := range uint32(30_000) {

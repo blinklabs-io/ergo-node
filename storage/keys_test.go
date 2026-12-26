@@ -31,7 +31,7 @@ func TestKeyFormats(t *testing.T) {
 		got  []byte
 		want []byte
 	}{
-		"section":        {SectionKey(101, id), append([]byte{1, 101}, tail...)},
+		"section":        {SectionKey(101, id, 0x01020304), append(append([]byte{1, 101}, tail...), 1, 2, 3, 4)},
 		"header info":    {HeaderInfoKey(id), append([]byte{2}, tail...)},
 		"height":         {HeightKey(0x01020304, id), append([]byte{3, 1, 2, 3, 4}, tail...)},
 		"height prefix":  {HeightPrefix(0x01020304), []byte{3, 1, 2, 3, 4}},

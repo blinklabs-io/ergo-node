@@ -27,12 +27,18 @@ var (
 	// ErrInvalidKey reports a key that is empty, longer than 65,000 bytes or
 	// reserved by this package.
 	ErrInvalidKey = errors.New("invalid key")
+	// ErrValueTooLarge reports a value longer than MaxValueSize.
+	ErrValueTooLarge = errors.New("value too large")
 	// ErrSchema reports a database that this version cannot read.
 	ErrSchema = errors.New("unsupported database schema")
 	// ErrIncomplete reports that an earlier batch failed after it became
 	// durable. Opening the database again completes that batch.
 	ErrIncomplete = errors.New("an earlier batch is incomplete, reopen the database")
 )
+
+// MaxValueSize is the longest value a batch accepts. PutSection stores longer
+// data.
+const MaxValueSize = 1<<20 - 1
 
 // DB is an ordered key-value store. Its methods are safe for concurrent use.
 type DB interface {
@@ -54,11 +60,11 @@ type Snapshot interface {
 }
 
 // Batch collects writes that take effect together. Later writes to a key
-// override earlier ones. A batch can hold any number of writes, but a single
-// value is limited to a few megabytes. It is not safe for concurrent use.
+// override earlier ones. A batch can hold any number of writes. It is not safe
+// for concurrent use.
 type Batch interface {
 	// Put and Delete keep the slices, which must not change until Commit
-	// returns. An invalid key makes Commit fail.
+	// returns. An invalid key or a value over MaxValueSize makes Commit fail.
 	Put(key, value []byte)
 	Delete(key []byte)
 	// Commit applies every write or none, even if the process dies during it.
