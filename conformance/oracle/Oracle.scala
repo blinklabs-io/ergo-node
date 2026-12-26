@@ -1,3 +1,4 @@
+import java.math.BigInteger
 import java.nio.ByteBuffer
 import java.nio.file.{Files, Path}
 
@@ -25,8 +26,9 @@ import org.slf4j.LoggerFactory
 import scorex.util.ByteArrayBuilder
 import scorex.util.serialization.{Reader, Serializer, VLQByteBufferReader, VLQByteBufferWriter, Writer}
 import sigma.VersionContext
+import sigma.crypto.CryptoFacade
 import sigma.data.SigmaBoolean
-import sigma.serialization.{ErgoTreeSerializer, SigmaSerializer, ValueSerializer}
+import sigma.serialization.{ErgoTreeSerializer, GroupElementSerializer, SigmaSerializer, ValueSerializer}
 
 import scala.collection.JavaConverters._
 import scala.util.{Failure, Success, Try}
@@ -51,6 +53,7 @@ object Oracle extends ApiCodecs {
       val result = field[String](request, "op") match {
         case "params"      => params()
         case "read"        => read(request)
+        case "group"       => attempt(group(request))
         case "parse"       => attempt(parseObject(request))
         case "script"      => attempt(script(request))
         case "transaction" => attempt(transaction(request))
@@ -127,6 +130,21 @@ object Oracle extends ApiCodecs {
       Json.obj("remaining" -> reader.remaining.asJson)
     }
     Json.obj("values" -> values.asJson, "written" -> Algos.encode(writer.toBytes).asJson).deepMerge(outcome)
+  }
+
+  /** Decodes "points", applies "function" to them and encodes the result. */
+  private def group(request: Json): Json = {
+    val points = field[Seq[String]](request, "points")
+      .map(p => GroupElementSerializer.parse(SigmaSerializer.startReader(hex(p))))
+    val result = (field[String](request, "function"), points) match {
+      case ("decode", Seq(p))      => p
+      case ("negate", Seq(p))      => CryptoFacade.negatePoint(p)
+      case ("multiply", Seq(p, q)) => CryptoFacade.multiplyPoints(p, q)
+      case ("exponentiate", Seq(p)) =>
+        CryptoFacade.exponentiatePoint(p, new BigInteger(field[String](request, "exponent")))
+      case (function, _) => throw new BadRequest(s"cannot apply $function to ${points.size} points")
+    }
+    Json.obj("point" -> Algos.encode(GroupElementSerializer.toBytes(result)).asJson)
   }
 
   private def parseObject(request: Json): Json = {

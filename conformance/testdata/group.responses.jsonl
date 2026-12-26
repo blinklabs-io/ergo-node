@@ -1,0 +1,137 @@
+{"name":"decode generator","point":"0279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798"}
+{"name":"decode generator inverse","point":"0379be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798"}
+{"name":"decode identity","point":"000000000000000000000000000000000000000000000000000000000000000000"}
+{"name":"decode identity prefix with other bytes","point":"000000000000000000000000000000000000000000000000000000000000000000"}
+{"name":"decode identity prefix with the generator x","point":"000000000000000000000000000000000000000000000000000000000000000000"}
+{"name":"decode no square root","error":"IllegalArgumentException: Invalid point compression"}
+{"name":"decode no square root odd","error":"IllegalArgumentException: Invalid point compression"}
+{"name":"decode x is zero","error":"IllegalArgumentException: Invalid point compression"}
+{"name":"decode x is one","point":"020000000000000000000000000000000000000000000000000000000000000001"}
+{"name":"decode x is one odd","point":"030000000000000000000000000000000000000000000000000000000000000001"}
+{"name":"decode x is the field prime","error":"IllegalArgumentException: x value invalid for SecP256K1FieldElement"}
+{"name":"decode x is one above the field prime","error":"IllegalArgumentException: x value invalid for SecP256K1FieldElement"}
+{"name":"decode x is one below the field prime","error":"IllegalArgumentException: Invalid point compression"}
+{"name":"decode x is the largest number","error":"IllegalArgumentException: x value invalid for SecP256K1FieldElement"}
+{"name":"decode x is the group order","point":"02fffffffffffffffffffffffffffffffebaaedce6af48a03bbfd25e8cd0364141"}
+{"name":"decode empty","error":"IllegalArgumentException: requirement failed: Not enough bytes in the buffer: 33"}
+{"name":"decode one byte","error":"IllegalArgumentException: requirement failed: Not enough bytes in the buffer: 33"}
+{"name":"decode one byte short","error":"IllegalArgumentException: requirement failed: Not enough bytes in the buffer: 33"}
+{"name":"decode identity one byte short","error":"IllegalArgumentException: requirement failed: Not enough bytes in the buffer: 33"}
+{"name":"decode one byte long","point":"0279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798"}
+{"name":"decode prefix 01","error":"IllegalArgumentException: Invalid point encoding 0x1"}
+{"name":"decode prefix 04","error":"IllegalArgumentException: Incorrect length for uncompressed encoding"}
+{"name":"decode prefix 05","error":"IllegalArgumentException: Invalid point encoding 0x5"}
+{"name":"decode prefix 06","error":"IllegalArgumentException: Incorrect length for hybrid encoding"}
+{"name":"decode prefix 07","error":"IllegalArgumentException: Incorrect length for hybrid encoding"}
+{"name":"decode prefix 08","error":"IllegalArgumentException: Invalid point encoding 0x8"}
+{"name":"decode prefix 0a","error":"IllegalArgumentException: Invalid point encoding 0xa"}
+{"name":"decode prefix 80","error":"IllegalArgumentException: Invalid point encoding 0x-80"}
+{"name":"decode prefix 82","error":"IllegalArgumentException: Invalid point encoding 0x-7e"}
+{"name":"decode prefix ff","error":"IllegalArgumentException: Invalid point encoding 0x-1"}
+{"name":"decode uncompressed","error":"IllegalArgumentException: Incorrect length for uncompressed encoding"}
+{"name":"decode random x 0","error":"IllegalArgumentException: Invalid point compression"}
+{"name":"decode random x 1","error":"IllegalArgumentException: Invalid point compression"}
+{"name":"decode random x 2","error":"IllegalArgumentException: Invalid point compression"}
+{"name":"decode random x 3","error":"IllegalArgumentException: Invalid point compression"}
+{"name":"decode random x 4","point":"02cb01c357b9c7e435396bcb8fac9abb0c3478442b4a8aa593eb40a9b81a070205"}
+{"name":"decode random x 5","point":"036583d61435bb5c11e95027004448a6a1c5c7d1861674518de3bb41b36bf82959"}
+{"name":"decode random x 6","point":"0201597ac1e2eb17c8b573f6c5331155190b0ecf26cf3c17e55777039e47fbb3b4"}
+{"name":"decode random x 7","point":"03239edd3a7de0d208d886c5d060fa1c95e553fb510e06acd4694398c5e11e99fb"}
+{"name":"decode random x 8","error":"IllegalArgumentException: Invalid point compression"}
+{"name":"decode random x 9","error":"IllegalArgumentException: Invalid point compression"}
+{"name":"decode random x 10","point":"02eaeb999b8a2e547e22184e8215607df9e4794195021cd6ff548914ef33fb4b4f"}
+{"name":"decode random x 11","error":"IllegalArgumentException: Invalid point compression"}
+{"name":"decode random x 12","error":"IllegalArgumentException: Invalid point compression"}
+{"name":"decode random x 13","point":"030a8c16a8f554d8c2b83a04209be01b4ff09131582c2c93ab25362104946dc860"}
+{"name":"decode random x 14","point":"02bec2223b2638d17fda1bddc69b3bc5efaee7d5168e187590451e5c330dde4b94"}
+{"name":"decode random x 15","error":"IllegalArgumentException: Invalid point compression"}
+{"name":"decode random x 16","point":"028141df319c72d92c2967c63d3c9e0381e7f8ec98f36face167019017b4999178"}
+{"name":"decode random x 17","error":"IllegalArgumentException: Invalid point compression"}
+{"name":"decode random x 18","error":"IllegalArgumentException: Invalid point compression"}
+{"name":"decode random x 19","error":"IllegalArgumentException: Invalid point compression"}
+{"name":"negate generator","point":"0379be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798"}
+{"name":"negate point","point":"03020c5ed16f610b0fe86e27a4b7f2bcfb95ba1a029fab244f230fc9cf6030571e"}
+{"name":"negate identity","point":"000000000000000000000000000000000000000000000000000000000000000000"}
+{"name":"multiply two points","point":"0250033c4c2661d1aa0f2e26f4782e0816ec30cf7f9ee74bcf8e9586b34077a47d"}
+{"name":"multiply two points swapped","point":"0250033c4c2661d1aa0f2e26f4782e0816ec30cf7f9ee74bcf8e9586b34077a47d"}
+{"name":"multiply a point and itself","point":"0389e21bfce8006770e599486c8016feca9c3ab6204995a6f19909ea081cc2f826"}
+{"name":"multiply a point and its inverse","point":"000000000000000000000000000000000000000000000000000000000000000000"}
+{"name":"multiply a point and the identity","point":"02020c5ed16f610b0fe86e27a4b7f2bcfb95ba1a029fab244f230fc9cf6030571e"}
+{"name":"multiply the identity and a point","point":"02020c5ed16f610b0fe86e27a4b7f2bcfb95ba1a029fab244f230fc9cf6030571e"}
+{"name":"multiply two identities","point":"000000000000000000000000000000000000000000000000000000000000000000"}
+{"name":"multiply generator twice","point":"02c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee5"}
+{"name":"multiply points with equal y","point":"037b5b9c2e9c0d80a2371d9d083394fadcaf0a82b355c4824b518999f50ca8bd82"}
+{"name":"exponentiate generator by zero","point":"000000000000000000000000000000000000000000000000000000000000000000"}
+{"name":"exponentiate generator by one","point":"0279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798"}
+{"name":"exponentiate generator by minus one","point":"0379be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798"}
+{"name":"exponentiate generator by two","point":"02c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee5"}
+{"name":"exponentiate generator by minus two","point":"03c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee5"}
+{"name":"exponentiate generator by three","point":"02f9308a019258c31049344f85f89d5229b531c845836f99b08601f113bce036f9"}
+{"name":"exponentiate generator by order less one","point":"0379be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798"}
+{"name":"exponentiate generator by order","point":"000000000000000000000000000000000000000000000000000000000000000000"}
+{"name":"exponentiate generator by order plus one","point":"0279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798"}
+{"name":"exponentiate generator by minus order","point":"000000000000000000000000000000000000000000000000000000000000000000"}
+{"name":"exponentiate generator by minus order less one","point":"0379be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798"}
+{"name":"exponentiate generator by twice the order","point":"000000000000000000000000000000000000000000000000000000000000000000"}
+{"name":"exponentiate generator by half the order","point":"0300000000000000000000003b78ce563f89a0ed9414f5aa28ad0d96d6795f9c63"}
+{"name":"exponentiate generator by half the order rounded up","point":"0200000000000000000000003b78ce563f89a0ed9414f5aa28ad0d96d6795f9c63"}
+{"name":"exponentiate generator by field prime","point":"03b42b34a9748238715c0b8b853b6939aabc3b5224bcdd4b4b65e902417e7af914"}
+{"name":"exponentiate generator by largest signed 256 bits","point":"02370ebfed473178159fd08c3f7bc07e12301792fbd251554a80298efc666c651d"}
+{"name":"exponentiate generator by smallest signed 256 bits","point":"03b23790a42be63e1b251ad6c94fdef07271ec0aada31db6c3e8bd32043f8be384"}
+{"name":"exponentiate generator by largest unsigned 256 bits","point":"039166c289b9f905e55f9e3df9f69d7f356b4a22095f894f4715714aa4b56606af"}
+{"name":"exponentiate generator by 257 bits","point":"03dd3625faef5ba06074669716bbd3788d89bdde815959968092f76cc4eb9a9787"}
+{"name":"exponentiate generator by 512 bits","point":"02bf7d0e090ec4e6e0e2c371dcd74439f2d75231821274486ccef45602fd0a7f99"}
+{"name":"exponentiate point by zero","point":"000000000000000000000000000000000000000000000000000000000000000000"}
+{"name":"exponentiate point by one","point":"02020c5ed16f610b0fe86e27a4b7f2bcfb95ba1a029fab244f230fc9cf6030571e"}
+{"name":"exponentiate point by minus one","point":"03020c5ed16f610b0fe86e27a4b7f2bcfb95ba1a029fab244f230fc9cf6030571e"}
+{"name":"exponentiate point by two","point":"0389e21bfce8006770e599486c8016feca9c3ab6204995a6f19909ea081cc2f826"}
+{"name":"exponentiate point by minus two","point":"0289e21bfce8006770e599486c8016feca9c3ab6204995a6f19909ea081cc2f826"}
+{"name":"exponentiate point by three","point":"03404ac13bbc87c8a87aded55d885ca89da75ac40a00d0edf9811da1584244c133"}
+{"name":"exponentiate point by order less one","point":"03020c5ed16f610b0fe86e27a4b7f2bcfb95ba1a029fab244f230fc9cf6030571e"}
+{"name":"exponentiate point by order","point":"000000000000000000000000000000000000000000000000000000000000000000"}
+{"name":"exponentiate point by order plus one","point":"02020c5ed16f610b0fe86e27a4b7f2bcfb95ba1a029fab244f230fc9cf6030571e"}
+{"name":"exponentiate point by minus order","point":"000000000000000000000000000000000000000000000000000000000000000000"}
+{"name":"exponentiate point by minus order less one","point":"03020c5ed16f610b0fe86e27a4b7f2bcfb95ba1a029fab244f230fc9cf6030571e"}
+{"name":"exponentiate point by twice the order","point":"000000000000000000000000000000000000000000000000000000000000000000"}
+{"name":"exponentiate point by half the order","point":"02068f9f9710c275268658a1917d6120a8028513634aa249fc251adebf2a67a2d7"}
+{"name":"exponentiate point by half the order rounded up","point":"03068f9f9710c275268658a1917d6120a8028513634aa249fc251adebf2a67a2d7"}
+{"name":"exponentiate point by field prime","point":"02d11da546325b703c6078a5cbf94cf36f74701f127ece6af1255f9fa22ee90609"}
+{"name":"exponentiate point by largest signed 256 bits","point":"032b7e4ee899a2aa5472b66979b6078165019bf5a8343eb61e84fa7a430f9391e9"}
+{"name":"exponentiate point by smallest signed 256 bits","point":"02cf0bdacd53f2228e1350ddd0a5851b3e432b172f01a083a37e0f76265e2511c9"}
+{"name":"exponentiate point by largest unsigned 256 bits","point":"0384f683faee7c134ed08ae3d1c14b6f9c185b9ca962f9fac5c4c532a795364092"}
+{"name":"exponentiate point by 257 bits","point":"039b0e40b220c7d60f725207a134b397fccab45595704b416cb488dfbe2c019cfe"}
+{"name":"exponentiate point by 512 bits","point":"03738e32ed88db13d01a2ce6f0590530f3f46f85710eafe5c1796fbd80cc63f74e"}
+{"name":"exponentiate identity by zero","point":"000000000000000000000000000000000000000000000000000000000000000000"}
+{"name":"exponentiate identity by one","point":"000000000000000000000000000000000000000000000000000000000000000000"}
+{"name":"exponentiate identity by order","point":"000000000000000000000000000000000000000000000000000000000000000000"}
+{"name":"exponentiate identity by minus one","point":"000000000000000000000000000000000000000000000000000000000000000000"}
+{"name":"exponentiate random 0","point":"03af5fc502a238b3897d49288f3637cc38a9acf4cc7d9cb61fe58f6ea1100a8484"}
+{"name":"exponentiate random 1","point":"02d3047c86225dce9c6981547111b392cd18f03473c98012da5000eed5b706564b"}
+{"name":"exponentiate random 2","point":"03f56427b67665a71451b5fbe65bc851da814ac59c41f4ebc54ac6477c9a584384"}
+{"name":"exponentiate random 3","point":"0322e978cbb92eff6fcab9226b706b7c713271257402c6a9ebfbbaffbac2914a1a"}
+{"name":"exponentiate random 4","point":"032f945509db36b95f2df8bdbecba50c3ee9069577a177b8366c7571e1d52dac53"}
+{"name":"exponentiate random 5","point":"02199222e3aba4c43998b8781216bccea2945827f95f7cba43bc6f31f9545b28f5"}
+{"name":"exponentiate random 6","point":"02b3c040bf56eee891f4ef84da8184392cf82b0d5f6ff8687b2d3a64138c93bc39"}
+{"name":"exponentiate random 7","point":"02ba33120fe533bbb475484f06a04b5adda920169a7a74e358d15f2ce00dd2b519"}
+{"name":"exponentiate random 8","point":"03fc0222cfe35c0b19ec6a8a9350fbaa8498fa0e6d19a8dc3444e70475ae5a1320"}
+{"name":"exponentiate random 9","point":"021db3b67de53d0311da701022b2a9c92b3f69a75ecbd8d2347554877d32b86b0a"}
+{"name":"exponentiate random 10","point":"03a3cab7815b55ae5f9798a0fdc33e4b433157f276bf85ef2d572435b062929ab9"}
+{"name":"exponentiate random 11","point":"0223962984d092011c8010cefd4551f71de6d8fc7828bf1f83441d6cf38ea3772f"}
+{"name":"exponentiate random 12","point":"035ec0752792fb4d63284913ae2c62244028615b9421d208ec61ad8c3ae0b7a93b"}
+{"name":"exponentiate random 13","point":"0366006b59aa614b3e6bd0b5b9798500b2c72910ea543c64fa11ee5cb6aa681402"}
+{"name":"exponentiate random 14","point":"037c6c6dcbb3fe2d090de1f748a86effde9aa48843e58fdb02655f1ce2dda09f17"}
+{"name":"exponentiate random 15","point":"039395eabd8072753d179cff6ec293dc0ffc3e519788886d08178b18e2b54d43ef"}
+{"name":"exponentiate random 16","point":"0379aafa3de8c731662eda7283017324a640933fcd7b1cb923383f9e5598b76708"}
+{"name":"exponentiate random 17","point":"03936a0467d44771743c8ea6a2676ccb93892cd918ded9bdbedd751103f06a7f49"}
+{"name":"exponentiate random 18","point":"0297bc66cf83cd9360218eacf2b5c3bb010cf7ca5473630764e4a1413704e8585e"}
+{"name":"exponentiate random 19","point":"024657ece5dc724d75168317c681cf1860a95cd7c32f76c6ff0021a18840b78f99"}
+{"name":"exponentiate random 20","point":"028b3b9e6789c96a9ae03a161f913a60af1fb991ed262799f96baefb9f34d33ee1"}
+{"name":"exponentiate random 21","point":"03bb834fc5cffb13222841b09f5e646675bc62dc758c4ae5104920530278f84dbc"}
+{"name":"exponentiate random 22","point":"0395e1d81447567280b475b2ac0b4a4e35958fc68ed5c89e12d18a2b9ae0b93952"}
+{"name":"exponentiate random 23","point":"02243817e1205319c12cdf3238fbcc114441fa0b47ac0bddcfb53b4bbf0f4706f5"}
+{"name":"exponentiate random 24","point":"02a3dd775907f04532492a7d02aa11357e80bde6c326767a8ceecf5ae36ee1b634"}
+{"name":"exponentiate random 25","point":"025753ce344aa8d4c9b4e17b7f3ed80a0deba35519c946e3e5eaf9c0b213363985"}
+{"name":"exponentiate random 26","point":"02533f0fa6bc80fc711cb972fcb943cebe8c7ddb54439090dce819ea804d549efd"}
+{"name":"exponentiate random 27","point":"03a82364754b4ae355be1567c1480b9a3169e71843e7faec818eb448356eedb8c1"}
+{"name":"exponentiate random 28","point":"03d5c0104d061d79b18962ba46accfa60a6715923c012b94c449a74f1855056391"}
+{"name":"exponentiate random 29","point":"0227ec44c5a0f701b5d2f4a6ba6bd9b9bf94d6a2b170aff3c3942ba7723e07c975"}

@@ -34,6 +34,7 @@ explains a rejection and is not something to match.
 |---|---|---|
 | `params` | | Chain and network settings of every network |
 | `read` | `bytes`, `as`, optional `limit` | The primitives in `bytes`, up to the first that cannot be read, their bytes when written again, and how many bytes were left unread |
+| `group` | `function`, `points`, and `exponent` for `exponentiate` | The resulting group element |
 | `parse` | `type`, `bytes`, `scriptVersion` for `ergoTree` and `value` | The object serialized again, its `id` where it has one, and how many bytes were left unread |
 | `script` | A spend and `input`, the index to evaluate | Whether the input verifies and its total cost, and the reduced proposition with the cost of reduction where the script can be reduced |
 | `transaction` | A spend | Validation cost, and the binary form of everything in the request |
@@ -45,6 +46,8 @@ explains a rejection and is not something to match.
   `uint31`, `int64`, `uint64`, `option` for the tag of an optional value, and
   `bytes:n`, `bytesUpTo:n` and `bits:n`. `limit` is the position limit of the
   reference node's script reader.
+- `function` is `decode`, `negate`, `multiply` for two points, or `exponentiate`.
+  `exponent` is a decimal string of any size and sign.
 - `scriptVersion` is the activated script version: the block version minus one.
 - A spend is `network`, `transaction`, `inputs`, `dataInputs`, `headers` and
   `epochExtension`. `headers` holds ten headers, newest first, starting with that
