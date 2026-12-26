@@ -25,10 +25,9 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/blinklabs-io/ergo-node/conformance"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
-
-	"github.com/blinklabs-io/ergo-node/conformance"
 )
 
 type readRequest struct {
