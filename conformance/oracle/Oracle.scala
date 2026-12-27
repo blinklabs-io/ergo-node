@@ -10,7 +10,7 @@ import io.circe.syntax._
 import org.ergoplatform.{ErgoBox, Version}
 import org.ergoplatform.http.api.ApiCodecs
 import org.ergoplatform.modifiers.{BlockSection, ErgoFullBlock}
-import org.ergoplatform.modifiers.history.{ADProofsSerializer, BlockTransactionsSerializer}
+import org.ergoplatform.modifiers.history.{ADProofs, ADProofsSerializer, BlockTransactionsSerializer}
 import org.ergoplatform.modifiers.history.extension.{Extension, ExtensionSerializer}
 import org.ergoplatform.modifiers.history.header.{Header, HeaderSerializer}
 import org.ergoplatform.modifiers.mempool.{ErgoTransaction, ErgoTransactionSerializer}
@@ -23,6 +23,9 @@ import org.ergoplatform.wallet.boxes.ErgoBoxSerializer
 import org.ergoplatform.wallet.interpreter.ErgoInterpreter
 import org.ergoplatform.wallet.protocol.context.InputContext
 import org.slf4j.LoggerFactory
+import scorex.crypto.authds.LeafData
+import scorex.crypto.authds.merkle.serialization.BatchMerkleProofSerializer
+import scorex.crypto.hash.{CryptographicHash, Digest32, Sha256}
 import scorex.util.ByteArrayBuilder
 import scorex.util.serialization.{Reader, Serializer, VLQByteBufferReader, VLQByteBufferWriter, Writer}
 import sigma.VersionContext
@@ -58,6 +61,10 @@ object Oracle extends ApiCodecs {
         case "script"      => attempt(script(request))
         case "transaction" => attempt(transaction(request))
         case "blocks"      => blocks(request)
+        case "hash"        => hash(request)
+        case "merkle"      => merkle(request)
+        case "merkleProof" => attempt(merkleProof(request))
+        case "sections"    => sections(request)
         case op            => throw new IllegalArgumentException(s"$name: unknown op $op")
       }
       println(result.deepMerge(Json.obj("name" -> name.asJson)).noSpaces)
@@ -145,6 +152,83 @@ object Oracle extends ApiCodecs {
       case (function, _) => throw new BadRequest(s"cannot apply $function to ${points.size} points")
     }
     Json.obj("point" -> Algos.encode(GroupElementSerializer.toBytes(result)).asJson)
+  }
+
+  private def hash(request: Json): Json = {
+    val bytes = hex(field[String](request, "bytes"))
+    Json.obj(
+      "blake2b256" -> Algos.encode(Algos.hash(bytes)).asJson,
+      "sha256" -> Algos.encode(Sha256(bytes)).asJson
+    )
+  }
+
+  /** The root of a tree over "leaves", a proof of each leaf, and one batch proof for "indices". */
+  private def merkle(request: Json): Json = {
+    val leaves = field[Seq[String]](request, "leaves").map(l => LeafData @@ hex(l))
+    val tree = Algos.merkleTree(leaves)
+    val batch = tree.proofByIndices(field[Seq[Int]](request, "indices"))
+    Json.obj(
+      "root" -> Algos.encode(Algos.merkleTreeRoot(leaves)).asJson,
+      "proofs" -> leaves.indices.map(i => tree.proofByIndex(i).map(_.asJson)).asJson,
+      "batch" -> batch.map(b => Algos.encode(batchProofs.serialize(b))).asJson
+    )
+  }
+
+  private val batchProofs = new BatchMerkleProofSerializer[Digest32, CryptographicHash[Digest32]]()(Algos.hash)
+
+  /** Reads a batch proof and checks it against "root". */
+  private def merkleProof(request: Json): Json = {
+    val proof = batchProofs.deserialize(hex(field[String](request, "batch"))).get
+    val root = Digest32 @@ hex(field[String](request, "root"))
+    Json.obj("written" -> Algos.encode(batchProofs.serialize(proof)).asJson)
+      .deepMerge(attempt(Json.obj("valid" -> proof.valid(root).asJson)))
+  }
+
+  /**
+    * The binary sections of a block and the leaves of its transaction tree. Every section must match
+    * the header. Nodes do not serve the AD proofs of block 1, so they are made here.
+    */
+  private def sections(request: Json): Json = {
+    val network = field[String](request, "network")
+    val given = orThrow(field[Json](request, "block").as[ErgoFullBlock])
+    val block = if (given.height == 1 && given.adProofs.isEmpty) {
+      given.copy(adProofs = Some(genesisProofs(network, given)))
+    } else given
+    val proofs = block.adProofs.getOrElse(throw new BadRequest(s"block ${block.id} has no AD proofs"))
+    block.toSeq.tail.foreach {
+      case s if block.header.sectionIds.exists(_._2 == s.id) =>
+      case s => throw new BadRequest(s"section ${s.id} does not match header ${block.id}")
+    }
+    Json.obj(
+      "id" -> block.id.asJson,
+      "height" -> block.height.asJson,
+      "version" -> block.header.version.toInt.asJson,
+      "transactionsRoot" -> Algos.encode(block.header.transactionsRoot).asJson,
+      "extensionRoot" -> Algos.encode(block.header.extensionRoot).asJson,
+      "adProofsRoot" -> Algos.encode(block.header.ADProofsRoot).asJson,
+      "transactionIds" -> block.blockTransactions.txIds.map(Algos.encode(_)).asJson,
+      "witnessIds" -> block.blockTransactions.witnessIds.map(Algos.encode(_)).asJson,
+      "extensionFields" -> block.extension.fields
+        .map { case (k, v) => Seq(Algos.encode(k), Algos.encode(v)) }.asJson,
+      "header" -> encode(HeaderSerializer, block.header).asJson,
+      "blockTransactions" -> encode(BlockTransactionsSerializer, block.blockTransactions).asJson,
+      "extension" -> encode(ExtensionSerializer, block.extension).asJson,
+      "adProofs" -> encode(ADProofsSerializer, proofs).asJson,
+      // Newest first.
+      "parents" -> field[Seq[Json]](request, "parents")
+        .map(h => encode(HeaderSerializer, orThrow(h.as[Header]))).asJson,
+      // Absent before the first voting epoch.
+      "epochExtension" -> field[Option[Json]](request, "epochExtension")
+        .map(e => encode(ExtensionSerializer, orThrow(e.as[Extension]))).asJson
+    )
+  }
+
+  private def genesisProofs(network: String, block: ErgoFullBlock): ADProofs = {
+    val node = settings(network, Files.createTempDirectory("oracle"))
+    val state = ErgoState.generateGenesisUtxoState(ErgoState.stateDir(node), node)._1
+    try {
+      ADProofs(block.id, state.proofsForTransactions(block.transactions).get._1)
+    } finally state.closeStorage()
   }
 
   private def parseObject(request: Json): Json = {

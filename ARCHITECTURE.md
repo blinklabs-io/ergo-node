@@ -44,7 +44,8 @@ implemented; the table fixes where each responsibility belongs.
 `conformance/oracle` answers requests by calling the reference node's own classes
 from its release image. `make fixtures` asks it every committed request and
 stores the answers, and tests read them through package `conformance` without
-needing Docker or a JVM. Only tests import `conformance`. See
+needing Docker or a JVM. `conformance/corpus` holds captured blocks. Only tests and
+the tools in `conformance` import that package. See
 [conformance/README.md](conformance/README.md).
 
 ## State changes

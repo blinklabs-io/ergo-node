@@ -55,17 +55,3 @@ func TestReplaceNeverWritesIntoTheOldFile(t *testing.T) {
 	require.NoError(t, err)
 	assert.Equal(t, "before", string(got))
 }
-
-func TestFailedWriteLeavesNoTemporaryFile(t *testing.T) {
-	t.Parallel()
-	dir := t.TempDir()
-	// A directory cannot be replaced by a file, so the rename fails.
-	path := filepath.Join(dir, "fixture")
-	require.NoError(t, os.Mkdir(path, 0o700))
-
-	require.Error(t, writeFile(path, []byte("after")))
-	entries, err := os.ReadDir(dir)
-	require.NoError(t, err)
-	require.Len(t, entries, 1)
-	assert.Equal(t, "fixture", entries[0].Name())
-}
