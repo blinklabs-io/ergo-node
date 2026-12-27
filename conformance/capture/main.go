@@ -108,6 +108,11 @@ type header struct {
 	ParentID string `json:"parentId"`
 }
 
+type fullBlock struct {
+	Header    header          `json:"header"`
+	Extension json.RawMessage `json:"extension"`
+}
+
 type request struct {
 	Name           string            `json:"name"`
 	Op             string            `json:"op"`
@@ -122,9 +127,7 @@ func capture(ctx context.Context, reference oracle.Oracle, n node, e *conformanc
 	if err := n.get(ctx, "/blocks/"+e.HeaderID, &q.Block); err != nil {
 		return err
 	}
-	var top struct {
-		Header header `json:"header"`
-	}
+	var top fullBlock
 	if err := json.Unmarshal(q.Block, &top); err != nil {
 		return err
 	}
@@ -140,18 +143,25 @@ func capture(ctx context.Context, reference oracle.Oracle, n node, e *conformanc
 		}
 		parent = h.ParentID
 	}
-	if start := e.Height - e.Height%votingLength[e.Network]; start > 0 {
-		var ids []string
-		if err := n.get(ctx, fmt.Sprintf("/blocks/at/%d", start), &ids); err != nil {
+	start := e.Height - e.Height%votingLength[e.Network]
+	switch {
+	case start == e.Height:
+		q.EpochExtension = top.Extension
+	case start > 0:
+		// The heights below a block of the best chain are its own chain.
+		best, err := n.bestAt(ctx, e.Height)
+		if err != nil {
 			return err
 		}
-		if len(ids) == 0 {
-			return fmt.Errorf("no block at height %d", start)
+		if best != e.HeaderID {
+			return fmt.Errorf("the node's best chain has block %s at this height", best)
 		}
-		var b struct {
-			Extension json.RawMessage `json:"extension"`
+		first, err := n.bestAt(ctx, start)
+		if err != nil {
+			return err
 		}
-		if err := n.get(ctx, "/blocks/"+ids[0], &b); err != nil {
+		var b fullBlock
+		if err := n.get(ctx, "/blocks/"+first, &b); err != nil {
 			return err
 		}
 		q.EpochExtension = b.Extension
@@ -196,6 +206,18 @@ func capture(ctx context.Context, reference oracle.Oracle, n node, e *conformanc
 }
 
 type node struct{ url string }
+
+// bestAt returns the block of the best chain at a height, which nodes list first.
+func (n node) bestAt(ctx context.Context, height uint32) (string, error) {
+	var ids []string
+	if err := n.get(ctx, fmt.Sprintf("/blocks/at/%d", height), &ids); err != nil {
+		return "", err
+	}
+	if len(ids) == 0 {
+		return "", fmt.Errorf("no block at height %d", height)
+	}
+	return ids[0], nil
+}
 
 // get reads a JSON response, trying again when the node is busy.
 func (n node) get(ctx context.Context, path string, out any) error {

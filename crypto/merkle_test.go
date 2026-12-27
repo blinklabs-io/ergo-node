@@ -169,6 +169,22 @@ func TestMerkleProofJSONRejects(t *testing.T) {
 	}
 }
 
+func TestMerkleProofIsACopy(t *testing.T) {
+	t.Parallel()
+	tree := crypto.NewMerkleTree([][]byte{{0}, {1}})
+	proof, err := tree.Proof(0)
+	require.NoError(t, err)
+	proof.Leaf[0]++
+	proof.Levels[0].Sibling[0]++
+
+	proof, err = tree.Proof(0)
+	require.NoError(t, err)
+	assert.True(t, proof.Verify(tree.Root()))
+	batch, err := tree.BatchProof([]int{1})
+	require.NoError(t, err)
+	assert.True(t, batch.Verify(tree.Root()))
+}
+
 func TestBatchMerkleProofIsCanonical(t *testing.T) {
 	t.Parallel()
 	tree := crypto.NewMerkleTree([][]byte{{0}, {1}, {2}, {3}})

@@ -94,9 +94,9 @@ func (t *MerkleTree) Proof(i int) (MerkleProof, error) {
 	if i < 0 || i >= len(t.leaves) {
 		return MerkleProof{}, fmt.Errorf("%w: %d of %d", ErrMerkleIndex, i, len(t.leaves))
 	}
-	p := MerkleProof{Leaf: t.leaves[i]}
+	p := MerkleProof{Leaf: slices.Clone(t.leaves[i])}
 	for _, level := range t.levels[:len(t.levels)-1] {
-		p.Levels = append(p.Levels, MerkleLevel{Sibling: sibling(level, i), Right: i%2 == 1})
+		p.Levels = append(p.Levels, MerkleLevel{Sibling: slices.Clone(sibling(level, i)), Right: i%2 == 1})
 		i /= 2
 	}
 	return p, nil
