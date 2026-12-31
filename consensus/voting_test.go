@@ -216,11 +216,13 @@ func checkApply(t *testing.T, n *params.Network, request votingRequest, want vot
 	got, err := before.Apply(n, header, extension)
 	assert.Equal(t, table(request.Table), before.Parameters.Values)
 	assert.Equal(t, tally(request.Votes), before.Votes)
-	var proposedNow, rulesNow codec.Writer
-	if err == nil {
-		// The answer holds both updates, so writing them can fail too.
-		err = errors.Join(got.Parameters.Proposed.Write(&proposedNow), got.Rules.Changes().Write(&rulesNow))
+	if err != nil {
+		require.NotEmpty(t, want.Error, "%v", err)
+		return
 	}
+	// The answer holds both updates, so writing them can fail too.
+	var proposedNow, rulesNow codec.Writer
+	err = errors.Join(got.Parameters.Proposed.Write(&proposedNow), got.Rules.Changes().Write(&rulesNow))
 	if want.Error != "" {
 		require.Error(t, err, want.Error)
 		return
