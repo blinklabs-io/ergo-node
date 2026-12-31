@@ -15,7 +15,9 @@
 package sigma
 
 import (
+	"bytes"
 	"encoding/hex"
+	"runtime"
 	"slices"
 	"testing"
 
@@ -192,7 +194,55 @@ func TestContextVariableOrder(t *testing.T) {
 	}
 }
 
-// What was read must be written as bytes that read back the same.
+// Memory must not be set aside for items that the input does not have.
+func TestNestedListsAllocateLittle(t *testing.T) { // not parallel: measures the process
+	list := []byte{byte(SigmaAnd), 0xa0, 0x8d, 0x06}        // 100,000 items
+	proposition := []byte{byte(SigmaAnd), 0xff, 0xff, 0x03} // 65,535 children
+	for name, test := range map[string]struct {
+		prefix []byte
+		read   func(*Reader) error
+	}{
+		"script": {list, func(r *Reader) error {
+			_, err := r.Expr()
+			return err
+		}},
+		"proposition": {proposition, func(r *Reader) error {
+			_, err := r.Proposition()
+			return err
+		}},
+	} {
+		data := append(bytes.Repeat(test.prefix, 100), make([]byte, 100_000)...)
+		var before, after runtime.MemStats
+		runtime.ReadMemStats(&before)
+		err := test.read(NewReader(data, Version{Activated: 3, Tree: 3}))
+		runtime.ReadMemStats(&after)
+		require.Error(t, err, name)
+		assert.Less(t, after.TotalAlloc-before.TotalAlloc, uint64(4<<20), name)
+	}
+}
+
+// Variables that were not read are written in the order they are read in.
+func TestContextExtensionIsNormalized(t *testing.T) {
+	t.Parallel()
+	for n := range 10 {
+		var x ContextExtension
+		for id := n - 1; id >= 0; id-- {
+			x = append(x, ContextVariable{ID: int8(id), Value: Constant{Type: Int, Value: int32(id)}})
+		}
+		given := slices.Clone(x)
+		w := NewWriter(Version{})
+		require.NoError(t, w.ContextExtension(x))
+		assert.Equal(t, given, x)
+		read, err := NewReader(w.Result(), Version{}).ContextExtension()
+		require.NoError(t, err)
+		again := NewWriter(Version{})
+		require.NoError(t, again.ContextExtension(read))
+		assert.Equal(t, w.Result(), again.Result(), "%d variables", n)
+	}
+}
+
+// Writing a script and reading it again must reach bytes that stay the same. Before
+// version 3, each round can drop one conversion of a constant.
 func FuzzErgoTree(f *testing.F) {
 	requests, err := conformance.Requests[parseRequest]("scripts")
 	require.NoError(f, err)
@@ -201,22 +251,25 @@ func FuzzErgoTree(f *testing.F) {
 		require.NoError(f, err)
 		f.Add(data, req.ScriptVersion)
 	}
+	twoConversions, err := hex.DecodeString("00d1939a7e04020304020404")
+	require.NoError(f, err)
+	f.Add(twoConversions, byte(0))
 	f.Fuzz(func(t *testing.T, data []byte, activated byte) {
 		version := Version{Activated: activated % 5, Tree: activated % 5}
-		tree, err := NewReader(data, version).ErgoTree()
-		if err != nil {
-			return
+		for range MaxTreeDepth + 1 {
+			tree, err := NewReader(data, version).ErgoTree()
+			if err != nil {
+				return
+			}
+			w := NewWriter(version)
+			if w.ErgoTree(tree) != nil {
+				return
+			}
+			if bytes.Equal(data, w.Result()) {
+				return
+			}
+			data = w.Result()
 		}
-		w := NewWriter(version)
-		if w.ErgoTree(tree) != nil {
-			return
-		}
-		again, err := NewReader(w.Result(), version).ErgoTree()
-		if err != nil {
-			return // an upcast that was written away can change what a relation accepts
-		}
-		w2 := NewWriter(version)
-		require.NoError(t, w2.ErgoTree(again))
-		require.Equal(t, w.Result(), w2.Result())
+		t.Fatalf("no stable form: %x", data)
 	})
 }

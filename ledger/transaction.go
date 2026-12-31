@@ -170,14 +170,14 @@ func (t *Transaction) write(w *sigma.Writer, proofs bool) error {
 	for _, id := range t.DataInputs {
 		w.Bytes(id[:])
 	}
-	tokens := t.tokenIDs()
+	tokens, positions := t.tokenIDs()
 	w.Uint32(uint32(len(tokens))) //nolint:gosec // at most 255 for each output
 	for _, id := range tokens {
 		w.Bytes(id[:])
 	}
 	w.Uint64(uint64(len(t.Outputs)))
 	for i := range t.Outputs {
-		if err := w.BoxCandidate(&t.Outputs[i], tokens); err != nil {
+		if err := w.BoxCandidate(&t.Outputs[i], positions); err != nil {
 			return err
 		}
 	}
@@ -185,19 +185,19 @@ func (t *Transaction) write(w *sigma.Writer, proofs bool) error {
 }
 
 // tokenIDs returns the distinct tokens of the outputs in the order in which they
-// first occur. It never returns nil.
-func (t *Transaction) tokenIDs() []crypto.Digest {
-	ids := []crypto.Digest{}
-	seen := map[crypto.Digest]bool{}
+// first occur, and the position of each. The positions are never nil.
+func (t *Transaction) tokenIDs() ([]crypto.Digest, map[crypto.Digest]int) {
+	var ids []crypto.Digest
+	positions := map[crypto.Digest]int{}
 	for _, out := range t.Outputs {
 		for _, token := range out.Tokens {
-			if !seen[token.ID] {
-				seen[token.ID] = true
+			if _, ok := positions[token.ID]; !ok {
+				positions[token.ID] = len(ids)
 				ids = append(ids, token.ID)
 			}
 		}
 	}
-	return ids
+	return ids, positions
 }
 
 // SigningMessage returns the bytes that proofs sign, which are those of the

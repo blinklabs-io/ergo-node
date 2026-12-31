@@ -16,7 +16,6 @@ package sigma
 
 import (
 	"math"
-	"slices"
 
 	"github.com/blinklabs-io/ergo-node/crypto"
 )
@@ -198,9 +197,9 @@ func (r *Reader) Box() (*Box, error) {
 	return b, err
 }
 
-// BoxCandidate writes a box without its reference to a transaction. Tokens that is
-// not nil replaces the identifier of each token by its position.
-func (w *Writer) BoxCandidate(b *BoxCandidate, tokens []crypto.Digest) error {
+// BoxCandidate writes a box without its reference to a transaction. If positions is
+// not nil, it replaces the identifier of each token.
+func (w *Writer) BoxCandidate(b *BoxCandidate, positions map[crypto.Digest]int) error {
 	if b.CreationHeight < 0 || len(b.Tokens) > math.MaxUint8 || len(b.Registers) > maxExtraValues {
 		return malformed("box at height %d with %d tokens and %d registers",
 			b.CreationHeight, len(b.Tokens), len(b.Registers))
@@ -212,11 +211,11 @@ func (w *Writer) BoxCandidate(b *BoxCandidate, tokens []crypto.Digest) error {
 	w.Uint32(uint32(b.CreationHeight))
 	w.count8(len(b.Tokens))
 	for _, t := range b.Tokens {
-		if tokens == nil {
+		if positions == nil {
 			w.Bytes(t.ID[:])
 		} else {
-			i := slices.Index(tokens, t.ID)
-			if i < 0 {
+			i, ok := positions[t.ID]
+			if !ok {
 				return malformed("token %x is not in the transaction", t.ID)
 			}
 			w.count(i)

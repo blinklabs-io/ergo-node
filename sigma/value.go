@@ -293,7 +293,7 @@ func (r *Reader) coll(n int, elem Type) (any, error) {
 	if tuple, ok := elem.(TupleType); (!ok || len(tuple.Items) == 2) && !hasRuntimeType(elem) {
 		return nil, malformed("collection of %s", elem)
 	}
-	items := make([]any, 0, min(n, r.Remaining()))
+	items := make([]any, 0, min(n, initialCapacity))
 	for range n {
 		v, err := r.Data(elem)
 		if err != nil {

@@ -90,7 +90,15 @@ func checkDirs(suite, out string) (string, string, error) {
 	if out, err = realPath(out); err != nil {
 		return "", "", err
 	}
-	if within(suite, out) || within(out, filepath.Join(suite, "vectors")) || within(out, filepath.Join(suite, "oracle")) {
+	overlaps := within(suite, out)
+	for _, name := range []string{"vectors", "oracle"} {
+		dir, err := realPath(filepath.Join(suite, name))
+		if err != nil {
+			return "", "", err
+		}
+		overlaps = overlaps || within(out, dir) || within(dir, out)
+	}
+	if overlaps {
 		return "", "", fmt.Errorf("output directory %s overlaps the suite", out)
 	}
 	return suite, out, nil

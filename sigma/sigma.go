@@ -35,6 +35,10 @@ const (
 	maxConstructedTypeDepth = 10
 	maxTypeSize             = 128
 
+	// initialCapacity bounds the memory set aside for a list before its items are
+	// read. Lists nest, so the bytes left are not a bound for all of them together.
+	initialCapacity = 16
+
 	scriptV5 = 2 // introduced by protocol version 5.0
 	scriptV6 = 3 // introduced by protocol version 6.0
 )

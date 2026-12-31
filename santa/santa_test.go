@@ -211,6 +211,13 @@ func TestOutputCannotOverlapSuite(t *testing.T) {
 		_, _, err := checkDirs(suite, out)
 		require.Error(t, err, out)
 	}
+	linked, out := filepath.Join(parent, "linked"), filepath.Join(parent, "out")
+	require.NoError(t, os.MkdirAll(filepath.Join(out, "actuals"), 0o700))
+	require.NoError(t, os.Mkdir(linked, 0o700))
+	require.NoError(t, os.Symlink(filepath.Join(out, "actuals"), filepath.Join(linked, "vectors")))
+	_, _, err := checkDirs(linked, out)
+	require.Error(t, err)
+
 	for _, out := range []string{filepath.Join(suite, ".santa", "out"), filepath.Join(parent, "out")} {
 		_, _, err := checkDirs(suite, out)
 		require.NoError(t, err, out)

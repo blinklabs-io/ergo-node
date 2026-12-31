@@ -90,8 +90,13 @@ func scalaHashOrder(id int8) uint16 {
 	return uint16((h&31)<<10 | (h>>5&31)<<5 | h>>10&31) //nolint:gosec // fifteen bits
 }
 
-// ContextExtension writes context variables.
-func (w *Writer) ContextExtension(x ContextExtension) error {
+// ContextExtension writes context variables in the order that ContextExtension of
+// Reader returns, so the bytes do not change once they have been read.
+func (w *Writer) ContextExtension(variables ContextExtension) error {
+	var x ContextExtension
+	for _, v := range variables {
+		x = x.set(v.ID, v.Value)
+	}
 	if len(x) > math.MaxInt8 {
 		return malformed("%d context variables", len(x))
 	}

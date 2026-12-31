@@ -140,7 +140,7 @@ func (r *Reader) propositions() ([]Proposition, error) {
 	if err != nil {
 		return nil, err
 	}
-	children := make([]Proposition, 0, min(int(n), r.Remaining()))
+	children := make([]Proposition, 0, min(int(n), initialCapacity))
 	for range n {
 		child, err := r.Proposition()
 		if err != nil {

@@ -48,7 +48,7 @@ func (r *Reader) Expr() (Expr, error) {
 }
 
 func (r *Reader) exprs(n int) ([]Expr, error) {
-	exprs := make([]Expr, 0, min(n, r.Remaining()))
+	exprs := make([]Expr, 0, min(n, initialCapacity))
 	for range n {
 		e, err := r.Expr()
 		if err != nil {
@@ -281,7 +281,7 @@ func (r *Reader) collection() (Expr, error) {
 	if err != nil {
 		return nil, err
 	}
-	c := &Collection{Elem: elem, Items: make([]Expr, 0, min(int(n), r.Remaining()))}
+	c := &Collection{Elem: elem, Items: make([]Expr, 0, min(int(n), initialCapacity))}
 	for range n {
 		item, err := r.Expr()
 		if err != nil {
@@ -458,7 +458,7 @@ func (r *Reader) block() (Expr, error) {
 	if err != nil {
 		return nil, err
 	}
-	b := &Block{Definitions: make([]*Definition, 0, min(n, r.Remaining()))}
+	b := &Block{Definitions: make([]*Definition, 0, min(n, initialCapacity))}
 	for i := range n {
 		item, err := r.Expr()
 		if err != nil {
@@ -479,7 +479,7 @@ func (r *Reader) function() (Expr, error) {
 	if err != nil {
 		return nil, err
 	}
-	f := &Function{Params: make([]Param, 0, min(n, r.Remaining()))}
+	f := &Function{Params: make([]Param, 0, min(n, initialCapacity))}
 	for range n {
 		id, err := r.identifier()
 		if err != nil {
