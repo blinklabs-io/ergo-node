@@ -1,0 +1,24 @@
+{"name":"wire/v6/authored/Box.sized_tree_declared_size.json box-sized-tree-declared-over#1","error":"SerializerException: ErgoTree parsed size (2) does not match declared size (3)"}
+{"name":"wire/v6/authored/Box.sized_tree_declared_size.json box-sized-tree-declared-under#2","error":"SerializerException: ErgoTree parsed size (2) does not match declared size (1)"}
+{"name":"wire/v6/authored/Box.small_tuples.json small-tuple-tuple_expr_127_items-v0-box#8","error":"SerializerException: Type descriptor expanded size 129 exceeds limit 128"}
+{"name":"wire/v6/authored/Box.small_tuples.json small-tuple-tuple_expr_127_items-v3-box#9","error":"SerializerException: Type descriptor expanded size 129 exceeds limit 128"}
+{"name":"wire/v6/authored/Box.tree_count_bounds.json box-sigmaand-count-at-bound-degrade-accept#1","error":"SerializerException: ErgoTree exceeds declared size"}
+{"name":"wire/v6/authored/Box.tree_count_bounds.json box-collection-count-at-bound-degrade-accept#3","error":"SerializerException: ErgoTree exceeds declared size"}
+{"name":"wire/v6/authored/Box.tree_count_bounds.json box-apply-count-in-range-degrade-accept#4","error":"SerializerException: ErgoTree exceeds declared size"}
+{"name":"wire/v6/authored/Box.tree_count_bounds.json box-constants-count-at-bound-degrade-accept#7","error":"SerializerException: ErgoTree exceeds declared size"}
+{"name":"wire/v6/authored/Box.tree_count_bounds.json box-constants-count-4097-window-degrade-accept#8","error":"SerializerException: ErgoTree exceeds declared size"}
+{"name":"wire/v6/authored/Box.tree_parse_acceptance.json box-order-upcast-int-then-window-degrade-accept#47","error":"SerializerException: ErgoTree exceeds declared size"}
+{"name":"wire/v6/authored/Box.tree_read_window.json box-tree-window-degrade-accept#0","error":"SerializerException: ErgoTree exceeds declared size"}
+{"name":"wire/v6/authored/ErgoTree.small_tuples.json small-tuple-tuple_expr_127_items-v0-tree#8","error":"SerializerException: Type descriptor expanded size 129 exceeds limit 128"}
+{"name":"wire/v6/authored/ErgoTree.small_tuples.json small-tuple-tuple_expr_127_items-v3-tree#9","error":"SerializerException: Type descriptor expanded size 129 exceeds limit 128"}
+{"name":"wire/v6/authored/Transaction.sized_tree_declared_size.json transaction-sized-tree-declared-over#1","error":"SerializerException: ErgoTree parsed size (2) does not match declared size (3)"}
+{"name":"wire/v6/authored/Transaction.sized_tree_declared_size.json transaction-sized-tree-declared-under#2","error":"SerializerException: ErgoTree parsed size (2) does not match declared size (1)"}
+{"name":"wire/v6/authored/Transaction.small_tuples.json small-tuple-tuple_expr_127_items-v0-tx#8","error":"SerializerException: Type descriptor expanded size 129 exceeds limit 128"}
+{"name":"wire/v6/authored/Transaction.small_tuples.json small-tuple-tuple_expr_127_items-v3-tx#9","error":"SerializerException: Type descriptor expanded size 129 exceeds limit 128"}
+{"name":"wire/v6/authored/Transaction.tree_count_bounds.json transaction-sigmaand-count-at-bound-degrade-accept#1","error":"SerializerException: ErgoTree exceeds declared size"}
+{"name":"wire/v6/authored/Transaction.tree_count_bounds.json transaction-collection-count-at-bound-degrade-accept#3","error":"SerializerException: ErgoTree exceeds declared size"}
+{"name":"wire/v6/authored/Transaction.tree_count_bounds.json transaction-apply-count-in-range-degrade-accept#4","error":"SerializerException: ErgoTree exceeds declared size"}
+{"name":"wire/v6/authored/Transaction.tree_count_bounds.json transaction-constants-count-at-bound-degrade-accept#7","error":"SerializerException: ErgoTree exceeds declared size"}
+{"name":"wire/v6/authored/Transaction.tree_count_bounds.json transaction-constants-count-4097-window-degrade-accept#8","error":"SerializerException: ErgoTree exceeds declared size"}
+{"name":"wire/v6/authored/Transaction.tree_parse_acceptance.json transaction-order-upcast-int-then-window-degrade-accept#47","error":"SerializerException: ErgoTree exceeds declared size"}
+{"name":"wire/v6/authored/Transaction.tree_read_window.json transaction-tree-window-degrade-accept#0","error":"SerializerException: ErgoTree exceeds declared size"}

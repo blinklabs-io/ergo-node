@@ -1,6 +1,6 @@
 {
-  "image": "ergoplatform/ergo:v6.0.8@sha256:83a58d1b48fa5a8b6412b99c1cb6ea34777039803eaf14b22be426cc4f3429aa",
-  "referenceVersion": "6.0.8-0-c1a69f65-20261013-0640-SNAPSHOT",
+  "image": "ergoplatform/ergo:v6.0.9@sha256:348a9017dd27aaed65fc0531443f4b33a27887eaf2e8063e2d97f5254435528e",
+  "referenceVersion": "6.0.9-0-cf631e4c-20261228-0711-SNAPSHOT",
   "files": [
     {
       "name": "blocks.responses.jsonl",
@@ -21,6 +21,12 @@
       "requestsSha256": "b708138bdeba408e62fb80cee5f5fd14a72e103d98e39793bb9f4156bf2a0715"
     },
     {
+      "name": "ledger.responses.jsonl",
+      "command": "docker run --rm -i ergo-node-oracle < ledger.requests.jsonl",
+      "sha256": "c705dc36a42025c18611943c1dd5a49506598d620a05337ae8fd854f1e9be862",
+      "requestsSha256": "991a6a3c4d2fe979a76fdf9b4e423f0ce219c463f681a73c66be52eb9431f7b5"
+    },
+    {
       "name": "merkle.responses.jsonl",
       "command": "docker run --rm -i ergo-node-oracle < merkle.requests.jsonl",
       "sha256": "a0a61f306bb29c4a4b8e68c94f9bdbbb142d20b56384d4a3aa07d6695d341bef",
@@ -33,15 +39,21 @@
       "requestsSha256": "132ddcba9f341edc5821931ffa0e44b4f159a0f096eb2f099d7ed9f33585a9b2"
     },
     {
+      "name": "methods.responses.jsonl",
+      "command": "docker run --rm -i ergo-node-oracle < methods.requests.jsonl",
+      "sha256": "f75663d089d25c132a2cfb1914f8e811322f00de44341e83d2d174eda39de6ee",
+      "requestsSha256": "8c4323268ead2dda320acf2542ec236444c0cac028bd3b4dcb92ac8f8235c239"
+    },
+    {
       "name": "params.responses.jsonl",
       "command": "docker run --rm -i ergo-node-oracle < params.requests.jsonl",
-      "sha256": "317935e63111f6a15d3ce33b9ea9327ba69df23adbb20da1288fb9dd5abc82d6",
+      "sha256": "8709d47fe5a003ca91e42cf9e9b25c283787c7c4179a2d983157d87053724d0f",
       "requestsSha256": "c584edf4cf3eafc6f41bc43b2bb7c134c295cdb59810559af96d11407e3d3446"
     },
     {
       "name": "parse.responses.jsonl",
       "command": "docker run --rm -i ergo-node-oracle < parse.requests.jsonl",
-      "sha256": "f031d563406cbdb21e0984b0009f1af46532a8e69bd3b3eaa05bb6709a39824d",
+      "sha256": "1aaa5e53a3df7ed27330103d6b84edff2be9880c73af3c9a0c78d4d3526e3c3f",
       "requestsSha256": "e4f3bf1d89be5a5daa9c2288f766c7419efb5e02cb43da4c81737fc6b968ac6a"
     },
     {
@@ -51,10 +63,28 @@
       "requestsSha256": "a686aca27d4bb1726c32e162afc98677297dd50574cebf690dc239f0c93c76a4"
     },
     {
+      "name": "santa.responses.jsonl",
+      "command": "docker run --rm -i ergo-node-oracle < santa.requests.jsonl",
+      "sha256": "ecb37723e41dd0f1437cfcaf967fb3280c449d333b72a5a76d00ef807d6714aa",
+      "requestsSha256": "8a3f60151f4a70cea2bcaaebacba294f5342ff22d2795d78974c9951dca6067c"
+    },
+    {
+      "name": "scripts.responses.jsonl",
+      "command": "docker run --rm -i ergo-node-oracle < scripts.requests.jsonl",
+      "sha256": "9a65f0ff86577048797f26996ae89bdf6e159f241fe7d8ed6e991c70f6add7f2",
+      "requestsSha256": "5255316bae8caabeaaf951fa6aa5637bb492c83b929deca0c5e288b5e123fec3"
+    },
+    {
       "name": "transactions.responses.jsonl",
       "command": "docker run --rm -i ergo-node-oracle < transactions.requests.jsonl",
       "sha256": "4d415adb0d6b94d42087397fa610a6d6d8a741a8316c36db24e595da12c5fa66",
       "requestsSha256": "0ec0ed417f41d4919226fb679d1e9e53fff4fda55b1afeb97ffbb2c89e78d3bd"
+    },
+    {
+      "name": "values.responses.jsonl",
+      "command": "docker run --rm -i ergo-node-oracle < values.requests.jsonl",
+      "sha256": "5cf240aed75ade15c1c62e467525f4e5cd3ab77b16cb3b220a68542ff46facc3",
+      "requestsSha256": "b4977fe178e5a8d1cab4a087cf81bdf0f5645d0b1c30a196a9e5d1d8e5ba2efe"
     }
   ]
 }

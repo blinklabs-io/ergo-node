@@ -1,0 +1,13 @@
+#!/bin/sh
+# Replaces the committed part of the suite: update-suite <santa-dir>
+set -eu
+suite=$(cd "$(dirname "$0")/suite" && pwd)
+cd "$1"
+new=$(mktemp -d "$suite/new.XXXXXX")
+trap 'rm -rf "$new"' EXIT
+git rev-parse HEAD >"$new/REVISION"
+git show HEAD:LICENSE >"$new/LICENSE"
+git archive --format=tar --output="$new/suite.tar" HEAD vectors/wire vectors/grading.json oracle
+gzip -n9 "$new/suite.tar"
+chmod 644 "$new"/*
+mv "$new/suite.tar.gz" "$new/LICENSE" "$new/REVISION" "$suite"

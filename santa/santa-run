@@ -1,0 +1,20 @@
+#!/bin/sh
+# The entry point that SANTA calls: santa-run <impl-path> <santa-dir> <out-dir>
+set -eu
+if [ $# -ne 3 ]; then
+	echo "usage: $0 <impl-path> <santa-dir> <out-dir>" >&2
+	exit 2
+fi
+here=$(cd "$(dirname "$0")" && pwd -P)
+if ! command -v go >/dev/null && [ -z "${SANTA_MISE_ACTIVE:-}" ]; then
+	mise trust "$here/mise.toml" >/dev/null
+	mise --cd "$here" install
+	SANTA_MISE_ACTIVE=1 exec mise --cd "$here" exec -- "$here/santa-run" "$(realpath "$1")" "$(realpath "$2")" "$(realpath -m "$3")"
+fi
+# Every checkout has a binary of its own, so two runs cannot swap theirs.
+cache=${XDG_CACHE_HOME:-$HOME/.cache}/ergo-node-santa
+bin=$cache/runner-$(printf %s "$here" | cksum | cut -d ' ' -f 1)
+mkdir -p "$cache"
+(cd "$here" && GOWORK=off go build -o "$bin" .)
+# The runner replaces this script, so a signal reaches it.
+exec "$bin" "$2" "$3"

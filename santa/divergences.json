@@ -1,0 +1,122 @@
+[
+  {
+    "file": "wire/v6/authored/Box.sized_tree_declared_size.json",
+    "entry": "box-sized-tree-declared-over#1",
+    "reference": "a script whose declared size is not that of its body is invalid"
+  },
+  {
+    "file": "wire/v6/authored/Box.sized_tree_declared_size.json",
+    "entry": "box-sized-tree-declared-under#2",
+    "reference": "a script whose declared size is not that of its body is invalid"
+  },
+  {
+    "file": "wire/v6/authored/Box.small_tuples.json",
+    "entry": "small-tuple-tuple_expr_127_items-v0-box#8",
+    "reference": "a tuple type of 127 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "wire/v6/authored/Box.small_tuples.json",
+    "entry": "small-tuple-tuple_expr_127_items-v3-box#9",
+    "reference": "a tuple type of 127 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "wire/v6/authored/Box.tree_count_bounds.json",
+    "entry": "box-sigmaand-count-at-bound-degrade-accept#1",
+    "reference": "a script that is read past its declared size is invalid instead of kept unparsed"
+  },
+  {
+    "file": "wire/v6/authored/Box.tree_count_bounds.json",
+    "entry": "box-collection-count-at-bound-degrade-accept#3",
+    "reference": "a script that is read past its declared size is invalid instead of kept unparsed"
+  },
+  {
+    "file": "wire/v6/authored/Box.tree_count_bounds.json",
+    "entry": "box-apply-count-in-range-degrade-accept#4",
+    "reference": "a script that is read past its declared size is invalid instead of kept unparsed"
+  },
+  {
+    "file": "wire/v6/authored/Box.tree_count_bounds.json",
+    "entry": "box-constants-count-at-bound-degrade-accept#7",
+    "reference": "a script that is read past its declared size is invalid instead of kept unparsed"
+  },
+  {
+    "file": "wire/v6/authored/Box.tree_count_bounds.json",
+    "entry": "box-constants-count-4097-window-degrade-accept#8",
+    "reference": "a script that is read past its declared size is invalid instead of kept unparsed"
+  },
+  {
+    "file": "wire/v6/authored/Box.tree_parse_acceptance.json",
+    "entry": "box-order-upcast-int-then-window-degrade-accept#47",
+    "reference": "a script that is read past its declared size is invalid instead of kept unparsed"
+  },
+  {
+    "file": "wire/v6/authored/Box.tree_read_window.json",
+    "entry": "box-tree-window-degrade-accept#0",
+    "reference": "a script that is read past its declared size is invalid instead of kept unparsed"
+  },
+  {
+    "file": "wire/v6/authored/ErgoTree.small_tuples.json",
+    "entry": "small-tuple-tuple_expr_127_items-v0-tree#8",
+    "reference": "a tuple type of 127 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "wire/v6/authored/ErgoTree.small_tuples.json",
+    "entry": "small-tuple-tuple_expr_127_items-v3-tree#9",
+    "reference": "a tuple type of 127 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "wire/v6/authored/Transaction.sized_tree_declared_size.json",
+    "entry": "transaction-sized-tree-declared-over#1",
+    "reference": "a script whose declared size is not that of its body is invalid"
+  },
+  {
+    "file": "wire/v6/authored/Transaction.sized_tree_declared_size.json",
+    "entry": "transaction-sized-tree-declared-under#2",
+    "reference": "a script whose declared size is not that of its body is invalid"
+  },
+  {
+    "file": "wire/v6/authored/Transaction.small_tuples.json",
+    "entry": "small-tuple-tuple_expr_127_items-v0-tx#8",
+    "reference": "a tuple type of 127 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "wire/v6/authored/Transaction.small_tuples.json",
+    "entry": "small-tuple-tuple_expr_127_items-v3-tx#9",
+    "reference": "a tuple type of 127 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "wire/v6/authored/Transaction.tree_count_bounds.json",
+    "entry": "transaction-sigmaand-count-at-bound-degrade-accept#1",
+    "reference": "a script that is read past its declared size is invalid instead of kept unparsed"
+  },
+  {
+    "file": "wire/v6/authored/Transaction.tree_count_bounds.json",
+    "entry": "transaction-collection-count-at-bound-degrade-accept#3",
+    "reference": "a script that is read past its declared size is invalid instead of kept unparsed"
+  },
+  {
+    "file": "wire/v6/authored/Transaction.tree_count_bounds.json",
+    "entry": "transaction-apply-count-in-range-degrade-accept#4",
+    "reference": "a script that is read past its declared size is invalid instead of kept unparsed"
+  },
+  {
+    "file": "wire/v6/authored/Transaction.tree_count_bounds.json",
+    "entry": "transaction-constants-count-at-bound-degrade-accept#7",
+    "reference": "a script that is read past its declared size is invalid instead of kept unparsed"
+  },
+  {
+    "file": "wire/v6/authored/Transaction.tree_count_bounds.json",
+    "entry": "transaction-constants-count-4097-window-degrade-accept#8",
+    "reference": "a script that is read past its declared size is invalid instead of kept unparsed"
+  },
+  {
+    "file": "wire/v6/authored/Transaction.tree_parse_acceptance.json",
+    "entry": "transaction-order-upcast-int-then-window-degrade-accept#47",
+    "reference": "a script that is read past its declared size is invalid instead of kept unparsed"
+  },
+  {
+    "file": "wire/v6/authored/Transaction.tree_read_window.json",
+    "entry": "transaction-tree-window-degrade-accept#0",
+    "reference": "a script that is read past its declared size is invalid instead of kept unparsed"
+  }
+]

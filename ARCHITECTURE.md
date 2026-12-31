@@ -11,8 +11,8 @@ implemented; the table fixes where each responsibility belongs.
 | | `codec` | Variable-length integers, bounded readers and writers |
 | | `crypto` | Hashes, Merkle trees, group elements, Autolykos proof of work |
 | | `avltree` | Authenticated AVL+ tree, its proofs and digests |
-| Scripts | `sigma` | Types, values, ErgoTree, evaluation, costs, sigma protocols |
-| Ledger | `ledger` | Boxes, transactions, headers, block sections and their identifiers |
+| Scripts | `sigma` | Types, values, ErgoTree, boxes, evaluation, costs, sigma protocols |
+| Ledger | `ledger` | Transactions, headers, block sections and their identifiers |
 | Rules | `consensus` | Difficulty, voted parameters, header, transaction and block validation |
 | State | `storage` | Key-value storage interface and backends |
 | | `state` | UTXO and digest state, apply and rollback |
@@ -31,8 +31,9 @@ implemented; the table fixes where each responsibility belongs.
 
 - Foundation, script and ledger packages do no I/O. They import nothing from the
   state, services or program layers.
-- `sigma` does not import `ledger`. Scripts read boxes, headers and the
-  transaction through interfaces that `sigma` declares.
+- `sigma` does not import `ledger`. A script constant can hold a box or a header,
+  so `sigma` defines both. Scripts read the transaction through an interface that
+  `sigma` declares.
 - `consensus` decides whether data is valid. `state` and `chain` ask it before
   applying anything and contain no validation rules of their own.
 - `network` and `api` do not import each other.
@@ -47,6 +48,9 @@ stores the answers, and tests read them through package `conformance` without
 needing Docker or a JVM. `conformance/corpus` holds captured blocks. Only tests and
 the tools in `conformance` import that package. See
 [conformance/README.md](conformance/README.md).
+
+`santa` grades the node against the vectors of another conformance suite. See
+[santa/README.md](santa/README.md).
 
 ## State changes
 
