@@ -29,9 +29,10 @@ import scorex.crypto.hash.{CryptographicHash, Digest32, Sha256}
 import scorex.util.ByteArrayBuilder
 import scorex.util.serialization.{Reader, Serializer, VLQByteBufferReader, VLQByteBufferWriter, Writer}
 import sigma.VersionContext
+import sigma.ast.{DeserializationSigmaBuilder, MethodsContainer, SType}
 import sigma.crypto.CryptoFacade
 import sigma.data.SigmaBoolean
-import sigma.serialization.{ErgoTreeSerializer, GroupElementSerializer, SigmaSerializer, ValueSerializer}
+import sigma.serialization.{ConstantSerializer, ErgoTreeSerializer, GroupElementSerializer, SigmaSerializer, ValueSerializer}
 
 import scala.collection.JavaConverters._
 import scala.util.{Failure, Success, Try}
@@ -65,6 +66,7 @@ object Oracle extends ApiCodecs {
         case "merkle"      => merkle(request)
         case "merkleProof" => attempt(merkleProof(request))
         case "sections"    => sections(request)
+        case "methods"     => methods(request)
         case op            => throw new IllegalArgumentException(s"$name: unknown op $op")
       }
       println(result.deepMerge(Json.obj("name" -> name.asJson)).noSpaces)
@@ -234,6 +236,10 @@ object Oracle extends ApiCodecs {
   private def parseObject(request: Json): Json = {
     val bytes = hex(field[String](request, "bytes"))
 
+    // Without a script version the node's default applies.
+    def versioned(block: => Json): Json =
+      if (request.hcursor.downField("scriptVersion").succeeded) withScriptVersion(request)(block) else block
+
     def section[T](serializer: ReferenceSerializer[T])(id: T => String): Json = {
       val reader = new VLQByteBufferReader(ByteBuffer.wrap(bytes))
       val value = serializer.parse(reader)
@@ -241,12 +247,19 @@ object Oracle extends ApiCodecs {
     }
 
     field[String](request, "type") match {
-      case "transaction"       => section(ErgoTransactionSerializer)(t => t.id)
+      case "transaction" =>
+        versioned {
+          var witnessId = ""
+          section(ErgoTransactionSerializer) { t =>
+            witnessId = Algos.encode(t.witnessSerializedId)
+            t.id
+          }.deepMerge(Json.obj("witnessId" -> witnessId.asJson))
+        }
       case "header"            => section(HeaderSerializer)(h => h.id)
       case "blockTransactions" => section(BlockTransactionsSerializer)(s => s.id)
       case "extension"         => section(ExtensionSerializer)(s => s.id)
       case "adProofs"          => section(ADProofsSerializer)(s => s.id)
-      case "box"               => section(ErgoBoxSerializer)(b => Algos.encode(b.id))
+      case "box"               => versioned(section(ErgoBoxSerializer)(b => Algos.encode(b.id)))
       case "ergoTree" =>
         withScriptVersion(request) {
           val reader = SigmaSerializer.startReader(bytes)
@@ -254,6 +267,21 @@ object Oracle extends ApiCodecs {
           // An unparseable sized tree is kept as raw bytes, which is a success for the node.
           parsed(None, Algos.encode(ErgoTreeSerializer.DefaultSerializer.serializeErgoTree(tree)), reader.remaining)
             .deepMerge(Json.obj("unparsed" -> tree.root.isLeft.asJson))
+        }
+      case "type" =>
+        withScriptVersion(request) {
+          val reader = SigmaSerializer.startReader(bytes)
+          val tpe = reader.getType()
+          parsed(None, encodeType(tpe), reader.remaining)
+        }
+      case "constant" =>
+        withScriptVersion(request) {
+          val reader = SigmaSerializer.startReader(bytes)
+          val serializer = ConstantSerializer(DeserializationSigmaBuilder)
+          val constant = serializer.deserialize(reader)
+          val writer = SigmaSerializer.startWriter()
+          serializer.serialize(constant, writer)
+          parsed(None, Algos.encode(writer.toBytes), reader.remaining)
         }
       case "value" =>
         withScriptVersion(request) {
@@ -272,9 +300,37 @@ object Oracle extends ApiCodecs {
   }
 
   // "scriptVersion" is the activated script version, which is the block version minus one.
+  // "treeVersion" is the version of the script being read, which is the activated one by default.
   private def withScriptVersion(request: Json)(block: => Json): Json = {
     val version = field[Int](request, "scriptVersion").toByte
-    VersionContext.withVersions(version, version)(block)
+    val treeVersion = orThrow(request.hcursor.get[Option[Int]]("treeVersion")).fold(version)(_.toByte)
+    VersionContext.withVersions(version, treeVersion)(block)
+  }
+
+  private def encodeType(tpe: SType): String = {
+    val writer = SigmaSerializer.startWriter()
+    writer.putType(tpe)
+    Algos.encode(writer.toBytes)
+  }
+
+  /** Lists the methods of every type that scripts of a version can call. */
+  private def methods(request: Json): Json = withScriptVersion(request) {
+    val containers = (0 to 127).map(_.toByte).filter(id => MethodsContainer.contains(id)).map(id => MethodsContainer(id))
+    val found = for {
+      container <- containers
+      method <- (0 to 127).flatMap(id => container.getMethodById(id.toByte))
+    } yield (container, method)
+    // Function types can only be written in the newest version.
+    val signatures = VersionContext.withVersions(3, 3)(found.map { case (_, method) => encodeType(method.stype) })
+    val listed = found.zip(signatures).map { case ((container, method), signature) =>
+      Json.obj(
+        "type" -> container.typeId.toInt.asJson,
+        "id" -> method.methodId.toInt.asJson,
+        "name" -> method.name.asJson,
+        "signature" -> signature.asJson,
+        "explicitTypeArgs" -> method.explicitTypeArgs.map(_.name).asJson)
+    }
+    Json.obj("types" -> containers.map(_.typeId.toInt).asJson, "methods" -> listed.asJson)
   }
 
   /** Reduces and verifies the script of one input, starting from zero cost. */

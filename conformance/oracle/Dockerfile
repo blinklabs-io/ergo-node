@@ -1,6 +1,6 @@
 # The reference node release that supplies expected values. Changing this line is
 # the only edit needed to move to another release.
-FROM ergoplatform/ergo:v6.0.8@sha256:83a58d1b48fa5a8b6412b99c1cb6ea34777039803eaf14b22be426cc4f3429aa AS reference
+FROM ergoplatform/ergo:v6.0.9@sha256:348a9017dd27aaed65fc0531443f4b33a27887eaf2e8063e2d97f5254435528e AS reference
 
 FROM eclipse-temurin:11-jdk@sha256:a03ee444ecf147b139b84f7b920ce004a4197a3fae368c7a9ddf01e76e0ed339
 WORKDIR /oracle

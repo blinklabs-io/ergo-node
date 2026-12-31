@@ -62,13 +62,14 @@ explains a rejection and is not something to match.
 | `merkle` | `leaves`, `indices` | The root, a proof of each leaf, and a batch proof of `indices` |
 | `merkleProof` | `batch`, `root` | The batch proof when written again, and whether it is valid |
 | `sections` | `network`, `block`, `parents`, `epochExtension` | A captured block. The capture tool asks this. |
-| `parse` | `type`, `bytes`, `scriptVersion` for `ergoTree` and `value` | The object serialized again, its `id` where it has one, and how many bytes were left unread |
+| `parse` | `type`, `bytes`, `scriptVersion`, and optional `treeVersion` | The object serialized again, its `id` where it has one, the `witnessId` of a transaction, and how many bytes were left unread |
+| `methods` | `scriptVersion`, `treeVersion` | Every type with methods and every method that a script can call, with its signature |
 | `script` | A spend and `input`, the index to evaluate | Whether the input verifies and its total cost, and the reduced proposition with the cost of reduction where the script can be reduced |
 | `transaction` | A spend | Validation cost, and the binary form of everything in the request |
 | `blocks` | `network`, `blocks` from height 1 | State digest and cost after each block, up to the first rejected one |
 
 - `type` is `transaction`, `header`, `blockTransactions`, `extension`,
-  `adProofs`, `box`, `ergoTree` or `value`.
+  `adProofs`, `box`, `ergoTree`, `value`, `type` or `constant`.
 - `as` lists what to read: `byte`, `peek`, `int16`, `uint16`, `int32`, `uint32`,
   `uint31`, `int64`, `uint64`, `option` for the tag of an optional value, and
   `bytes:n`, `bytesUpTo:n` and `bits:n`. `limit` is the position limit of the
@@ -76,6 +77,8 @@ explains a rejection and is not something to match.
 - `function` is `decode`, `negate`, `multiply` for two points, or `exponentiate`.
   `exponent` is a decimal string of any size and sign.
 - `scriptVersion` is the activated script version: the block version minus one.
+  Transactions and boxes do not need it. `treeVersion` is the version of the
+  script that contains the object, and is the same as `scriptVersion` if absent.
 - A spend is `network`, `transaction`, `inputs`, `dataInputs`, `headers` and
   `epochExtension`. `headers` holds ten headers, newest first, starting with that
   of the block containing the transaction. `epochExtension` is the extension of
