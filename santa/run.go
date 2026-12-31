@@ -195,9 +195,16 @@ func (c *sliceCount) runFile(suite fs.FS, r *rules, f vectorFile, claimsCost boo
 		if _, repeated := answers[name]; repeated || name == "" {
 			return nil, fmt.Errorf("missing or repeated entry name %q", name)
 		}
-		answer := map[string]any{"error": outcomeNotImplemented}
-		if file.Schema == wireSchema {
+		var answer map[string]any
+		switch file.Schema {
+		case wireSchema:
 			answer = answerWire(raw)
+		case chainSchema:
+			answer = answerChain(raw)
+		case treeSchema:
+			answer = answerTree(raw)
+		default:
+			answer = map[string]any{"error": outcomeNotImplemented}
 		}
 		answers[name] = answer
 		v, err := r.grade(label, question{entry: entry, file: fields, actual: answer, claimsCost: claimsCost})
@@ -247,18 +254,33 @@ func expected(entry map[string]any) string {
 			return shorten(s)
 		}
 	}
-	return ""
+	return encoded(entry["expected"])
 }
 
 func got(answer map[string]any) string {
 	if s, ok := answer["bytes_hex"].(string); ok {
 		return shorten(s)
 	}
-	outcome, _ := answer["error"].(string)
+	outcome, ok := answer["error"].(string)
+	if !ok {
+		return encoded(answer)
+	}
 	if reason, ok := answer["reason"].(string); ok {
 		outcome += ": " + reason
 	}
 	return shorten(outcome)
+}
+
+// encoded returns a value for people to read.
+func encoded(v any) string {
+	if v == nil {
+		return ""
+	}
+	data, err := json.Marshal(v)
+	if err != nil {
+		return err.Error()
+	}
+	return shorten(string(data))
 }
 
 func shorten(s string) string {

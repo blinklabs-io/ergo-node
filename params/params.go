@@ -102,6 +102,11 @@ type Voting struct {
 	EpochLength      uint32
 	SoftForkEpochs   uint32
 	ActivationEpochs uint32
+	// InitialBlockVersion is the block version of the first epoch.
+	InitialBlockVersion uint8
+	// InitialDisabledRules are the validation rules that the first epoch proposes to
+	// disable.
+	InitialDisabledRules []uint16
 }
 
 // Monetary holds the emission schedule. Amounts are in nanoErg, periods in

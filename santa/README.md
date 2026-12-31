@@ -17,14 +17,17 @@ santa/santa-run - DIR OUT
 | Tier | Supported |
 |---|---|
 | `wire` | Yes, every kind of object except `Header`, which is answered with `not-implemented` |
-| `eval`, `transaction`, `block`, `chain`, `authds`, `nipopow` | No. The runner says so and does not run them. |
+| `chain` | Yes |
+| `authds` | Yes |
+| `eval`, `transaction`, `block`, `nipopow` | No. The runner says so and does not run them. |
 
 `runner.json` declares the same. The runner cannot enforce a memory or time limit
-yet, so it refuses a file that sets one. No `wire` file does.
+yet, so it refuses a file that sets one. No file of a supported
+tier does.
 
 ## The committed suite
 
-`suite` holds the `wire` tier, the grading rules and the checks for runners at the
+`suite` holds the supported tiers, the grading rules and the checks for runners at the
 commit in `suite/REVISION`, under the license in `suite/LICENSE`. The tests grade
 the node against it, so CI fails on any answer that is not expected.
 

@@ -170,6 +170,24 @@ func TestFailuresAreAnswers(t *testing.T) {
 		assert.Equal(t, outcomeErrored, answerWire(json.RawMessage(raw))["error"])
 	}
 	assert.Equal(t, outcomeNotImplemented, answerWire(json.RawMessage(`{"kind":"Header"}`))["error"])
+
+	assert.Equal(t, outcomeErrored, answerChain(json.RawMessage(`{"kind":1}`))["error"])
+	for kind := range chainKinds {
+		raw := json.RawMessage(`{"kind":"` + kind + `","payload":[]}`)
+		assert.Equal(t, outcomeErrored, answerChain(raw)["error"], kind)
+	}
+	assert.Equal(t, outcomeNotImplemented, answerChain(json.RawMessage(`{"kind":"new"}`))["error"])
+
+	for _, raw := range []string{
+		`{"kind":1}`,
+		`{"kind":"avl_prove"}`,
+		`{"kind":"avl_prove","settings":{"key_length":1},"payload":{"gen_proof_after":[0]}}`,
+		`{"kind":"avl_prove","settings":{"key_length":1},"payload":{"operations":[{"tag":"Remove","key_hex":"01"}]}}`,
+		`{"kind":"avl_verify","payload":{"operations":[{"tag":"new"}]}}`,
+	} {
+		assert.Equal(t, outcomeErrored, answerTree(json.RawMessage(raw))["error"], raw)
+	}
+	assert.Equal(t, outcomeNotImplemented, answerTree(json.RawMessage(`{"kind":"new"}`))["error"])
 }
 
 func TestGradeWritesResults(t *testing.T) {
