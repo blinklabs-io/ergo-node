@@ -63,6 +63,8 @@ explains a rejection and is not something to match.
 | `params` | | Chain and network settings of every network |
 | `read` | `bytes`, `as`, optional `limit` | The primitives in `bytes`, up to the first that cannot be read, their bytes when written again, and how many bytes were left unread |
 | `group` | `function`, `points`, and `exponent` for `exponentiate` | The resulting group element |
+| `field` | `a`, `b`, `coefficients`, `at` | In the field of 2^192 elements: the product of `a` and `b`, the inverse of `a`, and the values at `at` of the polynomial with the constant `a` and the other `coefficients` |
+| `proof` | `proposition`, `message`, `proof` | Whether the proof is valid, and the cost of verifying it in tenths of a unit of block cost |
 | `hash` | `bytes` | Blake2b-256 and SHA-256 |
 | `merkle` | `leaves`, `indices` | The root, a proof of each leaf, and a batch proof of `indices` |
 | `merkleProof` | `batch`, `root` | The batch proof when written again, and whether it is valid |
