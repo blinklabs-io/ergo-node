@@ -10,9 +10,10 @@ the answers it gave, so tests need neither Docker nor a JVM.
 | `testdata/<suite>.requests.jsonl` | Requests, one JSON object per line. Edited by hand. |
 | `testdata/<suite>.responses.jsonl` | Answers in the same order. Generated. |
 | `testdata/manifest.json` | Reference version, commands and checksums. Generated. |
-
 | `corpus/index.json` | Captured blocks and why each is there. Checksums are generated. |
 | `corpus/<network>-<height>.json.gz` | A captured block. Generated. |
+| `corpus/mainnet-difficulty.jsonl.gz` | Height, timestamp and compact difficulty at the end of every mainnet difficulty epoch, and the difficulty after it |
+| `corpus/mainnet-voting.jsonl.gz` | Votes and voted values at the start of every mainnet voting epoch |
 
 Tests read a suite with `conformance.Requests` and `conformance.Responses`, and
 the captured blocks with `conformance.Corpus`.
@@ -43,6 +44,10 @@ capture tool with the REST API of a node that has the block and its AD proofs:
 go run ./conformance/capture -mainnet URL -testnet URL
 ```
 
+The two history files come from the headers of mainnet blocks 1 to 1950300 and the
+extensions of its voting epochs. Each header hashed to the parent identifier in the
+next one and passed the node's proof of work, difficulty and voting checks.
+
 Nodes discard old AD proofs, so blocks of this size are kept in Git: they may
 not be available again. Do not commit a file over 1 MiB. Add data of that size
 to a test by downloading it and checking it against a recorded checksum.
@@ -66,6 +71,17 @@ explains a rejection and is not something to match.
 | `methods` | `scriptVersion`, `treeVersion` | Every type with methods and every method that a script can call, with its signature |
 | `script` | A spend and `input`, the index to evaluate | Whether the input verifies and its total cost, and the reduced proposition with the cost of reduction where the script can be reduced |
 | `transaction` | A spend | Validation cost, and the binary form of everything in the request |
+| `pow` | `header` | Whether the proof of work is valid, and the values that it is derived from |
+| `tableSize` | `version`, `heights` | The size of the Autolykos table at each height |
+| `nBits` | `decode`, `encode` | Difficulties of compact values, and compact values of difficulties |
+| `difficulty` | `network`, `algorithm`, `epochLength`, `headers` | The difficulty after headers given as height, timestamp and compact difficulty |
+| `contracts` | `network` | The emission, fee and re-emission contracts |
+| `address` | `network`, and `address` or `tree` | The address, its type and content, and its script |
+| `avlProve` | `keyLength`, `valueLength`, `operations`, `proveAfter` | The result of each operation on a new tree, and the proof and digest after each operation in `proveAfter` |
+| `avlVerify` | `keyLength`, `valueLength`, `maxOperations`, `maxRemovals`, `digest`, `proof`, `operations` | Whether the proof belongs to the digest, the result of each operation, and the last digest |
+| `launch` | `network` | The voted parameters before the first block, and every validation rule |
+| `parameters` | `network`, `height`, `forkVote`, `table`, `votes`, `proposed` | The voted parameters of the epoch that starts at `height`, and the rule change that takes effect |
+| `voting` | `network`, `header`, `extension`, and the state before: `epochHeight`, `table`, `votes`, `proposed`, `rules` | The state after the header |
 | `blocks` | `network`, `blocks` from height 1 | State digest and cost after each block, up to the first rejected one |
 
 - `type` is `transaction`, `header`, `blockTransactions`, `extension`,
@@ -83,6 +99,10 @@ explains a rejection and is not something to match.
   `epochExtension`. `headers` holds ten headers, newest first, starting with that
   of the block containing the transaction. `epochExtension` is the extension of
   the first block of its voting epoch, which carries the voted parameters.
+- `table` and `votes` hold pairs of a parameter number and its value or votes.
+  `proposed` and `rules` are serialized changes to the validation rules.
+- A tree operation is its name, its key, and its value or added number. Its result is
+  the old value, `null` if there was none, or `false` if it failed.
 - Blocks, headers, transactions and boxes in requests use the JSON of the
   reference node's REST API.
 

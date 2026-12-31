@@ -14,4 +14,5 @@ COPY --from=reference /home/ergo/ergo.jar ergo.jar
 COPY Oracle.scala ./
 RUN mkdir classes && java -cp 'scalac/*' scala.tools.nsc.Main \
   -deprecation -Xfatal-warnings -cp ergo.jar -d classes Oracle.scala
-ENTRYPOINT ["java", "-cp", "classes:ergo.jar", "Oracle"]
+# Without the flag, Java drops the message of an error that it has thrown often.
+ENTRYPOINT ["java", "-XX:-OmitStackTraceInFastThrow", "-cp", "classes:ergo.jar", "Oracle"]

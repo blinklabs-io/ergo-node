@@ -15,6 +15,7 @@
 package conformance
 
 import (
+	"bytes"
 	"compress/gzip"
 	"crypto/sha256"
 	"embed"
@@ -104,8 +105,64 @@ func Corpus() ([]CorpusBlock, error) {
 	return blocks, nil
 }
 
-func readCorpusFile(e CorpusEntry) ([]byte, error) {
-	f, err := corpus.Open("corpus/" + e.Name() + ".json.gz")
+// EpochEnd is a mainnet header whose child has a newly calculated difficulty.
+type EpochEnd struct {
+	Height    uint32
+	Timestamp uint64
+	NBits     uint32
+	// NextNBits is the compact difficulty of the child.
+	NextNBits uint32
+}
+
+// UnmarshalJSON reads the fields from an array.
+func (e *EpochEnd) UnmarshalJSON(data []byte) error {
+	fields := [...]any{&e.Height, &e.Timestamp, &e.NBits, &e.NextNBits}
+	return json.Unmarshal(data, &fields)
+}
+
+// MainnetEpochEnds returns the headers that determine every difficulty of mainnet up to
+// height 1950300. There is one for each 1024 blocks, or 128 from height 843648.
+func MainnetEpochEnds() ([]EpochEnd, error) {
+	return readHistory[EpochEnd]("mainnet-difficulty")
+}
+
+// VotingEpoch is the first block of a voting epoch. Fields hold hex.
+type VotingEpoch struct {
+	Height  int32  `json:"height"`
+	Version int8   `json:"version"`
+	Votes   string `json:"votes"`
+	// Tally pairs what the first block of the previous epoch voted for with the votes
+	// for it in that epoch.
+	Tally [][2]int32 `json:"tally"`
+	// Fields are the key and value pairs of the extension that hold the parameters and
+	// the rules.
+	Fields [][2]string `json:"fields"`
+}
+
+// MainnetVotingEpochs returns every voting epoch of mainnet up to height 1950300 but the
+// first, whose block has no parameters.
+func MainnetVotingEpochs() ([]VotingEpoch, error) {
+	return readHistory[VotingEpoch]("mainnet-voting")
+}
+
+func readHistory[T any](name string) ([]T, error) {
+	data, err := readCompressed(name + ".jsonl.gz")
+	if err != nil {
+		return nil, err
+	}
+	var entries []T
+	for line := range bytes.Lines(data) {
+		var entry T
+		if err := json.Unmarshal(line, &entry); err != nil {
+			return nil, fmt.Errorf("%s: %w", name, err)
+		}
+		entries = append(entries, entry)
+	}
+	return entries, nil
+}
+
+func readCompressed(name string) ([]byte, error) {
+	f, err := corpus.Open("corpus/" + name)
 	if err != nil {
 		return nil, err
 	}
@@ -114,7 +171,11 @@ func readCorpusFile(e CorpusEntry) ([]byte, error) {
 	if err != nil {
 		return nil, err
 	}
-	data, err := io.ReadAll(z)
+	return io.ReadAll(z)
+}
+
+func readCorpusFile(e CorpusEntry) ([]byte, error) {
+	data, err := readCompressed(e.Name() + ".json.gz")
 	if err != nil {
 		return nil, err
 	}

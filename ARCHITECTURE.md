@@ -11,8 +11,8 @@ implemented; the table fixes where each responsibility belongs.
 | | `codec` | Variable-length integers, bounded readers and writers |
 | | `crypto` | Hashes, Merkle trees, group elements, Autolykos proof of work |
 | | `avltree` | Authenticated AVL+ tree, its proofs and digests |
-| Scripts | `sigma` | Types, values, ErgoTree, boxes, evaluation, costs, sigma protocols |
-| Ledger | `ledger` | Transactions, headers, block sections and their identifiers |
+| Scripts | `sigma` | Types, values, ErgoTree, addresses, boxes, headers, evaluation, costs, sigma protocols |
+| Ledger | `ledger` | Transactions, block sections and their identifiers |
 | Rules | `consensus` | Difficulty, voted parameters, header, transaction and block validation |
 | State | `storage` | Key-value storage interface and backends |
 | | `state` | UTXO and digest state, apply and rollback |

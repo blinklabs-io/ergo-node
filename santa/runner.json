@@ -1,5 +1,5 @@
 {
   "version": "v6",
-  "tiers": ["wire"],
+  "tiers": ["wire", "chain", "authds"],
   "cost": false
 }

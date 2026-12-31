@@ -52,9 +52,10 @@ func Mainnet() *Network {
 			Difficulty:       mustHex("6f98d5000000"),
 		},
 		Voting: Voting{
-			EpochLength:      1_024,
-			SoftForkEpochs:   32,
-			ActivationEpochs: 32,
+			EpochLength:         1_024,
+			SoftForkEpochs:      32,
+			ActivationEpochs:    32,
+			InitialBlockVersion: 1,
 		},
 		Monetary: monetary(),
 		Reemission: Reemission{
@@ -118,9 +119,11 @@ func Testnet() *Network {
 			Difficulty:       mustHex("20"),
 		},
 		Voting: Voting{
-			EpochLength:      128,
-			SoftForkEpochs:   32,
-			ActivationEpochs: 32,
+			EpochLength:          128,
+			SoftForkEpochs:       32,
+			ActivationEpochs:     32,
+			InitialBlockVersion:  4,
+			InitialDisabledRules: []uint16{215, 409},
 		},
 		Monetary: monetary(),
 		Reemission: Reemission{
@@ -161,9 +164,10 @@ func Devnet() *Network {
 			Difficulty:       mustHex("20"),
 		},
 		Voting: Voting{
-			EpochLength:      128,
-			SoftForkEpochs:   8,
-			ActivationEpochs: 8,
+			EpochLength:         128,
+			SoftForkEpochs:      8,
+			ActivationEpochs:    8,
+			InitialBlockVersion: 3,
 		},
 		Monetary: monetary(),
 		Reemission: Reemission{

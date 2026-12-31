@@ -3,12 +3,15 @@ import java.nio.ByteBuffer
 import java.nio.file.{Files, Path}
 
 import ch.qos.logback.classic.{Level, Logger}
+import com.google.common.primitives.Ints
 import com.typesafe.config.{Config, ConfigFactory, ConfigRenderOptions, ConfigValueFactory}
 import io.circe.{Decoder, Json}
 import io.circe.parser.parse
 import io.circe.syntax._
-import org.ergoplatform.{ErgoBox, Version}
+import org.ergoplatform.{ErgoAddressEncoder, ErgoBox, ErgoTreePredef, Version}
 import org.ergoplatform.http.api.ApiCodecs
+import org.ergoplatform.mining.{AutolykosPowScheme, AutolykosSolution, groupElemToBytes}
+import org.ergoplatform.mining.difficulty.{DifficultyAdjustment, DifficultySerializer}
 import org.ergoplatform.modifiers.{BlockSection, ErgoFullBlock}
 import org.ergoplatform.modifiers.history.{ADProofs, ADProofsSerializer, BlockTransactionsSerializer}
 import org.ergoplatform.modifiers.history.extension.{Extension, ExtensionSerializer}
@@ -18,18 +21,20 @@ import org.ergoplatform.nodeView.ErgoContext
 import org.ergoplatform.nodeView.history.ErgoHistory
 import org.ergoplatform.nodeView.state.{ErgoState, ErgoStateContext, UtxoState, VotingData}
 import org.ergoplatform.sdk.wallet.protocol.context.TransactionContext
-import org.ergoplatform.settings.{Algos, ErgoSettings, ErgoSettingsReader, ErgoValidationSettings, Parameters, ValidationRules}
+import org.ergoplatform.settings.{Algos, ErgoSettings, ErgoSettingsReader, ErgoValidationSettings, ErgoValidationSettingsUpdate, ErgoValidationSettingsUpdateSerializer, Parameters, ValidationRules}
+import org.ergoplatform.validation.ValidationState
 import org.ergoplatform.wallet.boxes.ErgoBoxSerializer
 import org.ergoplatform.wallet.interpreter.ErgoInterpreter
 import org.ergoplatform.wallet.protocol.context.InputContext
 import org.slf4j.LoggerFactory
-import scorex.crypto.authds.LeafData
+import scorex.crypto.authds.{ADDigest, ADKey, ADValue, LeafData, SerializedAdProof}
+import scorex.crypto.authds.avltree.batch.{BatchAVLProver, BatchAVLVerifier, Insert, InsertOrUpdate, Lookup, Operation, Remove, RemoveIfExists, Update, UpdateLongBy}
 import scorex.crypto.authds.merkle.serialization.BatchMerkleProofSerializer
-import scorex.crypto.hash.{CryptographicHash, Digest32, Sha256}
+import scorex.crypto.hash.{Blake2b256, CryptographicHash, Digest32, Sha256}
 import scorex.util.ByteArrayBuilder
 import scorex.util.serialization.{Reader, Serializer, VLQByteBufferReader, VLQByteBufferWriter, Writer}
 import sigma.VersionContext
-import sigma.ast.{DeserializationSigmaBuilder, MethodsContainer, SType}
+import sigma.ast.{DeserializationSigmaBuilder, ErgoTree, MethodsContainer, SType}
 import sigma.crypto.CryptoFacade
 import sigma.data.SigmaBoolean
 import sigma.serialization.{ConstantSerializer, ErgoTreeSerializer, GroupElementSerializer, SigmaSerializer, ValueSerializer}
@@ -67,6 +72,17 @@ object Oracle extends ApiCodecs {
         case "merkleProof" => attempt(merkleProof(request))
         case "sections"    => sections(request)
         case "methods"     => methods(request)
+        case "pow"         => attempt(pow(request))
+        case "tableSize"   => tableSize(request)
+        case "nBits"       => nBits(request)
+        case "difficulty"  => attempt(difficulty(request))
+        case "contracts"   => contracts(request)
+        case "address"     => attempt(address(request))
+        case "avlProve"    => avlProve(request)
+        case "avlVerify"   => attempt(avlVerify(request))
+        case "launch"      => launch(request)
+        case "parameters"  => attempt(parameters(request))
+        case "voting"      => attempt(voting(request))
         case op            => throw new IllegalArgumentException(s"$name: unknown op $op")
       }
       println(result.deepMerge(Json.obj("name" -> name.asJson)).noSpaces)
@@ -333,6 +349,233 @@ object Oracle extends ApiCodecs {
     Json.obj("types" -> containers.map(_.typeId.toInt).asJson, "methods" -> listed.asJson)
   }
 
+  // Every network uses the same table size and number of elements.
+  private lazy val scheme = chain("mainnet").powScheme
+
+  private def chain(network: String) = settings(network, Path.of("/nonexistent")).chainSettings
+
+  private def treeOperations(request: Json): Seq[Operation] =
+    field[Seq[(String, String, String)]](request, "operations").map { case (kind, keyHex, argument) =>
+      val key = ADKey @@ hex(keyHex)
+      def value = ADValue @@ hex(argument)
+      kind match {
+        case "lookup"         => Lookup(key)
+        case "insert"         => Insert(key, value)
+        case "update"         => Update(key, value)
+        case "insertOrUpdate" => InsertOrUpdate(key, value)
+        case "remove"         => Remove(key)
+        case "removeIfExists" => RemoveIfExists(key)
+        case "add"            => UpdateLongBy(key, argument.toLong)
+        case other            => throw new BadRequest(s"unknown operation $other")
+      }
+    }
+
+  /** The old value, null if there was none, or false if the operation failed. */
+  private def operationResult(result: Try[Option[ADValue]]): Json = result match {
+    case Success(Some(value)) => Algos.encode(value).asJson
+    case Success(None)        => Json.Null
+    case Failure(_)           => false.asJson
+  }
+
+  /** Runs operations on a new tree and proves them in batches. */
+  private def avlProve(request: Json): Json = {
+    val prover = new BatchAVLProver[Digest32, Blake2b256.type](
+      field[Int](request, "keyLength"), field[Option[Int]](request, "valueLength"))
+    val ends = field[Set[Int]](request, "proveAfter")
+    val batches = Seq.newBuilder[Json]
+    val results = treeOperations(request).zipWithIndex.map { case (operation, i) =>
+      val result = operationResult(prover.performOneOperation(operation))
+      if (ends(i)) {
+        batches += Json.obj(
+          "proof" -> Algos.encode(prover.generateProof()).asJson, "digest" -> Algos.encode(prover.digest).asJson)
+      }
+      result
+    }
+    Json.obj("results" -> results.asJson, "batches" -> batches.result().asJson)
+  }
+
+  /** Runs operations on the tree in a proof. */
+  private def avlVerify(request: Json): Json = {
+    val verifier = new BatchAVLVerifier[Digest32, Blake2b256.type](
+      ADDigest @@ hex(field[String](request, "digest")), SerializedAdProof @@ hex(field[String](request, "proof")),
+      field[Int](request, "keyLength"), field[Option[Int]](request, "valueLength"),
+      field[Option[Int]](request, "maxOperations"), field[Option[Int]](request, "maxRemovals")) {
+      override protected def logError(t: Throwable): Unit = ()
+    }
+    val accepted = verifier.digest.isDefined
+    val results = treeOperations(request).map(o => operationResult(verifier.performOneOperation(o)))
+    Json.obj(
+      "accepted" -> accepted.asJson,
+      "results" -> results.asJson,
+      "digest" -> verifier.digest.map(Algos.encode(_)).asJson
+    )
+  }
+
+  private def rulesJson(u: ErgoValidationSettingsUpdate): Json =
+    encode(ErgoValidationSettingsUpdateSerializer, u).asJson
+
+  private def tableJson(p: Parameters): Json =
+    p.parametersTable.toSeq.sortBy(_._1).map { case (k, v) => Seq(k.toInt, v) }.asJson
+
+  /** What miners vote on, before the first block. */
+  private def launch(request: Json): Json = {
+    val p = settings(field[String](request, "network"), Path.of("/nonexistent")).launchParameters
+    val initial = ErgoValidationSettings.initial
+    Json.obj(
+      "height" -> p.height.asJson,
+      "table" -> tableJson(p),
+      "proposed" -> rulesJson(p.proposedUpdate),
+      "mandatoryRules" -> initial.rules.filterNot(_._2.mayBeDisabled).keys.toSeq.sorted.asJson,
+      "optionalRules" -> initial.rules.filter(_._2.mayBeDisabled).keys.toSeq.sorted.asJson,
+      "scriptRules" -> initial.sigmaSettings.map(_._1).toSeq.sorted.asJson
+    )
+  }
+
+  private def ruleUpdate(request: Json, name: String) =
+    ErgoValidationSettingsUpdateSerializer.parseBytes(hex(field[String](request, name)))
+
+  private def table(request: Json) =
+    field[Seq[(Int, Int)]](request, "table").map { case (k, v) => k.toByte -> v }.toMap
+
+  private def voteCounts(request: Json) =
+    field[Seq[(Int, Int)]](request, "votes").map { case (k, n) => k.toByte -> n }.toArray
+
+  /** Computes the parameters of a new epoch from the votes of the one before. */
+  private def parameters(request: Json): Json = {
+    val (next, activated) = Parameters(0, table(request), ErgoValidationSettingsUpdate.empty).update(
+      field[Int](request, "height"), field[Boolean](request, "forkVote"), voteCounts(request),
+      ruleUpdate(request, "proposed"), chain(field[String](request, "network")).voting)
+    Json.obj("table" -> tableJson(next), "activated" -> rulesJson(activated))
+  }
+
+  /** Applies the votes of a header, and at the start of an epoch its extension, to a voting state. */
+  private def voting(request: Json): Json = {
+    val chainSettings = chain(field[String](request, "network"))
+    val before = new ErgoStateContext(Seq.empty, None, chainSettings.genesisStateDigest,
+      Parameters(field[Int](request, "epochHeight"), table(request), ruleUpdate(request, "proposed")),
+      ErgoValidationSettings.initial.updated(ruleUpdate(request, "rules")),
+      VotingData(voteCounts(request)))(chainSettings)
+    val header = HeaderSerializer.parse(new VLQByteBufferReader(ByteBuffer.wrap(hex(field[String](request, "header")))))
+    val extension = field[Option[Seq[(String, String)]]](request, "extension")
+      .map(fields => Extension(header.id, fields.map { case (k, v) => hex(k) -> hex(v) }))
+    val check = classOf[ErgoStateContext].getDeclaredMethods.find(_.getName.endsWith("validateVotes")).get
+    check.setAccessible(true)
+    val after = check.invoke(before, header).asInstanceOf[ValidationState[ErgoStateContext]].result.toTry
+      .flatMap(_ => before.process(header, extension)).get
+    Json.obj(
+      "epochHeight" -> after.currentParameters.height.asJson,
+      "table" -> tableJson(after.currentParameters),
+      "proposed" -> rulesJson(after.currentParameters.proposedUpdate),
+      "rules" -> rulesJson(after.validationSettings.updateFromInitial),
+      "votes" -> after.votingData.epochVotes.toSeq.map { case (k, n) => Seq(k.toInt, n) }.asJson
+    )
+  }
+
+  /** Checks the proof of work of a header and shows how it is derived. */
+  private def pow(request: Json): Json = {
+    val header = HeaderSerializer.parse(new VLQByteBufferReader(ByteBuffer.wrap(hex(field[String](request, "header")))))
+    val message = scheme.msgByHeader(header)
+    val size = scheme.calcN(header)
+    val nonce = header.powSolution.n
+    val height = Ints.toByteArray(header.height)
+    val seed = if (header.version == 1) {
+      message ++ nonce
+    } else {
+      val i = BigInt(1, Algos.hash(message ++ nonce).takeRight(8)).mod(size)
+      Algos.hash(Ints.toByteArray(i.toInt) ++ height ++ scheme.M).drop(1) ++ message ++ nonce
+    }
+    val indexes = hidden("genIndexes")(seed, Int.box(size)).asInstanceOf[Seq[Int]]
+    val elements = indexes.map { index =>
+      val lazyHeight: () => Array[Byte] = () => height
+      hidden("genElement")(Byte.box(if (header.version == 1) 1 else 2), message,
+        groupElemToBytes(header.powSolution.pk), groupElemToBytes(header.powSolution.w),
+        Ints.toByteArray(index), lazyHeight).asInstanceOf[BigInt].toString
+    }
+    Json.obj(
+      "message" -> Algos.encode(message).asJson,
+      "version" -> header.version.toInt.asJson,
+      "height" -> header.height.asJson,
+      "publicKey" -> Algos.encode(groupElemToBytes(header.powSolution.pk)).asJson,
+      "oneTimeKey" -> Algos.encode(groupElemToBytes(header.powSolution.w)).asJson,
+      "nonce" -> Algos.encode(nonce).asJson,
+      "seed" -> Algos.encode(seed).asJson,
+      "tableSize" -> size.asJson,
+      "indexes" -> indexes.asJson,
+      "elements" -> elements.asJson,
+      "hit" -> scheme.powHit(header).toString.asJson,
+      "valid" -> scheme.validate(header).isSuccess.asJson
+    )
+  }
+
+  private def hidden(name: String)(args: AnyRef*): AnyRef = {
+    val method = classOf[AutolykosPowScheme].getDeclaredMethods.find(_.getName.endsWith(name)).get
+    method.setAccessible(true)
+    method.invoke(scheme, args: _*)
+  }
+
+  private def tableSize(request: Json): Json = {
+    val version = field[Int](request, "version").toByte
+    Json.obj("sizes" -> field[Seq[Int]](request, "heights").map(scheme.calcN(version, _)).asJson)
+  }
+
+  /** Decodes compact difficulties and encodes full ones. */
+  private def nBits(request: Json): Json = Json.obj(
+    "decoded" -> field[Seq[Long]](request, "decode").map(DifficultySerializer.decodeCompactBits(_).toString).asJson,
+    "encoded" -> field[Seq[String]](request, "encode")
+      .map(d => Algos.encode(DifficultySerializer.uint32ToByteArrayBE(DifficultySerializer.encodeCompactBits(BigInt(d))))).asJson
+  )
+
+  /** Calculates a difficulty from the last headers of earlier epochs, oldest first. */
+  private def difficulty(request: Json): Json = {
+    val adjustment = new DifficultyAdjustment(chain(field[String](request, "network")))
+    val epochLength = field[Int](request, "epochLength")
+    val headers = field[Seq[(Int, Long, Long)]](request, "headers").map((header _).tupled)
+    val result = field[String](request, "algorithm") match {
+      case "original" => adjustment.calculate(headers, epochLength)
+      case "eip37"    => adjustment.eip37Calculate(headers, epochLength)
+      case other      => throw new BadRequest(s"unknown algorithm $other")
+    }
+    Json.obj("difficulty" -> result.toString.asJson)
+  }
+
+  private def header(height: Int, timestamp: Long, nBits: Long): Header = {
+    val zeros = Digest32 @@ new Array[Byte](32)
+    val solution = new AutolykosSolution(AutolykosSolution.pkForV2, AutolykosSolution.wForV2, new Array[Byte](8), 0)
+    Header(2, Header.GenesisParentId, zeros, ADDigest @@ new Array[Byte](33), zeros, timestamp, nBits, height, zeros,
+      solution, new Array[Byte](3), Array.emptyByteArray)
+  }
+
+  /** The scripts that the protocol itself uses. */
+  private def contracts(request: Json): Json = {
+    val settings = chain(field[String](request, "network"))
+    val rules = settings.reemission.reemissionRules
+    Json.obj(
+      "fee" -> tree(settings.monetary.feeProposition),
+      "emission" -> tree(ErgoTreePredef.emissionBoxProp(settings.monetary)),
+      "payToReemission" -> tree(rules.payToReemission),
+      "reemission" -> tree(rules.reemissionBoxProp(settings.monetary))
+    )
+  }
+
+  private def tree(value: ErgoTree): Json =
+    Algos.encode(ErgoTreeSerializer.DefaultSerializer.serializeErgoTree(value)).asJson
+
+  /** Converts "tree" to an address, or "address" to a tree. */
+  private def address(request: Json): Json = {
+    val encoder = ErgoAddressEncoder(chain(field[String](request, "network")).addressPrefix)
+    val result = field[Option[String]](request, "tree") match {
+      case Some(bytes) =>
+        encoder.fromProposition(ErgoTreeSerializer.DefaultSerializer.deserializeErgoTree(hex(bytes))).get
+      case None => encoder.fromString(field[String](request, "address")).get
+    }
+    Json.obj(
+      "address" -> encoder.toString(result).asJson,
+      "type" -> result.addressTypePrefix.toInt.asJson,
+      "content" -> Algos.encode(result.contentBytes).asJson,
+      "tree" -> tree(result.script)
+    )
+  }
+
   /** Reduces and verifies the script of one input, starting from zero cost. */
   private def script(request: Json): Json = {
     val spend = Spend(request)
@@ -443,20 +686,20 @@ object Oracle extends ApiCodecs {
 
   private object Spend {
     def apply(request: Json): Spend = {
-      val chain = settings(field[String](request, "network"), Path.of("/nonexistent")).chainSettings
+      val network = chain(field[String](request, "network"))
       // Newest first. The first header is that of the block containing the transaction.
       val headers = field[Seq[Json]](request, "headers").map(h => orThrow(h.as[Header]))
       // The first block of a voting epoch carries every parameter in its extension.
       val epoch = orThrow(field[Json](request, "epochExtension").as[Extension])
-      val epochHeight = headers.head.height / chain.voting.votingLength * chain.voting.votingLength
+      val epochHeight = headers.head.height / network.voting.votingLength * network.voting.votingLength
       val context = new ErgoStateContext(
         headers,
         None,
-        chain.genesisStateDigest,
+        network.genesisStateDigest,
         Parameters.parseExtension(epochHeight, epoch).get,
         ErgoValidationSettings.parseExtension(epoch).get,
         VotingData.empty
-      )(chain)
+      )(network)
       val tx = orThrow(field[Json](request, "transaction").as[ErgoTransaction])
       // The node looks boxes up by id and validateStateful relies on that. A missing box is a valid
       // request, because the node checks for it.
@@ -504,6 +747,7 @@ object Oracle extends ApiCodecs {
       case e if !e.isInstanceOf[BadRequest] =>
         // Object addresses differ from run to run.
         val message = String.valueOf(e.getMessage).replaceAll("@[0-9a-f]+", "")
+          .replaceAll("Lambda\\$[0-9]+/0x[0-9a-f]+", "Lambda")
         Json.obj("error" -> s"${e.getClass.getSimpleName}: $message".asJson)
     }.get
 

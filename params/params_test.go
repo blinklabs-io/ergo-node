@@ -123,10 +123,14 @@ func TestNetworksMatchReference(t *testing.T) {
 			assert.Equal(t, c.PowScheme.K, got.PoW.K)
 			assert.Equal(t, c.PowScheme.N, got.PoW.N)
 
+			// Package consensus tests the initial values of the vote.
 			assert.Equal(t, params.Voting{
 				EpochLength:      c.Voting.VotingLength,
 				SoftForkEpochs:   c.Voting.SoftForkEpochs,
 				ActivationEpochs: c.Voting.ActivationEpochs,
+
+				InitialBlockVersion:  got.Voting.InitialBlockVersion,
+				InitialDisabledRules: got.Voting.InitialDisabledRules,
 			}, got.Voting)
 			assert.Equal(t, c.Voting.Version2ActivationHeight, got.Version2.ActivationHeight)
 			assert.Equal(t, c.Voting.Version2ActivationDifficultyHex, hex.EncodeToString(got.Version2.Difficulty))
