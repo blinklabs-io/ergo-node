@@ -406,3 +406,13 @@
 {"name":"same-time-inside","op":"difficulty","network":"mainnet","algorithm":"original","epochLength":128,"headers":[[128,1,71015114],[256,1,71015114],[384,5,84038667]]}
 {"name":"flat-time-eip37","op":"difficulty","network":"mainnet","algorithm":"eip37","epochLength":128,"headers":[[128,5,71015114],[256,5,84038667]]}
 {"name":"collapse","op":"difficulty","network":"mainnet","algorithm":"original","epochLength":128,"headers":[[128,0,106623760],[256,1000000001,101259342],[384,8000000002,100722900],[512,27000000003,85411958],[640,64000000004,84038667],[768,125000000005,71015114],[896,216000000006,67499489],[1024,343000000007,67147926],[1152,512000000008,51331648]]}
+{"name":"signed-first-zero-original","op":"difficulty","network":"mainnet","algorithm":"original","epochLength":128,"headers":[[128,0,71015114],[256,-1,71016114]]}
+{"name":"signed-first-zero-eip37","op":"difficulty","network":"mainnet","algorithm":"eip37","epochLength":128,"headers":[[128,0,71015114],[256,-1,71016114]]}
+{"name":"signed-first-negative-original","op":"difficulty","network":"mainnet","algorithm":"original","epochLength":128,"headers":[[128,-5000000,71015114],[256,20000000,71016114]]}
+{"name":"signed-first-negative-eip37","op":"difficulty","network":"mainnet","algorithm":"eip37","epochLength":128,"headers":[[128,-5000000,71015114],[256,20000000,71016114]]}
+{"name":"signed-extremes-original","op":"difficulty","network":"mainnet","algorithm":"original","epochLength":128,"headers":[[128,-9223372036854775808,71015114],[256,9223372036854775807,71016114]]}
+{"name":"signed-extremes-eip37","op":"difficulty","network":"mainnet","algorithm":"eip37","epochLength":128,"headers":[[128,-9223372036854775808,71015114],[256,9223372036854775807,71016114]]}
+{"name":"signed-three-original","op":"difficulty","network":"mainnet","algorithm":"original","epochLength":128,"headers":[[128,7,71015114],[256,9223372036854775807,71016114],[384,-9223372036854775808,71017114]]}
+{"name":"signed-three-eip37","op":"difficulty","network":"mainnet","algorithm":"eip37","epochLength":128,"headers":[[128,7,71015114],[256,9223372036854775807,71016114],[384,-9223372036854775808,71017114]]}
+{"name":"signed-both-negative-original","op":"difficulty","network":"mainnet","algorithm":"original","epochLength":128,"headers":[[128,-90000000,71015114],[256,-60000000,71016114]]}
+{"name":"signed-both-negative-eip37","op":"difficulty","network":"mainnet","algorithm":"eip37","epochLength":128,"headers":[[128,-90000000,71015114],[256,-60000000,71016114]]}

@@ -406,3 +406,13 @@
 {"name":"same-time-inside","error":"ArithmeticException: BigInteger divide by zero"}
 {"name":"flat-time-eip37","error":"ArithmeticException: BigInteger divide by zero"}
 {"name":"collapse","difficulty":"1199990374400"}
+{"name":"signed-first-zero-original","difficulty":"1000000000"}
+{"name":"signed-first-zero-eip37","difficulty":"500128000"}
+{"name":"signed-first-negative-original","difficulty":"614557184"}
+{"name":"signed-first-negative-eip37","difficulty":"614557184"}
+{"name":"signed-extremes-original","difficulty":"1199990374400"}
+{"name":"signed-extremes-eip37","difficulty":"500128000"}
+{"name":"signed-three-original","difficulty":"1000000000"}
+{"name":"signed-three-eip37","difficulty":"1500768000"}
+{"name":"signed-both-negative-original","difficulty":"512131072"}
+{"name":"signed-both-negative-eip37","difficulty":"512131072"}

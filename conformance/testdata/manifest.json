@@ -23,8 +23,8 @@
     {
       "name": "difficulty.responses.jsonl",
       "command": "docker run --rm -i ergo-node-oracle < difficulty.requests.jsonl",
-      "sha256": "9b0f69d7a5049cbf4e558747e139ca1e20e458286074931a8d953fb3f6e77835",
-      "requestsSha256": "3f3f15fc5845db09c5ed55e1f7bfeec6505ae31f0a858ff114bf0110ec219c9e"
+      "sha256": "3efcc92a6ce4f2b7e793ff922e42121c20b7821c7da55146f3ab7d21e2397c24",
+      "requestsSha256": "0b40ac0d0bf2ae6defb0e07abc4721e5a7ac0a8b5588a741f1392c6b22fe41eb"
     },
     {
       "name": "group.responses.jsonl",

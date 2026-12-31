@@ -30,14 +30,14 @@ import (
 func TestReferenceDifficulty(t *testing.T) {
 	t.Parallel()
 	type request struct {
-		Name        string      `json:"name"`
-		Op          string      `json:"op"`
-		Network     string      `json:"network"`
-		Algorithm   string      `json:"algorithm"`
-		EpochLength uint32      `json:"epochLength"`
-		Headers     [][3]uint64 `json:"headers"`
-		Decode      []uint32    `json:"decode"`
-		Encode      []string    `json:"encode"`
+		Name        string     `json:"name"`
+		Op          string     `json:"op"`
+		Network     string     `json:"network"`
+		Algorithm   string     `json:"algorithm"`
+		EpochLength uint32     `json:"epochLength"`
+		Headers     [][3]int64 `json:"headers"`
+		Decode      []uint32   `json:"decode"`
+		Encode      []string   `json:"encode"`
 	}
 	type response struct {
 		Error      *string  `json:"error"`
@@ -76,7 +76,7 @@ func TestReferenceDifficulty(t *testing.T) {
 			}
 			points := make([]ChainPoint, len(req.Headers))
 			for j, h := range req.Headers {
-				points[j] = ChainPoint{Height: uint32(h[0]), Timestamp: h[1], NBits: uint32(h[2])}
+				points[j] = ChainPoint{Height: uint32(h[0]), Timestamp: uint64(h[1]), NBits: uint32(h[2])}
 			}
 			calculate := a.interpolated
 			if req.Algorithm == "eip37" {

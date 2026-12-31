@@ -48,12 +48,13 @@ func TestReferenceTableElements(t *testing.T) {
 		if len(r.Indexes) == 0 {
 			continue
 		}
-		decode := func(s string) []byte {
-			b, err := hex.DecodeString(s)
-			require.NoError(t, err)
-			return b
-		}
 		t.Run(r.Name, func(t *testing.T) {
+			t.Parallel()
+			decode := func(s string) []byte {
+				b, err := hex.DecodeString(s)
+				require.NoError(t, err)
+				return b
+			}
 			require.Equal(t, r.Indexes, autolykosIndexes(count, r.TableSize, decode(r.Seed)))
 			pk, err := ReadPoint(codec.NewReader(decode(r.PublicKey)))
 			require.NoError(t, err)

@@ -121,7 +121,8 @@ type adjustment struct {
 // epochs and extends it by one epoch.
 func (a adjustment) interpolated(points []ChainPoint) (*big.Int, error) {
 	first, last := points[0], points[len(points)-1]
-	if len(points) == 1 || first.Timestamp >= last.Timestamp {
+	// Timestamps are signed in the reference node.
+	if len(points) == 1 || int64(first.Timestamp) >= int64(last.Timestamp) { //nolint:gosec // see above
 		return normalize(first.difficulty()), nil
 	}
 	heights, difficulties := make([]int64, len(points)-1), make([]*big.Int, len(points)-1)
