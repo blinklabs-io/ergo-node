@@ -123,6 +123,8 @@ func TestCorpusTransactions(t *testing.T) {
 					require.NotNil(t, read)
 					assert.Equal(t, box.ID, read.ID)
 					assert.Equal(t, tx.ID, read.TransactionID)
+					assert.Equal(t, uint16(j), box.Index)
+					assert.Equal(t, uint16(j), read.Index)
 				}
 			}
 		})
@@ -130,34 +132,38 @@ func TestCorpusTransactions(t *testing.T) {
 }
 
 // Some blocks spend their own outputs, which ties the computed box identifiers to
-// those that the network used.
+// those that the network used. Outputs after the first show that the identifier
+// depends on the position.
 func TestCorpusBoxIDs(t *testing.T) {
 	t.Parallel()
 	blocks, err := conformance.Corpus()
 	require.NoError(t, err)
-	spent := 0
+	first, later := 0, 0
 	for _, block := range blocks {
 		data, err := hex.DecodeString(block.BlockTransactions)
 		require.NoError(t, err)
 		section, err := ReadBlockTransactions(codec.NewReader(data))
 		require.NoError(t, err)
 		require.NotNil(t, section)
-		created := map[crypto.Digest]bool{}
+		created := map[crypto.Digest]int{}
 		for _, tx := range section.Transactions {
 			for _, in := range tx.Inputs {
-				if created[in.BoxID] {
-					spent++
+				if output, ok := created[in.BoxID]; ok && output == 0 {
+					first++
+				} else if ok {
+					later++
 				}
 			}
 			for j := range tx.Outputs {
 				box, err := tx.Box(uint16(j), ScriptVersion(section.BlockVersion))
 				require.NoError(t, err)
 				require.NotNil(t, box)
-				created[box.ID] = true
+				created[box.ID] = j
 			}
 		}
 	}
-	assert.NotZero(t, spent)
+	assert.NotZero(t, first)
+	assert.NotZero(t, later)
 }
 
 func TestTransactionLimits(t *testing.T) {
