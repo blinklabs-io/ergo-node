@@ -119,8 +119,8 @@
     {
       "name": "voting.responses.jsonl",
       "command": "docker run --rm -i ergo-node-oracle < voting.requests.jsonl",
-      "sha256": "7b2bbc8b55bf82cc1283551ca98853e7004a5f57abdb7c38f8cc55cc5785a724",
-      "requestsSha256": "356f28cd8ce2091c84e1a02095bb55bb205854165d95f2f8e37ac318071853e9"
+      "sha256": "b52aac29256875b8f327b2d78f9bd3f3ce554bfcd204313eb551ee1f4a890dd9",
+      "requestsSha256": "340ea73221d20e8ab66f3266bdb7ddf2a27571aa65e74d4551892f91dc4ac279"
     }
   ]
 }
