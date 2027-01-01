@@ -30,6 +30,8 @@ const SchemaVersion = 1
 //	03 height(4) id(32)        every known header at a height, with an empty value
 //	04 height(4)               id of the best chain's header at a height
 //	05 name                    chain metadata, such as the best header's id
+//	06 id(32)                  a header that can end a chain, because it has no children or
+//	                           one was found invalid, with an empty value
 //	10 name                    state metadata, such as the state version and digest
 const (
 	metaPrefix       = 0x00
@@ -38,6 +40,7 @@ const (
 	heightPrefix     = 0x03
 	bestChainPrefix  = 0x04
 	chainMetaPrefix  = 0x05
+	chainTipPrefix   = 0x06
 	stateMetaPrefix  = 0x10
 )
 
@@ -70,6 +73,14 @@ func HeightPrefix(height uint32) []byte {
 func BestChainKey(height uint32) []byte {
 	return binary.BigEndian.AppendUint32([]byte{bestChainPrefix}, height)
 }
+
+// ChainTipKey marks a header that can be the last valid one of a chain.
+func ChainTipKey(id [32]byte) []byte {
+	return append(ChainTipPrefix(), id[:]...)
+}
+
+// ChainTipPrefix is the prefix of every ChainTipKey.
+func ChainTipPrefix() []byte { return []byte{chainTipPrefix} }
 
 // ChainMetaKey locates a named value that describes the chain.
 func ChainMetaKey(name string) []byte {

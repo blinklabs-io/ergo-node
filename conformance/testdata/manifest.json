@@ -39,6 +39,12 @@
       "requestsSha256": "b708138bdeba408e62fb80cee5f5fd14a72e103d98e39793bb9f4156bf2a0715"
     },
     {
+      "name": "headers.responses.jsonl",
+      "command": "docker run --rm -i ergo-node-oracle < headers.requests.jsonl",
+      "sha256": "6991d5f70a617611d83d0088a9017e8cf0d341417c27279afff28cecbc4247d3",
+      "requestsSha256": "704f9290d5dc4abd5a530781ec8cf378dd357753959fa8c73a3e7e5f21f3a406"
+    },
+    {
       "name": "ledger.responses.jsonl",
       "command": "docker run --rm -i ergo-node-oracle < ledger.requests.jsonl",
       "sha256": "7b6c54e5ab4229c02d254c588a0ca15e3730a13fccab32b506c9742936c26410",
