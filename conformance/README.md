@@ -84,6 +84,7 @@ explains a rejection and is not something to match.
 | `launch` | `network` | The voted parameters before the first block, and every validation rule |
 | `parameters` | `network`, `height`, `forkVote`, `table`, `votes`, `proposed` | The voted parameters of the epoch that starts at `height`, and the rule change that takes effect |
 | `voting` | `network`, `header`, `extension`, and the state before: `epochHeight`, `table`, `votes`, `proposed`, `rules` | The state after the header |
+| `headers` | `network`, optional `checkpoint` and `keepVersions`, and `steps`, which each `append` a serialized header or `invalidate` a known one by its identifier | The rule that each step broke, the best header and its total difficulty after it, and the best chain at the end |
 | `blocks` | `network`, `blocks` from height 1 | State digest and cost after each block, up to the first rejected one |
 
 - `type` is `transaction`, `header`, `blockTransactions`, `extension`,
@@ -107,6 +108,16 @@ explains a rejection and is not something to match.
   the old value, `null` if there was none, or `false` if it failed.
 - Blocks, headers, transactions and boxes in requests use the JSON of the
   reference node's REST API.
+
+`headers` runs the reference node's history with its default checkpoint removed. After
+an invalid block, that history takes the highest remaining header, and the first listed
+of several. This node takes the one with the most total difficulty. The requests avoid
+blocks where the two differ.
+
+`TestMainnetHeaders` in package `chain` validates every mainnet header. It needs them in
+the directory that `ERGO_NODE_MAINNET_HEADERS` names, and is skipped without it. The
+files are named `*.bin` and sort by height. Each serialized header follows its length in
+two big-endian bytes.
 
 `blocks` runs the reference node's history and state checks, including proof of
 work, difficulty and section roots, with its default checkpoint removed. Script

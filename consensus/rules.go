@@ -29,12 +29,25 @@ import (
 // numbers are the reference node's.
 type Rule int16
 
-// The rules that this package checks.
+// The rules that this package checks. Rule 210 is that the parent is not invalid, but
+// the reference node already treats such a parent as unknown.
 const (
+	RuleGenesisParent           Rule = 200
+	RuleGenesisID               Rule = 201
+	RuleGenesisHeight           Rule = 203
+	RuleParent                  Rule = 204
+	RuleTimestampOrder          Rule = 205
+	RuleHeight                  Rule = 206
+	RuleProofOfWork             Rule = 207
+	RuleDifficulty              Rule = 208
+	RuleTooOld                  Rule = 209
+	RuleFutureTimestamp         Rule = 211
 	RuleVotesNumber             Rule = 212
 	RuleVotesDuplicates         Rule = 213
 	RuleVotesContradictory      Rule = 214
 	RuleVotesUnknown            Rule = 215
+	RuleCheckpoint              Rule = 216
+	RuleAlreadyApplied          Rule = 300
 	RuleForkVote                Rule = 407
 	RuleParseParameters         Rule = 408
 	RuleMatchParameters         Rule = 409
@@ -53,6 +66,12 @@ type RuleError struct {
 func (e *RuleError) Error() string { return fmt.Sprintf("rule %d: %v", e.Rule, e.Err) }
 
 func (e *RuleError) Unwrap() error { return e.Err }
+
+// Recoverable reports whether the data can become valid later. A peer that sends data
+// that breaks any other rule misbehaves.
+func (e *RuleError) Recoverable() bool {
+	return e.Rule == RuleParent || e.Rule == RuleFutureTimestamp
+}
 
 func violation(rule Rule, format string, args ...any) error {
 	return &RuleError{Rule: rule, Err: fmt.Errorf(format, args...)}
