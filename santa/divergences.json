@@ -118,5 +118,1255 @@
     "file": "wire/v6/authored/Transaction.tree_read_window.json",
     "entry": "transaction-tree-window-degrade-accept#0",
     "reference": "a script that is read past its declared size is invalid instead of kept unparsed"
+  },
+  {
+    "file": "eval/v5/authored/AND.item_by_item.json",
+    "entry": "AND-tuple-L129-none-v0-a2#436",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v5/authored/AND.item_by_item.json",
+    "entry": "AND-tuple-L129-k0-v0-a2#443",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v5/authored/AND.item_by_item.json",
+    "entry": "AND-tuple-L129-k1-v0-a2#450",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v5/authored/AND.item_by_item.json",
+    "entry": "AND-tuple-L129-k31-v0-a2#457",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v5/authored/AND.item_by_item.json",
+    "entry": "AND-tuple-L129-k32-v0-a2#464",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v5/authored/AND.item_by_item.json",
+    "entry": "AND-tuple-L129-k63-v0-a2#471",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v5/authored/AND.item_by_item.json",
+    "entry": "AND-tuple-L129-k64-v0-a2#478",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v5/authored/AND.item_by_item.json",
+    "entry": "AND-tuple-L129-k128-v0-a2#485",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v5/authored/AND.item_by_item.json",
+    "entry": "AND-tuple-L129-k95-v0-a2#1352",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v5/authored/AND.item_by_item.json",
+    "entry": "AND-tuple-L129-k96-v0-a2#1360",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v5/authored/AND.item_by_item.json",
+    "entry": "AND-tuple-L129-k127-v0-a2#1368",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v5/authored/AND.item_by_item.json",
+    "entry": "AND-tuple-L193-none-v0-a2#1376",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v5/authored/AND.item_by_item.json",
+    "entry": "AND-tuple-L193-k0-v0-a2#1384",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v5/authored/AND.item_by_item.json",
+    "entry": "AND-tuple-L193-k1-v0-a2#1392",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v5/authored/AND.item_by_item.json",
+    "entry": "AND-tuple-L193-k31-v0-a2#1400",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v5/authored/AND.item_by_item.json",
+    "entry": "AND-tuple-L193-k32-v0-a2#1408",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v5/authored/AND.item_by_item.json",
+    "entry": "AND-tuple-L193-k63-v0-a2#1416",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v5/authored/AND.item_by_item.json",
+    "entry": "AND-tuple-L193-k64-v0-a2#1424",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v5/authored/AND.item_by_item.json",
+    "entry": "AND-tuple-L193-k95-v0-a2#1432",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v5/authored/AND.item_by_item.json",
+    "entry": "AND-tuple-L193-k96-v0-a2#1440",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v5/authored/AND.item_by_item.json",
+    "entry": "AND-tuple-L193-k127-v0-a2#1448",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v5/authored/AND.item_by_item.json",
+    "entry": "AND-tuple-L193-k128-v0-a2#1456",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v5/authored/AND.item_by_item.json",
+    "entry": "AND-tuple-L193-k191-v0-a2#1464",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v5/authored/AND.item_by_item.json",
+    "entry": "AND-tuple-L193-k192-v0-a2#1472",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v5/authored/Coll.length_limit_whole_trees.json",
+    "entry": "trees-propBytes-at-inline-v0-a2#6",
+    "reference": "a proposition of size 2046 or more is larger than the limit of 1024"
+  },
+  {
+    "file": "eval/v5/authored/Coll.length_limit_whole_trees.json",
+    "entry": "trees-propBytes-at-seg-v0-a2#16",
+    "reference": "a proposition of size 2046 or more is larger than the limit of 1024"
+  },
+  {
+    "file": "eval/v5/authored/OR.item_by_item.json",
+    "entry": "OR-tuple-L129-none-v0-a2#437",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v5/authored/OR.item_by_item.json",
+    "entry": "OR-tuple-L129-k0-v0-a2#444",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v5/authored/OR.item_by_item.json",
+    "entry": "OR-tuple-L129-k1-v0-a2#451",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v5/authored/OR.item_by_item.json",
+    "entry": "OR-tuple-L129-k31-v0-a2#458",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v5/authored/OR.item_by_item.json",
+    "entry": "OR-tuple-L129-k32-v0-a2#465",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v5/authored/OR.item_by_item.json",
+    "entry": "OR-tuple-L129-k63-v0-a2#472",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v5/authored/OR.item_by_item.json",
+    "entry": "OR-tuple-L129-k64-v0-a2#479",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v5/authored/OR.item_by_item.json",
+    "entry": "OR-tuple-L129-k128-v0-a2#486",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v5/authored/OR.item_by_item.json",
+    "entry": "OR-tuple-L129-k95-v0-a2#1354",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v5/authored/OR.item_by_item.json",
+    "entry": "OR-tuple-L129-k96-v0-a2#1362",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v5/authored/OR.item_by_item.json",
+    "entry": "OR-tuple-L129-k127-v0-a2#1370",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v5/authored/OR.item_by_item.json",
+    "entry": "OR-tuple-L193-none-v0-a2#1378",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v5/authored/OR.item_by_item.json",
+    "entry": "OR-tuple-L193-k0-v0-a2#1386",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v5/authored/OR.item_by_item.json",
+    "entry": "OR-tuple-L193-k1-v0-a2#1394",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v5/authored/OR.item_by_item.json",
+    "entry": "OR-tuple-L193-k31-v0-a2#1402",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v5/authored/OR.item_by_item.json",
+    "entry": "OR-tuple-L193-k32-v0-a2#1410",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v5/authored/OR.item_by_item.json",
+    "entry": "OR-tuple-L193-k63-v0-a2#1418",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v5/authored/OR.item_by_item.json",
+    "entry": "OR-tuple-L193-k64-v0-a2#1426",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v5/authored/OR.item_by_item.json",
+    "entry": "OR-tuple-L193-k95-v0-a2#1434",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v5/authored/OR.item_by_item.json",
+    "entry": "OR-tuple-L193-k96-v0-a2#1442",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v5/authored/OR.item_by_item.json",
+    "entry": "OR-tuple-L193-k127-v0-a2#1450",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v5/authored/OR.item_by_item.json",
+    "entry": "OR-tuple-L193-k128-v0-a2#1458",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v5/authored/OR.item_by_item.json",
+    "entry": "OR-tuple-L193-k191-v0-a2#1466",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v5/authored/OR.item_by_item.json",
+    "entry": "OR-tuple-L193-k192-v0-a2#1474",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v5/authored/SigmaPropBytes.length_limit.json",
+    "entry": "grow-propBytes-node-and-k11-v0-a2#4",
+    "reference": "a proposition of size 2046 or more is larger than the limit of 1024"
+  },
+  {
+    "file": "eval/v5/authored/SigmaPropBytes.length_limit.json",
+    "entry": "grow-propBytes-size-and-k11-v0-a2#5",
+    "reference": "a proposition of size 2046 or more is larger than the limit of 1024"
+  },
+  {
+    "file": "eval/v5/authored/SigmaPropBytes.length_limit.json",
+    "entry": "grow-propBytes-node-and-k12-v0-a2#6",
+    "reference": "a proposition of size 2046 or more is larger than the limit of 1024"
+  },
+  {
+    "file": "eval/v5/authored/SigmaPropBytes.length_limit.json",
+    "entry": "grow-propBytes-size-and-k12-v0-a2#7",
+    "reference": "a proposition of size 2046 or more is larger than the limit of 1024"
+  },
+  {
+    "file": "eval/v5/authored/SigmaPropBytes.length_limit.json",
+    "entry": "grow-propBytes-node-or-k11-v0-a2#16",
+    "reference": "a proposition of size 2046 or more is larger than the limit of 1024"
+  },
+  {
+    "file": "eval/v5/authored/SigmaPropBytes.length_limit.json",
+    "entry": "grow-propBytes-size-or-k11-v0-a2#17",
+    "reference": "a proposition of size 2046 or more is larger than the limit of 1024"
+  },
+  {
+    "file": "eval/v5/authored/SigmaPropBytes.length_limit.json",
+    "entry": "grow-propBytes-node-or-k12-v0-a2#18",
+    "reference": "a proposition of size 2046 or more is larger than the limit of 1024"
+  },
+  {
+    "file": "eval/v5/authored/SigmaPropBytes.length_limit.json",
+    "entry": "grow-propBytes-size-or-k12-v0-a2#19",
+    "reference": "a proposition of size 2046 or more is larger than the limit of 1024"
+  },
+  {
+    "file": "eval/v5/authored/XorOf.item_by_item.json",
+    "entry": "XorOf-tuple-L129-none-v0-a2#75",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v5/authored/XorOf.item_by_item.json",
+    "entry": "XorOf-tuple-L129-k0-v0-a2#77",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v5/authored/XorOf.item_by_item.json",
+    "entry": "XorOf-tuple-L129-k1-v0-a2#79",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v5/authored/XorOf.item_by_item.json",
+    "entry": "XorOf-tuple-L129-k31-v0-a2#81",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v5/authored/XorOf.item_by_item.json",
+    "entry": "XorOf-tuple-L129-k32-v0-a2#83",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v5/authored/XorOf.item_by_item.json",
+    "entry": "XorOf-tuple-L129-k63-v0-a2#85",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v5/authored/XorOf.item_by_item.json",
+    "entry": "XorOf-tuple-L129-k64-v0-a2#87",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v5/authored/XorOf.item_by_item.json",
+    "entry": "XorOf-tuple-L129-k128-v0-a2#89",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v5/authored/XorOf.item_by_item.json",
+    "entry": "XorOf-tuple-L129-k95-v0-a2#1023",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v5/authored/XorOf.item_by_item.json",
+    "entry": "XorOf-tuple-L129-k96-v0-a2#1025",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v5/authored/XorOf.item_by_item.json",
+    "entry": "XorOf-tuple-L129-k127-v0-a2#1027",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v5/authored/XorOf.item_by_item.json",
+    "entry": "XorOf-tuple-L193-none-v0-a2#1029",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v5/authored/XorOf.item_by_item.json",
+    "entry": "XorOf-tuple-L193-k0-v0-a2#1031",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v5/authored/XorOf.item_by_item.json",
+    "entry": "XorOf-tuple-L193-k1-v0-a2#1033",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v5/authored/XorOf.item_by_item.json",
+    "entry": "XorOf-tuple-L193-k31-v0-a2#1035",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v5/authored/XorOf.item_by_item.json",
+    "entry": "XorOf-tuple-L193-k32-v0-a2#1037",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v5/authored/XorOf.item_by_item.json",
+    "entry": "XorOf-tuple-L193-k63-v0-a2#1039",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v5/authored/XorOf.item_by_item.json",
+    "entry": "XorOf-tuple-L193-k64-v0-a2#1041",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v5/authored/XorOf.item_by_item.json",
+    "entry": "XorOf-tuple-L193-k95-v0-a2#1043",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v5/authored/XorOf.item_by_item.json",
+    "entry": "XorOf-tuple-L193-k96-v0-a2#1045",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v5/authored/XorOf.item_by_item.json",
+    "entry": "XorOf-tuple-L193-k127-v0-a2#1047",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v5/authored/XorOf.item_by_item.json",
+    "entry": "XorOf-tuple-L193-k128-v0-a2#1049",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v5/authored/XorOf.item_by_item.json",
+    "entry": "XorOf-tuple-L193-k191-v0-a2#1051",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v5/authored/XorOf.item_by_item.json",
+    "entry": "XorOf-tuple-L193-k192-v0-a2#1053",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v6/authored/AND.item_by_item_v6.json",
+    "entry": "AND-tuple-L129-none-v0-a3#872",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v6/authored/AND.item_by_item_v6.json",
+    "entry": "AND-tuple-L129-none-v3-a3#873",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v6/authored/AND.item_by_item_v6.json",
+    "entry": "AND-tuple-L129-k0-v0-a3#886",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v6/authored/AND.item_by_item_v6.json",
+    "entry": "AND-tuple-L129-k0-v3-a3#887",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v6/authored/AND.item_by_item_v6.json",
+    "entry": "AND-tuple-L129-k1-v0-a3#900",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v6/authored/AND.item_by_item_v6.json",
+    "entry": "AND-tuple-L129-k1-v3-a3#901",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v6/authored/AND.item_by_item_v6.json",
+    "entry": "AND-tuple-L129-k31-v0-a3#914",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v6/authored/AND.item_by_item_v6.json",
+    "entry": "AND-tuple-L129-k31-v3-a3#915",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v6/authored/AND.item_by_item_v6.json",
+    "entry": "AND-tuple-L129-k32-v0-a3#928",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v6/authored/AND.item_by_item_v6.json",
+    "entry": "AND-tuple-L129-k32-v3-a3#929",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v6/authored/AND.item_by_item_v6.json",
+    "entry": "AND-tuple-L129-k63-v0-a3#942",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v6/authored/AND.item_by_item_v6.json",
+    "entry": "AND-tuple-L129-k63-v3-a3#943",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v6/authored/AND.item_by_item_v6.json",
+    "entry": "AND-tuple-L129-k64-v0-a3#956",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v6/authored/AND.item_by_item_v6.json",
+    "entry": "AND-tuple-L129-k64-v3-a3#957",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v6/authored/AND.item_by_item_v6.json",
+    "entry": "AND-tuple-L129-k128-v0-a3#970",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v6/authored/AND.item_by_item_v6.json",
+    "entry": "AND-tuple-L129-k128-v3-a3#971",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v6/authored/AND.item_by_item_v6.json",
+    "entry": "AND-tuple-L129-k95-v0-a3#2857",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v6/authored/AND.item_by_item_v6.json",
+    "entry": "AND-tuple-L129-k95-v3-a3#2858",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v6/authored/AND.item_by_item_v6.json",
+    "entry": "AND-tuple-L129-k96-v0-a3#2873",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v6/authored/AND.item_by_item_v6.json",
+    "entry": "AND-tuple-L129-k96-v3-a3#2874",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v6/authored/AND.item_by_item_v6.json",
+    "entry": "AND-tuple-L129-k127-v0-a3#2889",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v6/authored/AND.item_by_item_v6.json",
+    "entry": "AND-tuple-L129-k127-v3-a3#2890",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v6/authored/AND.item_by_item_v6.json",
+    "entry": "AND-tuple-L193-none-v0-a3#2905",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v6/authored/AND.item_by_item_v6.json",
+    "entry": "AND-tuple-L193-none-v3-a3#2906",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v6/authored/AND.item_by_item_v6.json",
+    "entry": "AND-tuple-L193-k0-v0-a3#2921",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v6/authored/AND.item_by_item_v6.json",
+    "entry": "AND-tuple-L193-k0-v3-a3#2922",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v6/authored/AND.item_by_item_v6.json",
+    "entry": "AND-tuple-L193-k1-v0-a3#2937",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v6/authored/AND.item_by_item_v6.json",
+    "entry": "AND-tuple-L193-k1-v3-a3#2938",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v6/authored/AND.item_by_item_v6.json",
+    "entry": "AND-tuple-L193-k31-v0-a3#2953",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v6/authored/AND.item_by_item_v6.json",
+    "entry": "AND-tuple-L193-k31-v3-a3#2954",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v6/authored/AND.item_by_item_v6.json",
+    "entry": "AND-tuple-L193-k32-v0-a3#2969",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v6/authored/AND.item_by_item_v6.json",
+    "entry": "AND-tuple-L193-k32-v3-a3#2970",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v6/authored/AND.item_by_item_v6.json",
+    "entry": "AND-tuple-L193-k63-v0-a3#2985",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v6/authored/AND.item_by_item_v6.json",
+    "entry": "AND-tuple-L193-k63-v3-a3#2986",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v6/authored/AND.item_by_item_v6.json",
+    "entry": "AND-tuple-L193-k64-v0-a3#3001",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v6/authored/AND.item_by_item_v6.json",
+    "entry": "AND-tuple-L193-k64-v3-a3#3002",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v6/authored/AND.item_by_item_v6.json",
+    "entry": "AND-tuple-L193-k95-v0-a3#3017",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v6/authored/AND.item_by_item_v6.json",
+    "entry": "AND-tuple-L193-k95-v3-a3#3018",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v6/authored/AND.item_by_item_v6.json",
+    "entry": "AND-tuple-L193-k96-v0-a3#3033",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v6/authored/AND.item_by_item_v6.json",
+    "entry": "AND-tuple-L193-k96-v3-a3#3034",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v6/authored/AND.item_by_item_v6.json",
+    "entry": "AND-tuple-L193-k127-v0-a3#3049",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v6/authored/AND.item_by_item_v6.json",
+    "entry": "AND-tuple-L193-k127-v3-a3#3050",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v6/authored/AND.item_by_item_v6.json",
+    "entry": "AND-tuple-L193-k128-v0-a3#3065",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v6/authored/AND.item_by_item_v6.json",
+    "entry": "AND-tuple-L193-k128-v3-a3#3066",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v6/authored/AND.item_by_item_v6.json",
+    "entry": "AND-tuple-L193-k191-v0-a3#3081",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v6/authored/AND.item_by_item_v6.json",
+    "entry": "AND-tuple-L193-k191-v3-a3#3082",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v6/authored/AND.item_by_item_v6.json",
+    "entry": "AND-tuple-L193-k192-v0-a3#3097",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v6/authored/AND.item_by_item_v6.json",
+    "entry": "AND-tuple-L193-k192-v3-a3#3098",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v6/authored/Coll.length_limit_whole_trees_v6.json",
+    "entry": "trees-propBytes-at-inline-v0-a3#14",
+    "reference": "a proposition of size 2046 or more is larger than the limit of 1024"
+  },
+  {
+    "file": "eval/v6/authored/Coll.length_limit_whole_trees_v6.json",
+    "entry": "trees-propBytes-at-inline-v3-a3#15",
+    "reference": "a proposition of size 2046 or more is larger than the limit of 1024"
+  },
+  {
+    "file": "eval/v6/authored/Coll.length_limit_whole_trees_v6.json",
+    "entry": "trees-propBytes-at-seg-v0-a3#36",
+    "reference": "a proposition of size 2046 or more is larger than the limit of 1024"
+  },
+  {
+    "file": "eval/v6/authored/Coll.length_limit_whole_trees_v6.json",
+    "entry": "trees-propBytes-at-seg-v3-a3#37",
+    "reference": "a proposition of size 2046 or more is larger than the limit of 1024"
+  },
+  {
+    "file": "eval/v6/authored/OR.item_by_item_v6.json",
+    "entry": "OR-tuple-L129-none-v0-a3#874",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v6/authored/OR.item_by_item_v6.json",
+    "entry": "OR-tuple-L129-none-v3-a3#875",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v6/authored/OR.item_by_item_v6.json",
+    "entry": "OR-tuple-L129-k0-v0-a3#888",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v6/authored/OR.item_by_item_v6.json",
+    "entry": "OR-tuple-L129-k0-v3-a3#889",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v6/authored/OR.item_by_item_v6.json",
+    "entry": "OR-tuple-L129-k1-v0-a3#902",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v6/authored/OR.item_by_item_v6.json",
+    "entry": "OR-tuple-L129-k1-v3-a3#903",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v6/authored/OR.item_by_item_v6.json",
+    "entry": "OR-tuple-L129-k31-v0-a3#916",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v6/authored/OR.item_by_item_v6.json",
+    "entry": "OR-tuple-L129-k31-v3-a3#917",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v6/authored/OR.item_by_item_v6.json",
+    "entry": "OR-tuple-L129-k32-v0-a3#930",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v6/authored/OR.item_by_item_v6.json",
+    "entry": "OR-tuple-L129-k32-v3-a3#931",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v6/authored/OR.item_by_item_v6.json",
+    "entry": "OR-tuple-L129-k63-v0-a3#944",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v6/authored/OR.item_by_item_v6.json",
+    "entry": "OR-tuple-L129-k63-v3-a3#945",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v6/authored/OR.item_by_item_v6.json",
+    "entry": "OR-tuple-L129-k64-v0-a3#958",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v6/authored/OR.item_by_item_v6.json",
+    "entry": "OR-tuple-L129-k64-v3-a3#959",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v6/authored/OR.item_by_item_v6.json",
+    "entry": "OR-tuple-L129-k128-v0-a3#972",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v6/authored/OR.item_by_item_v6.json",
+    "entry": "OR-tuple-L129-k128-v3-a3#973",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v6/authored/OR.item_by_item_v6.json",
+    "entry": "OR-tuple-L129-k95-v0-a3#2861",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v6/authored/OR.item_by_item_v6.json",
+    "entry": "OR-tuple-L129-k95-v3-a3#2862",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v6/authored/OR.item_by_item_v6.json",
+    "entry": "OR-tuple-L129-k96-v0-a3#2877",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v6/authored/OR.item_by_item_v6.json",
+    "entry": "OR-tuple-L129-k96-v3-a3#2878",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v6/authored/OR.item_by_item_v6.json",
+    "entry": "OR-tuple-L129-k127-v0-a3#2893",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v6/authored/OR.item_by_item_v6.json",
+    "entry": "OR-tuple-L129-k127-v3-a3#2894",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v6/authored/OR.item_by_item_v6.json",
+    "entry": "OR-tuple-L193-none-v0-a3#2909",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v6/authored/OR.item_by_item_v6.json",
+    "entry": "OR-tuple-L193-none-v3-a3#2910",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v6/authored/OR.item_by_item_v6.json",
+    "entry": "OR-tuple-L193-k0-v0-a3#2925",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v6/authored/OR.item_by_item_v6.json",
+    "entry": "OR-tuple-L193-k0-v3-a3#2926",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v6/authored/OR.item_by_item_v6.json",
+    "entry": "OR-tuple-L193-k1-v0-a3#2941",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v6/authored/OR.item_by_item_v6.json",
+    "entry": "OR-tuple-L193-k1-v3-a3#2942",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v6/authored/OR.item_by_item_v6.json",
+    "entry": "OR-tuple-L193-k31-v0-a3#2957",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v6/authored/OR.item_by_item_v6.json",
+    "entry": "OR-tuple-L193-k31-v3-a3#2958",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v6/authored/OR.item_by_item_v6.json",
+    "entry": "OR-tuple-L193-k32-v0-a3#2973",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v6/authored/OR.item_by_item_v6.json",
+    "entry": "OR-tuple-L193-k32-v3-a3#2974",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v6/authored/OR.item_by_item_v6.json",
+    "entry": "OR-tuple-L193-k63-v0-a3#2989",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v6/authored/OR.item_by_item_v6.json",
+    "entry": "OR-tuple-L193-k63-v3-a3#2990",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v6/authored/OR.item_by_item_v6.json",
+    "entry": "OR-tuple-L193-k64-v0-a3#3005",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v6/authored/OR.item_by_item_v6.json",
+    "entry": "OR-tuple-L193-k64-v3-a3#3006",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v6/authored/OR.item_by_item_v6.json",
+    "entry": "OR-tuple-L193-k95-v0-a3#3021",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v6/authored/OR.item_by_item_v6.json",
+    "entry": "OR-tuple-L193-k95-v3-a3#3022",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v6/authored/OR.item_by_item_v6.json",
+    "entry": "OR-tuple-L193-k96-v0-a3#3037",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v6/authored/OR.item_by_item_v6.json",
+    "entry": "OR-tuple-L193-k96-v3-a3#3038",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v6/authored/OR.item_by_item_v6.json",
+    "entry": "OR-tuple-L193-k127-v0-a3#3053",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v6/authored/OR.item_by_item_v6.json",
+    "entry": "OR-tuple-L193-k127-v3-a3#3054",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v6/authored/OR.item_by_item_v6.json",
+    "entry": "OR-tuple-L193-k128-v0-a3#3069",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v6/authored/OR.item_by_item_v6.json",
+    "entry": "OR-tuple-L193-k128-v3-a3#3070",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v6/authored/OR.item_by_item_v6.json",
+    "entry": "OR-tuple-L193-k191-v0-a3#3085",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v6/authored/OR.item_by_item_v6.json",
+    "entry": "OR-tuple-L193-k191-v3-a3#3086",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v6/authored/OR.item_by_item_v6.json",
+    "entry": "OR-tuple-L193-k192-v0-a3#3101",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v6/authored/OR.item_by_item_v6.json",
+    "entry": "OR-tuple-L193-k192-v3-a3#3102",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v6/authored/Self.node_form_tree_span.json",
+    "entry": "size-lies-short-accept#2",
+    "reference": "a script whose declared size is not that of its body is invalid"
+  },
+  {
+    "file": "eval/v6/authored/Self.node_form_tree_span.json",
+    "entry": "size-lies-short-bytes-accept#10",
+    "reference": "a script whose declared size is not that of its body is invalid"
+  },
+  {
+    "file": "eval/v6/authored/Self.node_form_tree_span.json",
+    "entry": "size-lies-long-writable-accept#11",
+    "reference": "a script whose declared size is not that of its body is invalid"
+  },
+  {
+    "file": "eval/v6/authored/Self.node_form_tree_span.json",
+    "entry": "size-lies-long-by-37-writable-accept#12",
+    "reference": "a script whose declared size is not that of its body is invalid"
+  },
+  {
+    "file": "eval/v6/authored/SigmaPropBytes.length_limit_v6.json",
+    "entry": "grow-propBytes-node-and-k11-v0-a3#8",
+    "reference": "a proposition of size 2046 or more is larger than the limit of 1024"
+  },
+  {
+    "file": "eval/v6/authored/SigmaPropBytes.length_limit_v6.json",
+    "entry": "grow-propBytes-node-and-k11-v3-a3#9",
+    "reference": "a proposition of size 2046 or more is larger than the limit of 1024"
+  },
+  {
+    "file": "eval/v6/authored/SigmaPropBytes.length_limit_v6.json",
+    "entry": "grow-propBytes-size-and-k11-v0-a3#10",
+    "reference": "a proposition of size 2046 or more is larger than the limit of 1024"
+  },
+  {
+    "file": "eval/v6/authored/SigmaPropBytes.length_limit_v6.json",
+    "entry": "grow-propBytes-size-and-k11-v3-a3#11",
+    "reference": "a proposition of size 2046 or more is larger than the limit of 1024"
+  },
+  {
+    "file": "eval/v6/authored/SigmaPropBytes.length_limit_v6.json",
+    "entry": "grow-propBytes-node-and-k12-v0-a3#12",
+    "reference": "a proposition of size 2046 or more is larger than the limit of 1024"
+  },
+  {
+    "file": "eval/v6/authored/SigmaPropBytes.length_limit_v6.json",
+    "entry": "grow-propBytes-node-and-k12-v3-a3#13",
+    "reference": "a proposition of size 2046 or more is larger than the limit of 1024"
+  },
+  {
+    "file": "eval/v6/authored/SigmaPropBytes.length_limit_v6.json",
+    "entry": "grow-propBytes-size-and-k12-v0-a3#14",
+    "reference": "a proposition of size 2046 or more is larger than the limit of 1024"
+  },
+  {
+    "file": "eval/v6/authored/SigmaPropBytes.length_limit_v6.json",
+    "entry": "grow-propBytes-size-and-k12-v3-a3#15",
+    "reference": "a proposition of size 2046 or more is larger than the limit of 1024"
+  },
+  {
+    "file": "eval/v6/authored/SigmaPropBytes.length_limit_v6.json",
+    "entry": "grow-propBytes-node-or-k11-v0-a3#32",
+    "reference": "a proposition of size 2046 or more is larger than the limit of 1024"
+  },
+  {
+    "file": "eval/v6/authored/SigmaPropBytes.length_limit_v6.json",
+    "entry": "grow-propBytes-node-or-k11-v3-a3#33",
+    "reference": "a proposition of size 2046 or more is larger than the limit of 1024"
+  },
+  {
+    "file": "eval/v6/authored/SigmaPropBytes.length_limit_v6.json",
+    "entry": "grow-propBytes-size-or-k11-v0-a3#34",
+    "reference": "a proposition of size 2046 or more is larger than the limit of 1024"
+  },
+  {
+    "file": "eval/v6/authored/SigmaPropBytes.length_limit_v6.json",
+    "entry": "grow-propBytes-size-or-k11-v3-a3#35",
+    "reference": "a proposition of size 2046 or more is larger than the limit of 1024"
+  },
+  {
+    "file": "eval/v6/authored/SigmaPropBytes.length_limit_v6.json",
+    "entry": "grow-propBytes-node-or-k12-v0-a3#36",
+    "reference": "a proposition of size 2046 or more is larger than the limit of 1024"
+  },
+  {
+    "file": "eval/v6/authored/SigmaPropBytes.length_limit_v6.json",
+    "entry": "grow-propBytes-node-or-k12-v3-a3#37",
+    "reference": "a proposition of size 2046 or more is larger than the limit of 1024"
+  },
+  {
+    "file": "eval/v6/authored/SigmaPropBytes.length_limit_v6.json",
+    "entry": "grow-propBytes-size-or-k12-v0-a3#38",
+    "reference": "a proposition of size 2046 or more is larger than the limit of 1024"
+  },
+  {
+    "file": "eval/v6/authored/SigmaPropBytes.length_limit_v6.json",
+    "entry": "grow-propBytes-size-or-k12-v3-a3#39",
+    "reference": "a proposition of size 2046 or more is larger than the limit of 1024"
+  },
+  {
+    "file": "eval/v6/authored/XorOf.item_by_item_v6.json",
+    "entry": "XorOf-tuple-L129-none-v0-a3#150",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v6/authored/XorOf.item_by_item_v6.json",
+    "entry": "XorOf-tuple-L129-none-v3-a3#151",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v6/authored/XorOf.item_by_item_v6.json",
+    "entry": "XorOf-tuple-L129-k0-v0-a3#154",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v6/authored/XorOf.item_by_item_v6.json",
+    "entry": "XorOf-tuple-L129-k0-v3-a3#155",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v6/authored/XorOf.item_by_item_v6.json",
+    "entry": "XorOf-tuple-L129-k1-v0-a3#158",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v6/authored/XorOf.item_by_item_v6.json",
+    "entry": "XorOf-tuple-L129-k1-v3-a3#159",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v6/authored/XorOf.item_by_item_v6.json",
+    "entry": "XorOf-tuple-L129-k31-v0-a3#162",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v6/authored/XorOf.item_by_item_v6.json",
+    "entry": "XorOf-tuple-L129-k31-v3-a3#163",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v6/authored/XorOf.item_by_item_v6.json",
+    "entry": "XorOf-tuple-L129-k32-v0-a3#166",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v6/authored/XorOf.item_by_item_v6.json",
+    "entry": "XorOf-tuple-L129-k32-v3-a3#167",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v6/authored/XorOf.item_by_item_v6.json",
+    "entry": "XorOf-tuple-L129-k63-v0-a3#170",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v6/authored/XorOf.item_by_item_v6.json",
+    "entry": "XorOf-tuple-L129-k63-v3-a3#171",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v6/authored/XorOf.item_by_item_v6.json",
+    "entry": "XorOf-tuple-L129-k64-v0-a3#174",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v6/authored/XorOf.item_by_item_v6.json",
+    "entry": "XorOf-tuple-L129-k64-v3-a3#175",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v6/authored/XorOf.item_by_item_v6.json",
+    "entry": "XorOf-tuple-L129-k128-v0-a3#178",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v6/authored/XorOf.item_by_item_v6.json",
+    "entry": "XorOf-tuple-L129-k128-v3-a3#179",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v6/authored/XorOf.item_by_item_v6.json",
+    "entry": "XorOf-tuple-L129-k95-v0-a3#2199",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v6/authored/XorOf.item_by_item_v6.json",
+    "entry": "XorOf-tuple-L129-k95-v3-a3#2200",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v6/authored/XorOf.item_by_item_v6.json",
+    "entry": "XorOf-tuple-L129-k96-v0-a3#2203",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v6/authored/XorOf.item_by_item_v6.json",
+    "entry": "XorOf-tuple-L129-k96-v3-a3#2204",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v6/authored/XorOf.item_by_item_v6.json",
+    "entry": "XorOf-tuple-L129-k127-v0-a3#2207",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v6/authored/XorOf.item_by_item_v6.json",
+    "entry": "XorOf-tuple-L129-k127-v3-a3#2208",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v6/authored/XorOf.item_by_item_v6.json",
+    "entry": "XorOf-tuple-L193-none-v0-a3#2211",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v6/authored/XorOf.item_by_item_v6.json",
+    "entry": "XorOf-tuple-L193-none-v3-a3#2212",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v6/authored/XorOf.item_by_item_v6.json",
+    "entry": "XorOf-tuple-L193-k0-v0-a3#2215",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v6/authored/XorOf.item_by_item_v6.json",
+    "entry": "XorOf-tuple-L193-k0-v3-a3#2216",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v6/authored/XorOf.item_by_item_v6.json",
+    "entry": "XorOf-tuple-L193-k1-v0-a3#2219",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v6/authored/XorOf.item_by_item_v6.json",
+    "entry": "XorOf-tuple-L193-k1-v3-a3#2220",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v6/authored/XorOf.item_by_item_v6.json",
+    "entry": "XorOf-tuple-L193-k31-v0-a3#2223",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v6/authored/XorOf.item_by_item_v6.json",
+    "entry": "XorOf-tuple-L193-k31-v3-a3#2224",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v6/authored/XorOf.item_by_item_v6.json",
+    "entry": "XorOf-tuple-L193-k32-v0-a3#2227",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v6/authored/XorOf.item_by_item_v6.json",
+    "entry": "XorOf-tuple-L193-k32-v3-a3#2228",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v6/authored/XorOf.item_by_item_v6.json",
+    "entry": "XorOf-tuple-L193-k63-v0-a3#2231",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v6/authored/XorOf.item_by_item_v6.json",
+    "entry": "XorOf-tuple-L193-k63-v3-a3#2232",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v6/authored/XorOf.item_by_item_v6.json",
+    "entry": "XorOf-tuple-L193-k64-v0-a3#2235",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v6/authored/XorOf.item_by_item_v6.json",
+    "entry": "XorOf-tuple-L193-k64-v3-a3#2236",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v6/authored/XorOf.item_by_item_v6.json",
+    "entry": "XorOf-tuple-L193-k95-v0-a3#2239",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v6/authored/XorOf.item_by_item_v6.json",
+    "entry": "XorOf-tuple-L193-k95-v3-a3#2240",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v6/authored/XorOf.item_by_item_v6.json",
+    "entry": "XorOf-tuple-L193-k96-v0-a3#2243",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v6/authored/XorOf.item_by_item_v6.json",
+    "entry": "XorOf-tuple-L193-k96-v3-a3#2244",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v6/authored/XorOf.item_by_item_v6.json",
+    "entry": "XorOf-tuple-L193-k127-v0-a3#2247",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v6/authored/XorOf.item_by_item_v6.json",
+    "entry": "XorOf-tuple-L193-k127-v3-a3#2248",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v6/authored/XorOf.item_by_item_v6.json",
+    "entry": "XorOf-tuple-L193-k128-v0-a3#2251",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v6/authored/XorOf.item_by_item_v6.json",
+    "entry": "XorOf-tuple-L193-k128-v3-a3#2252",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v6/authored/XorOf.item_by_item_v6.json",
+    "entry": "XorOf-tuple-L193-k191-v0-a3#2255",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v6/authored/XorOf.item_by_item_v6.json",
+    "entry": "XorOf-tuple-L193-k191-v3-a3#2256",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v6/authored/XorOf.item_by_item_v6.json",
+    "entry": "XorOf-tuple-L193-k192-v0-a3#2259",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
+  },
+  {
+    "file": "eval/v6/authored/XorOf.item_by_item_v6.json",
+    "entry": "XorOf-tuple-L193-k192-v3-a3#2260",
+    "reference": "a tuple type of 129 items is larger than the limit of 128 types"
   }
 ]

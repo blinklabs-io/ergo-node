@@ -196,13 +196,15 @@ func (c *sliceCount) runFile(suite fs.FS, r *rules, f vectorFile, claimsCost boo
 			return nil, fmt.Errorf("missing or repeated entry name %q", name)
 		}
 		var answer map[string]any
-		switch file.Schema {
-		case wireSchema:
+		switch {
+		case file.Schema == wireSchema:
 			answer = answerWire(raw)
-		case chainSchema:
+		case file.Schema == chainSchema:
 			answer = answerChain(raw)
-		case treeSchema:
+		case file.Schema == treeSchema:
 			answer = answerTree(raw)
+		case evalSchemas[file.Schema]:
+			answer = answerEval(raw)
 		default:
 			answer = map[string]any{"error": outcomeNotImplemented}
 		}

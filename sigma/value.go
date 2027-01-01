@@ -32,7 +32,8 @@ const maxPairDepth = 6
 //
 //	Boolean                 bool
 //	Byte, Short, Int, Long  int8, int16, int32, int64
-//	BigInt, UnsignedBigInt  *big.Int
+//	BigInt                  *big.Int
+//	UnsignedBigInt          Unsigned
 //	GroupElement            crypto.Point
 //	SigmaProp               Proposition
 //	AvlTree                 AvlTreeData
@@ -40,15 +41,16 @@ const maxPairDepth = 6
 //	BoxT                    *Box
 //	StringT                 string
 //	Unit                    UnitValue
-//	CollType of Boolean     []bool
-//	CollType of Byte        []byte
-//	any other CollType      []any
+//	CollType                Coll
 //	OptionType              Option
 //	TupleType               Tuple
 type Constant struct {
 	Type  Type
 	Value any
 }
+
+// Unsigned is the value of an UnsignedBigInt.
+type Unsigned struct{ *big.Int }
 
 // UnitValue is the only value of type Unit.
 type UnitValue struct{}
@@ -164,17 +166,13 @@ func (r *Reader) primitive(t Primitive) (any, error) {
 		if len(b) == 0 {
 			return nil, malformed("big integer without bytes")
 		}
-		v := new(big.Int).SetBytes(b)
-		if b[0]&0x80 != 0 {
-			v.Sub(v, new(big.Int).Lsh(big.NewInt(1), uint(8*len(b))))
-		}
-		return v, nil
+		return fromSignedBytes(b), nil
 	case UnsignedBigInt:
 		if !r.version.v3Tree() {
 			break
 		}
 		b, err := r.bigIntBytes()
-		return new(big.Int).SetBytes(b), err
+		return Unsigned{new(big.Int).SetBytes(b)}, err
 	case GroupElement:
 		return crypto.ReadPoint(r.Reader)
 	case SigmaProp:
@@ -285,12 +283,17 @@ func (r *Reader) coll(n int, elem Type) (any, error) {
 	}
 	switch elem {
 	case Boolean:
-		return r.Bits(n)
+		bits, err := r.Bits(n)
+		return Coll{Elem: Boolean, strict: true, bits: bits}, err
 	case Byte:
-		return r.Bytes(n)
+		b, err := r.Bytes(n)
+		return ByteColl(b), err
 	}
-	// Tuples that are not pairs become collections of any type, whatever they hold.
-	if tuple, ok := elem.(TupleType); (!ok || len(tuple.Items) == 2) && !hasRuntimeType(elem) {
+	itemType := elem
+	if tuple, ok := elem.(TupleType); ok && len(tuple.Items) != 2 {
+		// Tuples that are not pairs become collections of any type, whatever they hold.
+		itemType = CollType{Any}
+	} else if !hasRuntimeType(elem) {
 		return nil, malformed("collection of %s", elem)
 	}
 	items := make([]any, 0, min(n, initialCapacity))
@@ -304,7 +307,7 @@ func (r *Reader) coll(n int, elem Type) (any, error) {
 	if pairDepth(elem) > maxPairDepth {
 		return nil, fmt.Errorf("%w: collection of %s", ErrDepth, elem)
 	}
-	return items, nil
+	return Coll{Elem: itemType, strict: isPair(elem), items: items}, nil
 }
 
 // pairDepth returns how deeply pairs are nested in a type. The reference node
@@ -404,7 +407,8 @@ func (w *Writer) primitive(t Primitive, value any) error {
 			w.shortBytes(signedBytes(v))
 			return nil
 		}
-		if t == UnsignedBigInt && w.version.v3Tree() && v.Sign() >= 0 && v.BitLen() <= 8*maxBigIntSize {
+	case Unsigned:
+		if t == UnsignedBigInt && w.version.v3Tree() && fitsUnsigned(v.Int) {
 			w.shortBytes(v.Bytes())
 			return nil
 		}
@@ -467,43 +471,32 @@ func (w *Writer) coll(elem Type, value any) error {
 	if zeroWidth(elem) {
 		return malformed("collection of %s", elem)
 	}
-	var n int
-	switch v := value.(type) {
-	case []bool:
-		n = len(v)
-	case []byte:
-		n = len(v)
-	case []any:
-		n = len(v)
+	c, ok := value.(Coll)
+	if !ok {
+		return wrongValue(CollType{elem}, value)
 	}
+	n := c.Len()
 	if n > math.MaxUint16 {
 		return malformed("collection of %d items", n)
 	}
-	w.Uint16(uint16(n))
-	switch v := value.(type) {
-	case []bool:
-		if elem == Boolean {
-			w.Bits(v)
-			return nil
-		}
-	case []byte:
-		if elem == Byte {
-			w.Bytes(v)
-			return nil
-		}
-	case []any:
-		if elem == Boolean || elem == Byte {
-			break
-		}
-		for _, item := range v {
-			if err := w.Data(elem, item); err != nil {
+	w.Uint16(uint16(n)) //nolint:gosec // checked above
+	switch {
+	case elem == Boolean && c.Elem == Boolean:
+		w.Bits(c.bits)
+	case elem == Byte && c.Elem == Byte:
+		w.Bytes(c.bytes)
+	default:
+		for i := range n {
+			if err := w.Data(elem, c.At(i)); err != nil {
 				return err
 			}
 		}
-		return nil
 	}
-	return wrongValue(CollType{elem}, value)
+	return nil
 }
+
+// fitsUnsigned reports whether v fits in 256 bits without a sign.
+func fitsUnsigned(v *big.Int) bool { return v.Sign() >= 0 && v.BitLen() <= 8*maxBigIntSize }
 
 // fitsBigInt reports whether v fits in 256 bits with a sign.
 func fitsBigInt(v *big.Int) bool {
@@ -511,6 +504,15 @@ func fitsBigInt(v *big.Int) bool {
 		v = new(big.Int).Not(v)
 	}
 	return v.BitLen() < 8*maxBigIntSize
+}
+
+// fromSignedBytes returns the number with a two's complement form of at least one byte.
+func fromSignedBytes(b []byte) *big.Int {
+	v := new(big.Int).SetBytes(b)
+	if b[0]&0x80 != 0 {
+		v.Sub(v, new(big.Int).Lsh(big.NewInt(1), uint(8*len(b))))
+	}
+	return v
 }
 
 // signedBytes returns the shortest two's complement form, which has at least one
