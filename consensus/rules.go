@@ -29,7 +29,7 @@ import (
 // numbers are the reference node's.
 type Rule int16
 
-// The rules that this package checks. Rule 210 is that the parent is not invalid, but
+// The rules that the node checks. Rule 210 is that the parent is not invalid, but
 // the reference node already treats such a parent as unknown.
 const (
 	RuleGenesisParent           Rule = 200
@@ -55,6 +55,9 @@ const (
 	RuleParseValidationSettings Rule = 411
 	RuleMatchValidationSettings Rule = 412
 	RuleMatchParameters60       Rule = 414
+	// Package state reports these two when it applies a block.
+	RuleStateOperation Rule = 500
+	RuleStateDigest    Rule = 501
 )
 
 // RuleError reports a violated rule.

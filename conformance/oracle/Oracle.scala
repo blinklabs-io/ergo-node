@@ -568,6 +568,8 @@ object Oracle extends ApiCodecs {
     val rules = settings.reemission.reemissionRules
     Json.obj(
       "fee" -> tree(settings.monetary.feeProposition),
+      "foundation" -> tree(ErgoTreePredef.foundationScript(settings.monetary)),
+      "genesis" -> ErgoState.genesisBoxes(settings).map(b => encode(ErgoBoxSerializer, b)).asJson,
       "emission" -> tree(ErgoTreePredef.emissionBoxProp(settings.monetary)),
       "payToReemission" -> tree(rules.payToReemission),
       "reemission" -> tree(rules.reemissionBoxProp(settings.monetary))

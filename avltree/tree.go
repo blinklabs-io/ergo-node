@@ -162,7 +162,8 @@ type nodeKind uint8
 const (
 	leafNode nodeKind = iota
 	internalNode
-	// labelNode stands for a part of the tree that a proof leaves out.
+	// labelNode stands for a part of the tree that a proof leaves out, or that a prover
+	// has not loaded.
 	labelNode
 )
 
@@ -181,6 +182,9 @@ type node struct {
 	key         []byte
 	next, value []byte
 	left, right *node
+
+	// nodes has the rest of a labelNode, unless it belongs to a verifier.
+	nodes Nodes
 }
 
 const (
@@ -244,6 +248,9 @@ var (
 )
 
 func asInternal(n *node) (*node, error) {
+	if err := n.load(); err != nil {
+		return nil, err
+	}
 	if n.kind != internalNode {
 		return nil, errShape
 	}
@@ -300,6 +307,9 @@ type modified struct {
 }
 
 func (t *tree) modify(n *node, op *Operation) (modified, error) {
+	if err := n.load(); err != nil {
+		return modified{}, err
+	}
 	switch n.kind {
 	case leafNode:
 		return t.modifyLeaf(n, op)
@@ -473,6 +483,17 @@ func (t *tree) remove(d *deletion, n *node, highest bool) (*node, bool, error) {
 			return nil, false, err
 		}
 	}
+	// Only the children that the cases below look at are needed.
+	if direction >= 0 {
+		if err := n.right.load(); err != nil {
+			return nil, false, err
+		}
+	}
+	if direction <= 0 {
+		if err := n.left.load(); err != nil {
+			return nil, false, err
+		}
+	}
 	switch {
 	case direction < 0 && n.left.kind == leafNode:
 		return nil, false, errShape
@@ -576,6 +597,9 @@ func (t *tree) removeRight(d *deletion, n *node, highest bool) (*node, bool, err
 }
 
 func changeLastLeaf(n *node, next []byte) (*node, error) {
+	if err := n.load(); err != nil {
+		return nil, err
+	}
 	n.visited = true
 	switch n.kind {
 	case leafNode:
@@ -594,6 +618,9 @@ func changeLastLeaf(n *node, next []byte) (*node, error) {
 }
 
 func changeFirstLeaf(n *node, key, value []byte) (*node, error) {
+	if err := n.load(); err != nil {
+		return nil, err
+	}
 	n.visited = true
 	switch n.kind {
 	case leafNode:

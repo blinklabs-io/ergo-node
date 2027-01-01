@@ -87,10 +87,7 @@ func ReadBlockTransactions(r *codec.Reader) (*BlockTransactions, error) {
 	if n == 0 {
 		return nil, malformed("block without transactions")
 	}
-	version := ScriptVersion(b.BlockVersion)
-	if b.HeaderID == testnetException {
-		version = defaultVersion
-	}
+	version := b.scriptVersion()
 	for range n {
 		t, err := ReadTransaction(sigma.ContinueReader(r, version))
 		if err != nil {
@@ -99,6 +96,13 @@ func ReadBlockTransactions(r *codec.Reader) (*BlockTransactions, error) {
 		b.Transactions = append(b.Transactions, t)
 	}
 	return b, nil
+}
+
+func (b *BlockTransactions) scriptVersion() sigma.Version {
+	if b.HeaderID == testnetException {
+		return defaultVersion
+	}
+	return ScriptVersion(b.BlockVersion)
 }
 
 // Write writes the transactions of a block.
