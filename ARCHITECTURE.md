@@ -58,6 +58,12 @@ One writer applies blocks. A block's state changes, the new root digest and the
 chain index commit in a single atomic batch, so a crash leaves either the old
 state or the new one.
 
+Package `state` stores every node of the tree of unspent boxes under its label.
+Applying a block loads the nodes on the way to the boxes that it changes, and only
+the upper levels stay in memory. Each block also stores what undoes it: the nodes
+that it removed and the labels of those that it added. Readers use a `View`, which
+later blocks do not change.
+
 ## Storage
 
 `storage.DB` offers atomic batches, snapshots and ordered scans. The only

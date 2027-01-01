@@ -33,6 +33,8 @@ const SchemaVersion = 1
 //	06 id(32)                  a header that can end a chain, because it has no children or
 //	                           one was found invalid, with an empty value
 //	10 name                    state metadata, such as the state version and digest
+//	11 label(32)               node of the tree of unspent boxes
+//	12 height(4) part(4)       part of what undoes the block at a height; see sections.go
 const (
 	metaPrefix       = 0x00
 	sectionPrefix    = 0x01
@@ -42,6 +44,8 @@ const (
 	chainMetaPrefix  = 0x05
 	chainTipPrefix   = 0x06
 	stateMetaPrefix  = 0x10
+	stateNodePrefix  = 0x11
+	stateUndoPrefix  = 0x12
 )
 
 // SectionKey locates one part of a header or block section, which PutSection and
@@ -90,4 +94,18 @@ func ChainMetaKey(name string) []byte {
 // StateMetaKey locates a named value that describes the state.
 func StateMetaKey(name string) []byte {
 	return append([]byte{stateMetaPrefix}, name...)
+}
+
+// StateNodeKey locates a node of the tree of unspent boxes.
+func StateNodeKey(label [32]byte) []byte {
+	return append([]byte{stateNodePrefix}, label[:]...)
+}
+
+// StateUndoPrefix is the prefix of every key of StateUndo.
+func StateUndoPrefix() []byte { return []byte{stateUndoPrefix} }
+
+// StateUndo locates what undoes the block at a height, which PutParts and GetParts split
+// and join.
+func StateUndo(height uint32) []byte {
+	return binary.BigEndian.AppendUint32(StateUndoPrefix(), height)
 }

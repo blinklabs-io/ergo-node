@@ -5,7 +5,7 @@
     {
       "name": "addresses.responses.jsonl",
       "command": "docker run --rm -i ergo-node-oracle < addresses.requests.jsonl",
-      "sha256": "51753a24bc2c12a25265bb950ee05c53e623f250492d80620b99e4a45b8b2a37",
+      "sha256": "b5b122c813010440c248e104bd2526432bd8c61c2dc78433c42b4e2b6b90193f",
       "requestsSha256": "2c2ade9e3dcc0ee01e26ecf2df082db450645a1b147bfa2b51b88050a512ebdc"
     },
     {

@@ -18,6 +18,7 @@ import (
 	"encoding/binary"
 	"errors"
 	"fmt"
+	"slices"
 )
 
 // A section can be larger than MaxValueSize, so it is stored in parts. The first
@@ -31,6 +32,12 @@ const (
 // PutSection adds a header or block section to a batch, replacing any earlier
 // one. It keeps no reference to data.
 func PutSection(b Batch, typeID byte, id [32]byte, data []byte) {
+	PutParts(b, sectionPrefixOf(typeID, id), data)
+}
+
+// PutParts adds data of any size to a batch, replacing any earlier data with the same
+// prefix. Keys are the prefix and the number of a part. It keeps no reference to data.
+func PutParts(b Batch, prefix, data []byte) {
 	parts := max(1, (len(data)+sectionPartSize-1)/sectionPartSize)
 	for n := range parts {
 		part := data[n*sectionPartSize : min((n+1)*sectionPartSize, len(data))]
@@ -39,25 +46,30 @@ func PutSection(b Batch, typeID byte, id [32]byte, data []byte) {
 			value = make([]byte, 0, sectionHeaderSize+len(part))
 			value = binary.BigEndian.AppendUint32(value, uint32(parts)) //nolint:gosec // 2^32 parts do not fit in memory
 		}
-		b.Put(SectionKey(typeID, id, uint32(n)), append(value, part...)) //nolint:gosec // less than parts
+		b.Put(partKey(prefix, uint32(n)), append(value, part...)) //nolint:gosec // less than parts
 	}
 }
 
 // GetSection returns a stored header or block section, or ErrNotFound.
 func GetSection(s Snapshot, typeID byte, id [32]byte) ([]byte, error) {
-	first, err := s.Get(SectionKey(typeID, id, 0))
+	return GetParts(s, sectionPrefixOf(typeID, id))
+}
+
+// GetParts returns the data that PutParts stored, or ErrNotFound.
+func GetParts(s Snapshot, prefix []byte) ([]byte, error) {
+	first, err := s.Get(partKey(prefix, 0))
 	if err != nil {
 		return nil, err
 	}
 	if len(first) < sectionHeaderSize {
-		return nil, fmt.Errorf("section %d %x: malformed first part", typeID, id)
+		return nil, fmt.Errorf("%x: malformed first part", prefix)
 	}
 	parts := binary.BigEndian.Uint32(first)
 	data := first[sectionHeaderSize:]
 	for n := uint32(1); n < parts; n++ {
-		part, err := s.Get(SectionKey(typeID, id, n))
+		part, err := s.Get(partKey(prefix, n))
 		if errors.Is(err, ErrNotFound) {
-			return nil, fmt.Errorf("section %d %x: part %d of %d is missing", typeID, id, n, parts)
+			return nil, fmt.Errorf("%x: part %d of %d is missing", prefix, n, parts)
 		}
 		if err != nil {
 			return nil, err
@@ -69,7 +81,16 @@ func GetSection(s Snapshot, typeID byte, id [32]byte) ([]byte, error) {
 
 // DeleteSection adds the removal of every part found in s to a batch.
 func DeleteSection(s Snapshot, b Batch, typeID byte, id [32]byte) error {
-	for e, err := range s.Scan(Range{Prefix: sectionPrefixOf(typeID, id)}) {
+	return DeleteAll(s, b, sectionPrefixOf(typeID, id))
+}
+
+func partKey(prefix []byte, n uint32) []byte {
+	return binary.BigEndian.AppendUint32(slices.Clone(prefix), n)
+}
+
+// DeleteAll adds the removal of every key in s with a prefix to a batch.
+func DeleteAll(s Snapshot, b Batch, prefix []byte) error {
+	for e, err := range s.Scan(Range{Prefix: prefix}) {
 		if err != nil {
 			return err
 		}

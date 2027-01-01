@@ -78,7 +78,7 @@ explains a rejection and is not something to match.
 | `tableSize` | `version`, `heights` | The size of the Autolykos table at each height |
 | `nBits` | `decode`, `encode` | Difficulties of compact values, and compact values of difficulties |
 | `difficulty` | `network`, `algorithm`, `epochLength`, `headers` | The difficulty after headers given as height, timestamp and compact difficulty |
-| `contracts` | `network` | The emission, fee and re-emission contracts |
+| `contracts` | `network` | The emission, fee, foundation and re-emission contracts, and the genesis boxes |
 | `address` | `network`, and `address` or `tree` | The address, its type and content, and its script |
 | `avlProve` | `keyLength`, `valueLength`, `operations`, `proveAfter` | The result of each operation on a new tree, and the proof and digest after each operation in `proveAfter` |
 | `avlVerify` | `keyLength`, `valueLength`, `maxOperations`, `maxRemovals`, `digest`, `proof`, `operations` | Whether the proof belongs to the digest, the result of each operation, and the last digest |
@@ -119,6 +119,12 @@ blocks where the two differ.
 the directory that `ERGO_NODE_MAINNET_HEADERS` names, and is skipped without it. The
 files are named `*.bin` and sort by height. Each serialized header follows its length in
 two big-endian bytes.
+
+`TestMainnetState` in package `state` applies mainnet blocks to the genesis state. It
+needs them in the directory that `ERGO_NODE_MAINNET_BLOCKS` names, and is skipped
+without it. The files are named `*.jsonl.gz` and sort by height. Each line is a block
+with its serialized `header` and its transactions as `txs`, which have an `id`, the boxes
+`in` and `data` by their identifiers, and the serialized boxes `out`.
 
 `blocks` runs the reference node's history and state checks, including proof of
 work, difficulty and section roots, with its default checkpoint removed. Script
