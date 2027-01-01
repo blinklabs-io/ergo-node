@@ -760,9 +760,11 @@ func (e *evaluator) byteOperation(op *Operation, env *environment) (any, error) 
 	if err := e.addItems(operationItemCosts[op.Code], len(b)); err != nil {
 		return nil, err
 	}
-	digest := crypto.Blake2b256(b)
+	var digest crypto.Digest
 	if op.Code == CalcSha256 {
 		digest = crypto.SHA256(b)
+	} else {
+		digest = crypto.Blake2b256(b)
 	}
 	return ByteColl(digest[:]), nil
 }
