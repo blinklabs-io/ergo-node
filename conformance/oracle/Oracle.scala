@@ -14,6 +14,7 @@ import org.ergoplatform.http.api.ApiCodecs
 import org.ergoplatform.mining.{AutolykosPowScheme, AutolykosSolution, groupElemToBytes}
 import org.ergoplatform.mining.difficulty.{DifficultyAdjustment, DifficultySerializer}
 import org.ergoplatform.{DataInput, ErgoBox, ErgoHeader, ErgoLikeContext, ErgoLikeTransaction, Input}
+import org.ergoplatform.consensus.ProgressInfo
 import org.ergoplatform.modifiers.{BlockSection, ErgoFullBlock}
 import org.ergoplatform.modifiers.history.{ADProofs, ADProofsSerializer, BlockTransactionsSerializer}
 import org.ergoplatform.modifiers.history.extension.{Extension, ExtensionSerializer}
@@ -23,8 +24,9 @@ import org.ergoplatform.nodeView.ErgoContext
 import org.ergoplatform.nodeView.history.ErgoHistory
 import org.ergoplatform.nodeView.state.{ErgoState, ErgoStateContext, UtxoState, VotingData}
 import org.ergoplatform.sdk.wallet.protocol.context.TransactionContext
-import org.ergoplatform.settings.{Algos, ErgoSettings, ErgoSettingsReader, ErgoValidationSettings, ErgoValidationSettingsUpdate, ErgoValidationSettingsUpdateSerializer, MainnetLaunchParameters, Parameters, ValidationRules}
-import org.ergoplatform.validation.ValidationState
+import org.ergoplatform.settings.{Algos, CheckpointSettings, ErgoSettings, ErgoSettingsReader, ErgoValidationSettings, ErgoValidationSettingsUpdate, ErgoValidationSettingsUpdateSerializer, MainnetLaunchParameters, Parameters, ValidationRules}
+import org.ergoplatform.utils.ScorexEncoder
+import org.ergoplatform.validation.{ModifierError, ParentHeaderNotFoundError, ValidationState}
 import org.ergoplatform.wallet.boxes.ErgoBoxSerializer
 import org.ergoplatform.wallet.interpreter.ErgoInterpreter
 import org.ergoplatform.wallet.protocol.context.InputContext
@@ -33,7 +35,7 @@ import scorex.crypto.authds.{ADDigest, ADKey, ADValue, LeafData, SerializedAdPro
 import scorex.crypto.authds.avltree.batch.{BatchAVLProver, BatchAVLVerifier, Insert, InsertOrUpdate, Lookup, Operation, Remove, RemoveIfExists, Update, UpdateLongBy}
 import scorex.crypto.authds.merkle.serialization.BatchMerkleProofSerializer
 import scorex.crypto.hash.{Blake2b256, CryptographicHash, Digest32, Sha256}
-import scorex.util.ByteArrayBuilder
+import scorex.util.{ByteArrayBuilder, ModifierId}
 import scorex.util.serialization.{Reader, Serializer, VLQByteBufferReader, VLQByteBufferWriter, Writer}
 import sigma.{Coll, Colls, Evaluation, VersionContext}
 import sigma.ast.{DeserializationSigmaBuilder, ErgoTree, EvaluatedValue, JitCost, MethodsContainer, SCollection, SOption, SType, STuple}
@@ -80,6 +82,7 @@ object Oracle extends ApiCodecs {
         case "evaluate"    => attempt(evaluate(request))
         case "transaction" => attempt(transaction(request))
         case "blocks"      => blocks(request)
+        case "headers"     => headers(request)
         case "field"       => fieldArithmetic(request)
         case "proof"       => attempt(proof(request))
         case "hash"        => hash(request)
@@ -809,6 +812,56 @@ object Oracle extends ApiCodecs {
       history.closeStorage()
       state.closeStorage()
     }
+  }
+
+  /**
+    * Adds headers to an empty history, or reports known ones as invalid, and describes the best
+    * chain after each step.
+    */
+  private def headers(request: Json): Json = {
+    val dir = Files.createTempDirectory("oracle")
+    val network = settings(field[String](request, "network"), dir)
+    val checkpoint = request.hcursor.get[Json]("checkpoint").toOption.map { c =>
+      CheckpointSettings(field[Int](c, "height"), ModifierId @@ field[String](c, "id"))
+    }
+    val node = network.nodeSettings.copy(
+      checkpoint = checkpoint,
+      keepVersions = request.hcursor.get[Int]("keepVersions").getOrElse(network.nodeSettings.keepVersions))
+    val history = ErgoHistory.readOrGenerate(network.copy(nodeSettings = node))(null)
+    try {
+      val steps = field[Seq[Json]](request, "steps").map { step =>
+        val error = step.hcursor.get[String]("append").toOption match {
+          case Some(bytes) => history.append(HeaderSerializer.parseBytes(hex(bytes))).failed.toOption
+          case None =>
+            val nothing = ProgressInfo[BlockSection](None, Seq.empty, Seq.empty, Seq.empty)(ScorexEncoder.default)
+            val header = history.typedModifierById[Header](ModifierId @@ field[String](step, "invalidate")).get
+            history.reportModifierIsInvalid(header, nothing).get
+            None
+        }
+        val best = history.bestHeaderIdOpt
+        Json.obj(
+          "rule" -> error.map(headerRule).asJson,
+          "recoverable" -> error.map { case e: ModifierError => !e.isFatal }.asJson,
+          "best" -> best.asJson,
+          "score" -> best.flatMap(id => history.scoreOf(id)).map(_.toString).asJson
+        )
+      }
+      Json.obj(
+        "steps" -> steps.asJson,
+        "chain" -> (1 to history.headersHeight).map(h => history.bestHeaderIdAtHeight(h)).asJson
+      )
+    } finally history.closeStorage()
+  }
+
+  /** The rule that a header breaks. Errors name it only by the start of their message. */
+  private def headerRule(error: Throwable): Short = error match {
+    case _: ParentHeaderNotFoundError => ValidationRules.hdrParent
+    case e: ModifierError =>
+      ((200 to 216).map(_.toShort) :+ ValidationRules.alreadyApplied)
+        .filter(ValidationRules.rulesSpec.contains)
+        .find(id => e.message.startsWith(ValidationRules.errorMessage(id, "", e.modifierId, e.modifierTypeId)))
+        .get
+    case e => throw e
   }
 
   // ---- inputs
