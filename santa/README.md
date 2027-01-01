@@ -19,15 +19,16 @@ santa/santa-run - DIR OUT
 | `wire` | Yes, every kind of object except `Header`, which is answered with `not-implemented` |
 | `chain` | Yes |
 | `authds` | Yes |
-| `eval`, `transaction`, `block`, `nipopow` | No. The runner says so and does not run them. |
+| `eval` | In part. Scripts that call a method or substitute constants are answered with `not-implemented`, so `runner.json` does not declare the tier. The tests grade the rest, with costs. |
+| `transaction`, `block`, `nipopow` | No. The runner says so and does not run them. |
 
-`runner.json` declares the same. The runner cannot enforce a memory or time limit
+`runner.json` declares the others. The runner cannot enforce a memory or time limit
 yet, so it refuses a file that sets one. No file of a supported
 tier does.
 
 ## The committed suite
 
-`suite` holds the supported tiers, the grading rules and the checks for runners at the
+`suite` holds the supported tiers, `eval` without the files that set a limit, the grading rules and the checks for runners at the
 commit in `suite/REVISION`, under the license in `suite/LICENSE`. The tests grade
 the node against it, so CI fails on any answer that is not expected.
 

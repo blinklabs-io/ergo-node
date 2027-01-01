@@ -146,7 +146,7 @@ func scriptHashTree(hash []byte) (*ErgoTree, error) {
 	script := op(OptionGet, &ContextVar{Code: GetVar, ID: scriptHashVariable, Type: CollType{Byte}})
 	digest := op(CalcBlake2b256, script)
 	prefix := op(Slice, digest, Constant{Int, int32(0)}, Constant{Int, int32(scriptHashSize)})
-	matches := op(Eq, prefix, Constant{CollType{Byte}, hash})
+	matches := op(Eq, prefix, Constant{CollType{Byte}, ByteColl(hash)})
 	return assembleTree(op(SigmaAnd,
 		op(BoolToSigmaProp, matches),
 		&ContextVar{Code: DeserializeContext, ID: scriptHashVariable, Type: SigmaProp}))
@@ -191,8 +191,11 @@ func scriptHash(root Expr) ([]byte, bool) {
 	if !ok {
 		return nil, false
 	}
-	content, ok := hash.Value.([]byte)
-	return content, ok
+	content, ok := hash.Value.(Coll)
+	if !ok {
+		return nil, false
+	}
+	return content.Bytes()
 }
 
 func operands(e Expr, code Opcode, n int) ([]Expr, bool) {

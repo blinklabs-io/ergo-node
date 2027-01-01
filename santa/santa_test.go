@@ -22,9 +22,13 @@ import (
 	"encoding/json"
 	"errors"
 	"io"
+	"maps"
 	"os"
 	"path/filepath"
+	"slices"
+	"strconv"
 	"strings"
+	"sync/atomic"
 	"testing"
 	"testing/fstest"
 
@@ -35,6 +39,9 @@ import (
 
 //go:embed suite/suite.tar.gz
 var suiteArchive []byte
+
+//go:embed suite/eval.tar.gz
+var evalArchive []byte
 
 //go:embed divergences.json
 var divergencesJSON []byte
@@ -49,7 +56,12 @@ type divergence struct {
 
 func committedSuite(t *testing.T) fstest.MapFS {
 	t.Helper()
-	z, err := gzip.NewReader(bytes.NewReader(suiteArchive))
+	return unpack(t, suiteArchive)
+}
+
+func unpack(t *testing.T, archive []byte) fstest.MapFS {
+	t.Helper()
+	z, err := gzip.NewReader(bytes.NewReader(archive))
 	require.NoError(t, err)
 	suite := fstest.MapFS{}
 	for r := tar.NewReader(z); ; {
@@ -80,10 +92,81 @@ func noActuals(string, actuals) error { return nil }
 // still diverge, and the reference node must reject the object too.
 func TestSuite(t *testing.T) {
 	t.Parallel()
-	res, err := run(committedSuite(t), runnerScope(t), noActuals)
+	expected := knownDivergences(t, false)
+	notImplemented := checkSuite(t, committedSuite(t), runnerScope(t), expected)
+	assert.Zero(t, notImplemented)
+	for key, found := range expected {
+		assert.True(t, found.Load(), "%s no longer diverges", key)
+	}
+}
+
+// Scripts that call methods or substitute constants are not supported yet. Every
+// other script must have the expected value and cost.
+func TestEvaluation(t *testing.T) {
+	t.Parallel()
+	const parts = 16
+	// unsupported must only go down.
+	const unsupported = 22253
+	rules := committedSuite(t)
+	maps.DeleteFunc(rules, func(name string, _ *fstest.MapFile) bool {
+		return strings.HasPrefix(name, "vectors/") && name != "vectors/grading.json"
+	})
+	var suites [parts]fstest.MapFS
+	for i := range suites {
+		suites[i] = maps.Clone(rules)
+	}
+	vectors := unpack(t, evalArchive)
+	for i, name := range slices.Sorted(maps.Keys(vectors)) {
+		suites[i%parts][name] = vectors[name]
+	}
+	expected := knownDivergences(t, true)
+	var notImplemented atomic.Int64
+	t.Run("parts", func(t *testing.T) {
+		t.Parallel()
+		for i, suite := range suites {
+			t.Run(strconv.Itoa(i), func(t *testing.T) {
+				t.Parallel()
+				s := scope{Version: "v6", Tiers: []string{"eval"}, Cost: true}
+				notImplemented.Add(int64(checkSuite(t, suite, s, expected)))
+			})
+		}
+	})
+	t.Cleanup(func() {
+		assert.EqualValues(t, unsupported, notImplemented.Load())
+		for key, found := range expected {
+			assert.True(t, found.Load(), "%s no longer diverges", key)
+		}
+	})
+}
+
+// checkSuite fails for every answer that is neither the expected one nor a known
+// divergence, which it marks as found. It returns how many were not implemented.
+func checkSuite(t *testing.T, suite fstest.MapFS, s scope, divergences map[string]*atomic.Bool) int {
+	t.Helper()
+	res, err := run(suite, s, noActuals)
 	require.NoError(t, err)
 	require.NotNil(t, res)
+	for _, slice := range res.Slices {
+		for _, f := range slice.Red {
+			if f.Dim == outcomeNotImplemented {
+				continue
+			}
+			key := f.File + " " + f.Entry
+			found := divergences[key]
+			if !assert.NotNil(t, found, "%s: %s, expected %s, got %s", key, f.Dim, f.Expected, f.Got) {
+				continue
+			}
+			assert.True(t, strings.HasPrefix(f.Got, outcomeErrored), "%s: got %s", key, f.Got)
+			found.Store(true)
+		}
+	}
+	return res.Totals.NotImplemented
+}
 
+// knownDivergences returns the listed vectors with scripts to run, or the others. The
+// reference node must reject each of them.
+func knownDivergences(t *testing.T, eval bool) map[string]*atomic.Bool {
+	t.Helper()
 	var divergences []divergence
 	require.NoError(t, decodeStrict(divergencesJSON, &divergences))
 	responses, err := conformance.Responses[struct {
@@ -96,24 +179,17 @@ func TestSuite(t *testing.T) {
 		rejected[r.Name] = r.Error != nil
 	}
 
-	expected := map[string]bool{}
+	assert.Len(t, divergences, len(responses))
+	expected := map[string]*atomic.Bool{}
 	for _, d := range divergences {
 		name := d.File + " " + d.Entry
-		expected[name] = true
+		if strings.HasPrefix(d.File, "eval/") == eval {
+			expected[name] = new(atomic.Bool)
+		}
 		assert.NotEmpty(t, d.Reference, name)
 		assert.True(t, rejected[name], "%s: the reference node does not reject this", name)
 	}
-	assert.Len(t, expected, len(responses))
-	for name, slice := range res.Slices {
-		assert.Zero(t, slice.NotImplemented, name)
-		for _, f := range slice.Red {
-			key := f.File + " " + f.Entry
-			assert.True(t, expected[key], "%s: %s, expected %s, got %s", key, f.Dim, f.Expected, f.Got)
-			assert.True(t, strings.HasPrefix(f.Got, outcomeErrored), "%s: got %s", key, f.Got)
-			delete(expected, key)
-		}
-	}
-	assert.Empty(t, expected, "these vectors no longer diverge")
+	return expected
 }
 
 func TestUnknownSchemaIsNotImplemented(t *testing.T) {

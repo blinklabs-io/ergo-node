@@ -13,6 +13,7 @@ import org.ergoplatform.{ErgoAddressEncoder, ErgoBox, ErgoTreePredef, Version}
 import org.ergoplatform.http.api.ApiCodecs
 import org.ergoplatform.mining.{AutolykosPowScheme, AutolykosSolution, groupElemToBytes}
 import org.ergoplatform.mining.difficulty.{DifficultyAdjustment, DifficultySerializer}
+import org.ergoplatform.{DataInput, ErgoBox, ErgoHeader, ErgoLikeContext, ErgoLikeTransaction, Input}
 import org.ergoplatform.modifiers.{BlockSection, ErgoFullBlock}
 import org.ergoplatform.modifiers.history.{ADProofs, ADProofsSerializer, BlockTransactionsSerializer}
 import org.ergoplatform.modifiers.history.extension.{Extension, ExtensionSerializer}
@@ -34,13 +35,15 @@ import scorex.crypto.authds.merkle.serialization.BatchMerkleProofSerializer
 import scorex.crypto.hash.{Blake2b256, CryptographicHash, Digest32, Sha256}
 import scorex.util.ByteArrayBuilder
 import scorex.util.serialization.{Reader, Serializer, VLQByteBufferReader, VLQByteBufferWriter, Writer}
-import sigma.VersionContext
-import sigma.ast.{DeserializationSigmaBuilder, ErgoTree, MethodsContainer, SType}
+import sigma.{Coll, Colls, Evaluation, VersionContext}
+import sigma.ast.{DeserializationSigmaBuilder, ErgoTree, EvaluatedValue, JitCost, MethodsContainer, SCollection, SOption, SType, STuple}
 import sigma.crypto.CryptoFacade
-import sigma.data.SigmaBoolean
+import sigma.data.{AvlTreeData, CAvlTree, CBigInt, CBox, CGroupElement, CHeader, CSigmaProp, CUnsignedBigInt, SigmaBoolean}
+import sigma.interpreter.{ContextExtension, ProverResult}
 import sigma.serialization.{ConstantSerializer, ErgoTreeSerializer, GroupElementSerializer, SigmaSerializer, ValueSerializer}
 import sigmastate.crypto.{GF2_192, GF2_192_Poly}
-import sigmastate.interpreter.Interpreter
+import sigmastate.eval.CPreHeader
+import sigmastate.interpreter.{CErgoTreeEvaluator, CostAccumulator, Interpreter}
 
 import scala.collection.JavaConverters._
 import scala.util.{Failure, Success, Try}
@@ -74,6 +77,7 @@ object Oracle extends ApiCodecs {
         case "group"       => attempt(group(request))
         case "parse"       => attempt(parseObject(request))
         case "script"      => attempt(script(request))
+        case "evaluate"    => attempt(evaluate(request))
         case "transaction" => attempt(transaction(request))
         case "blocks"      => blocks(request)
         case "field"       => fieldArithmetic(request)
@@ -611,6 +615,131 @@ object Oracle extends ApiCodecs {
       )
     }
     reduction.deepMerge(Json.obj("verified" -> verified.asJson, "cost" -> cost.asJson))
+  }
+
+  /**
+    * Evaluates a script of any type. Without "inputs", the context spends a box that holds the script
+    * and the values in "registers", and everything that the request leaves out is empty or zero.
+    */
+  private def evaluate(request: Json): Json = {
+    val activated = field[Int](request, "scriptVersion").toByte
+    val bytes = hex(field[String](request, "tree"))
+    val tree = anyTree(bytes)
+    def optional[T: Decoder](name: String): Option[T] = orThrow(request.hcursor.get[Option[T]](name))
+    def value(encoded: String): EvaluatedValue[_ <: SType] =
+      VersionContext.withVersions(activated, activated) {
+        SigmaSerializer.startReader(hex(encoded)).getValue().asInstanceOf[EvaluatedValue[_ <: SType]]
+      }
+    def extension(values: Map[String, String]): ContextExtension =
+      ContextExtension(values.map { case (id, encoded) => id.toInt.toByte -> value(encoded) })
+    def boxes(name: String): Option[IndexedSeq[ErgoBox]] = optional[Seq[String]](name)
+      .map(_.map(box => ErgoBox.sigmaSerializer.parse(SigmaSerializer.startReader(hex(box)))).toIndexedSeq)
+
+    lazy val spent = {
+      // A node keeps a script that it cannot use as bytes.
+      val held = Try(ErgoTreeSerializer.DefaultSerializer.deserializeErgoTree(bytes)).toOption
+        .filter(_.root.isLeft).getOrElse(tree)
+      val registers = optional[Seq[String]]("registers").getOrElse(Nil).zipWithIndex
+        .map { case (encoded, i) => ErgoBox.nonMandatoryRegisters(i) -> value(encoded) }
+      new ErgoBox(1000000L, held, Colls.emptyColl, registers.toMap, scorex.util.bytesToId(new Array[Byte](32)), 0, 0)
+    }
+    val headers = optional[Seq[String]]("headers").getOrElse(Nil)
+      .map(h => ErgoHeader.sigmaSerializer.parse(SigmaSerializer.startReader(hex(h))))
+    val preHeader = optional[Json]("preHeader").fold(
+      CPreHeader(
+        (activated + 1).toByte, Colls.fromArray(new Array[Byte](32)), 3L, 0L, 0,
+        CGroupElement(sigma.crypto.CryptoConstants.dlogGroup.generator),
+        Colls.fromArray(new Array[Byte](3)))
+    ) { p =>
+      CPreHeader(
+        field[Int](p, "version").toByte, Colls.fromArray(hex(field[String](p, "parentId"))),
+        field[Long](p, "timestamp"), field[Long](p, "nBits"), field[Int](p, "height"),
+        CGroupElement(GroupElementSerializer.parse(SigmaSerializer.startReader(hex(field[String](p, "minerPk"))))),
+        Colls.fromArray(hex(field[String](p, "votes"))))
+    }
+    val inputs = boxes("inputs").getOrElse(IndexedSeq(spent))
+    val dataInputs = boxes("dataInputs").getOrElse(IndexedSeq.empty)
+    val extensions = optional[Seq[Map[String, String]]]("extensions").getOrElse(Nil).map(extension)
+    val self = optional[Int]("self").getOrElse(0)
+    val context = new ErgoLikeContext(
+      lastBlockUtxoRoot = headers.headOption.fold(AvlTreeData.dummy) { h =>
+        AvlTreeData.dummy.copy(digest = Colls.fromArray(h.stateRoot))
+      },
+      headers = Colls.fromArray(headers.map(h => new CHeader(h): sigma.Header).toArray),
+      preHeader = preHeader,
+      dataBoxes = dataInputs,
+      boxesToSpend = inputs,
+      spendingTransaction = new ErgoLikeTransaction(
+        // SANTA gives variables to more inputs than there are boxes.
+        inputs.indices.union(extensions.indices).distinct.map { i =>
+          Input(inputs(math.min(i, inputs.length - 1)).id,
+            new ProverResult(Array.emptyByteArray, extensions.lift(i).getOrElse(ContextExtension.empty)))
+        },
+        dataInputs.map(b => DataInput(b.id)),
+        boxes("outputs").getOrElse(IndexedSeq.empty)),
+      selfIndex = self,
+      extension = optional[Map[String, String]]("extension").map(extension)
+        .orElse(extensions.lift(self)).getOrElse(ContextExtension.empty),
+      validationSettings = org.ergoplatform.validation.ValidationRules.currentSettings,
+      costLimit = optional[Long]("costLimit").getOrElse(1000000L),
+      initCost = 0L,
+      activatedScriptVersion = activated
+    ).withErgoTreeVersion(tree.version)
+
+    VersionContext.withVersions(activated, tree.version) {
+      val cost = new CostAccumulator(JitCost(0), Some(JitCost.fromBlockCost(context.costLimit.toInt)))
+      val inline = tree.isConstantSegregation && tree.hasDeserialize
+      val (result, _) = try CErgoTreeEvaluator.eval(
+        context.toSigmaContext(), cost, tree.constants, tree.toProposition(replaceConstants = inline),
+        CErgoTreeEvaluator.DefaultEvalSettings)
+      catch { case e: StackOverflowError => throw new IllegalStateException("stack overflow", e) }
+      Json.obj("value" -> encodeValue(result), "cost" -> cost.totalCost.value.asJson)
+    }
+  }
+
+  /** Reads a script whose result can have any type, which the node only allows in its own tests. */
+  private def anyTree(bytes: Array[Byte]): ErgoTree = {
+    val read = ErgoTreeSerializer.DefaultSerializer.getClass.getMethods
+      .find(m => m.getName == "deserializeErgoTree" && m.getParameterCount == 3).get
+    try read.invoke(ErgoTreeSerializer.DefaultSerializer, SigmaSerializer.startReader(bytes),
+      Int.box(SigmaSerializer.MaxPropositionSize), Boolean.box(false)).asInstanceOf[ErgoTree]
+    catch { case e: java.lang.reflect.InvocationTargetException => throw e.getCause }
+  }
+
+  /** Encodes the result of a script as the SANTA suite does. */
+  private def encodeValue(value: Any): Json = {
+    def scalar(kind: String, v: Json): Json = Json.obj("kind" -> kind.asJson, "value" -> v)
+    def bytes(kind: String, key: String, v: Array[Byte]): Json =
+      Json.obj("kind" -> kind.asJson, key -> Algos.encode(v).asJson)
+    value match {
+      case v: Boolean         => scalar("Boolean", v.asJson)
+      case v: Byte            => scalar("Byte", v.toInt.asJson)
+      case v: Short           => scalar("Short", v.toInt.asJson)
+      case v: Int             => scalar("Int", v.asJson)
+      case v: Long            => scalar("Long", v.toString.asJson)
+      case v: CBigInt         => scalar("BigInt", v.wrappedValue.toString.asJson)
+      case v: CUnsignedBigInt => scalar("UnsignedBigInt", v.wrappedValue.toString.asJson)
+      case v: CGroupElement   => bytes("GroupElement", "bytes_hex", v.getEncoded.toArray)
+      case v: CSigmaProp      => bytes("SigmaProp", "raw_hex", SigmaBoolean.serializer.toBytes(v.sigmaTree))
+      case v: CBox            => bytes("Box", "bytes_hex", v.ebox.bytes)
+      case v: CHeader         => bytes("Header", "bytes_hex", v.ergoHeader.bytes)
+      case v: CAvlTree        => bytes("AvlTree", "bytes_hex", AvlTreeData.serializer.toBytes(v.treeData))
+      case v: Coll[_] =>
+        Json.obj(
+          "kind" -> "Coll".asJson,
+          "elem" -> encodeTypeName(Evaluation.rtypeToSType(v.tItem)),
+          "items" -> v.toArray.toSeq.map(encodeValue).asJson)
+      case (a, b)    => Json.obj("kind" -> "Tuple".asJson, "items" -> Seq(encodeValue(a), encodeValue(b)).asJson)
+      case v: Option[_] => scalar("Option", v.fold(Json.Null)(encodeValue))
+      case v         => Json.obj("kind" -> "Opaque".asJson)
+    }
+  }
+
+  private def encodeTypeName(tpe: SType): Json = tpe match {
+    case t: STuple         => Json.obj("tag" -> "STuple".asJson, "items" -> t.items.map(encodeTypeName).asJson)
+    case t: SCollection[_] => Json.obj("tag" -> "SColl".asJson, "elem" -> encodeTypeName(t.elemType))
+    case t: SOption[_]     => Json.obj("tag" -> "SOption".asJson, "elem" -> encodeTypeName(t.elemType))
+    case t                 => Json.obj("tag" -> ("S" + t.toString.stripPrefix("S").stripSuffix("$")).asJson)
   }
 
   private def transaction(request: Json): Json = {

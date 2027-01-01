@@ -32,8 +32,8 @@ implemented; the table fixes where each responsibility belongs.
 - Foundation, script and ledger packages do no I/O. They import nothing from the
   state, services or program layers.
 - `sigma` does not import `ledger`. A script constant can hold a box or a header,
-  so `sigma` defines both. Scripts read the transaction through an interface that
-  `sigma` declares.
+  so `sigma` defines both. Scripts read the transaction and the chain through a
+  `Context` of its own types, which the caller fills.
 - `consensus` decides whether data is valid. `state` and `chain` ask it before
   applying anything and contain no validation rules of their own.
 - `network` and `api` do not import each other.

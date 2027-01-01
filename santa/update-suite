@@ -8,6 +8,8 @@ trap 'rm -rf "$new"' EXIT
 git rev-parse HEAD >"$new/REVISION"
 git show HEAD:LICENSE >"$new/LICENSE"
 git archive --format=tar --output="$new/suite.tar" HEAD vectors/wire vectors/chain vectors/authds vectors/grading.json oracle
-gzip -n9 "$new/suite.tar"
+git archive --format=tar --output="$new/eval.tar" HEAD vectors/eval \
+	':(exclude)vectors/eval/*/*/Global.serialize_shared_nested_bounded_*'
+gzip -n9 "$new/suite.tar" "$new/eval.tar"
 chmod 644 "$new"/*
-mv "$new/suite.tar.gz" "$new/LICENSE" "$new/REVISION" "$suite"
+mv "$new/suite.tar.gz" "$new/eval.tar.gz" "$new/LICENSE" "$new/REVISION" "$suite"
