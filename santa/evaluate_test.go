@@ -105,3 +105,20 @@ func TestReferenceEvaluations(t *testing.T) {
 	}
 	assert.NotZero(t, accepted)
 }
+
+// The suite numbers variables 0 to 255, and the reference node stores them as signed
+// bytes.
+func TestBindingVariableIDs(t *testing.T) {
+	t.Parallel()
+	value := json.RawMessage(`{"kind":"Value","bytes_hex":"1100"}`)
+	for key, want := range map[string]int8{"0": 0, "127": 127, "128": -128, "200": -56, "255": -1} {
+		x, err := bindings{key: value}.decode(1)
+		require.NoError(t, err, key)
+		require.Len(t, x, 1, key)
+		assert.Equal(t, want, x[0].ID, key)
+	}
+	for _, key := range []string{"256", "-1", "+1", "", "a"} {
+		_, err := bindings{key: value}.decode(1)
+		assert.Error(t, err, "%q", key)
+	}
+}

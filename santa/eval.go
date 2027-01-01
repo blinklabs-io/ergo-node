@@ -19,6 +19,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"math"
 	"math/big"
 	"strconv"
 
@@ -300,15 +301,23 @@ func decodePreHeader(s string) (*sigma.PreHeaderData, error) {
 func (b bindings) decode(activated byte) (sigma.ContextExtension, error) {
 	var x sigma.ContextExtension
 	for key, raw := range b {
-		id, err := strconv.ParseUint(key, 10, 8)
+		n, err := strconv.ParseUint(key, 10, 8)
 		if err != nil {
 			return nil, err
+		}
+		// The suite numbers variables 0 to 255 and the node stores them as signed bytes.
+		id := int16(n)
+		if id > math.MaxInt8 {
+			id -= math.MaxUint8 + 1
+		}
+		if id < math.MinInt8 || id > math.MaxInt8 {
+			return nil, fmt.Errorf("variable %s", key)
 		}
 		value, err := decodeBinding(raw, activated)
 		if err != nil {
 			return nil, err
 		}
-		x = append(x, sigma.ContextVariable{ID: int8(id), Value: value}) //nolint:gosec // signed in the reference node
+		x = append(x, sigma.ContextVariable{ID: int8(id), Value: value})
 	}
 	return x, nil
 }
