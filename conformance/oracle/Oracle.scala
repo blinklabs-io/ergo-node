@@ -77,7 +77,7 @@ object Oracle extends ApiCodecs {
         case "transaction" => attempt(transaction(request))
         case "blocks"      => blocks(request)
         case "field"       => fieldArithmetic(request)
-        case "proof"       => proof(request)
+        case "proof"       => attempt(proof(request))
         case "hash"        => hash(request)
         case "merkle"      => merkle(request)
         case "merkleProof" => attempt(merkleProof(request))

@@ -158,6 +158,9 @@ func (s *step) divide() {
 			c.challenge = s.challenge
 		}
 	case Or:
+		if len(s.children) == 0 {
+			return
+		}
 		// Any child can be the one that follows if all are simulated.
 		free := s.children[len(s.children)-1]
 		for _, c := range s.children {
