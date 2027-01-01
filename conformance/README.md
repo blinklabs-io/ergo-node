@@ -115,7 +115,9 @@ of several. This node takes the one with the most total difficulty. The requests
 blocks where the two differ.
 
 `TestMainnetHeaders` in package `chain` validates every mainnet header. It needs them in
-the directory that `ERGO_NODE_MAINNET_HEADERS` names, and is skipped without it.
+the directory that `ERGO_NODE_MAINNET_HEADERS` names, and is skipped without it. The
+files are named `*.bin` and sort by height. Each serialized header follows its length in
+two big-endian bytes.
 
 `blocks` runs the reference node's history and state checks, including proof of
 work, difficulty and section roots, with its default checkpoint removed. Script

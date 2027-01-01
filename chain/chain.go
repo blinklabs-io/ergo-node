@@ -122,7 +122,8 @@ func New(db storage.DB, o Options) *Chain {
 	return c
 }
 
-// Append validates headers and adds them, each after its parent. It stops at the first
+// Append validates headers and adds them, each after its parent. The headers must come
+// from ledger.ReadHeader, which derives their identifiers. It stops at the first
 // header that it rejects, and returns how many it added before that one. A
 // consensus.RuleError says why a header is rejected. After any other error, no header
 // was added.
