@@ -1,3 +1,4 @@
+import java.io.PrintStream
 import java.math.BigInteger
 import java.nio.ByteBuffer
 import java.nio.file.{Files, Path}
@@ -21,7 +22,7 @@ import org.ergoplatform.nodeView.ErgoContext
 import org.ergoplatform.nodeView.history.ErgoHistory
 import org.ergoplatform.nodeView.state.{ErgoState, ErgoStateContext, UtxoState, VotingData}
 import org.ergoplatform.sdk.wallet.protocol.context.TransactionContext
-import org.ergoplatform.settings.{Algos, ErgoSettings, ErgoSettingsReader, ErgoValidationSettings, ErgoValidationSettingsUpdate, ErgoValidationSettingsUpdateSerializer, Parameters, ValidationRules}
+import org.ergoplatform.settings.{Algos, ErgoSettings, ErgoSettingsReader, ErgoValidationSettings, ErgoValidationSettingsUpdate, ErgoValidationSettingsUpdateSerializer, MainnetLaunchParameters, Parameters, ValidationRules}
 import org.ergoplatform.validation.ValidationState
 import org.ergoplatform.wallet.boxes.ErgoBoxSerializer
 import org.ergoplatform.wallet.interpreter.ErgoInterpreter
@@ -38,6 +39,8 @@ import sigma.ast.{DeserializationSigmaBuilder, ErgoTree, MethodsContainer, SType
 import sigma.crypto.CryptoFacade
 import sigma.data.SigmaBoolean
 import sigma.serialization.{ConstantSerializer, ErgoTreeSerializer, GroupElementSerializer, SigmaSerializer, ValueSerializer}
+import sigmastate.crypto.{GF2_192, GF2_192_Poly}
+import sigmastate.interpreter.Interpreter
 
 import scala.collection.JavaConverters._
 import scala.util.{Failure, Success, Try}
@@ -56,6 +59,12 @@ object Oracle extends ApiCodecs {
 
   def main(args: Array[String]): Unit = {
     silenceLogs()
+    // Standard output carries the responses, and the interpreter prints to it.
+    val responses = Console.out
+    Console.withOut(Console.err)(answer(responses))
+  }
+
+  private def answer(responses: PrintStream): Unit =
     scala.io.Source.stdin.getLines().filter(_.trim.nonEmpty).foreach { line =>
       val request = orThrow(parse(line))
       val name = field[String](request, "name")
@@ -67,6 +76,8 @@ object Oracle extends ApiCodecs {
         case "script"      => attempt(script(request))
         case "transaction" => attempt(transaction(request))
         case "blocks"      => blocks(request)
+        case "field"       => fieldArithmetic(request)
+        case "proof"       => attempt(proof(request))
         case "hash"        => hash(request)
         case "merkle"      => merkle(request)
         case "merkleProof" => attempt(merkleProof(request))
@@ -85,9 +96,8 @@ object Oracle extends ApiCodecs {
         case "voting"      => attempt(voting(request))
         case op            => throw new IllegalArgumentException(s"$name: unknown op $op")
       }
-      println(result.deepMerge(Json.obj("name" -> name.asJson)).noSpaces)
+      responses.println(result.deepMerge(Json.obj("name" -> name.asJson)).noSpaces)
     }
-  }
 
   // The node logs to stdout, which carries the responses.
   private def silenceLogs(): Unit =
@@ -740,6 +750,31 @@ object Oracle extends ApiCodecs {
     // Reading settings applies the configured log level.
     silenceLogs()
     result
+  }
+
+  /** Arithmetic in the binary field of challenges. */
+  private def fieldArithmetic(request: Json): Json = {
+    val coefficients = hex(field[String](request, "coefficients"))
+    val a = new GF2_192(hex(field[String](request, "a")))
+    val b = new GF2_192(hex(field[String](request, "b")))
+    val product, inverse = new GF2_192
+    GF2_192.mul(product, a, b)
+    GF2_192.invert(inverse, a)
+    val polynomial = GF2_192_Poly.fromByteArray(a.toByteArray, coefficients)
+    Json.obj(
+      "product" -> Algos.encode(product.toByteArray).asJson,
+      "inverse" -> Algos.encode(inverse.toByteArray).asJson,
+      "values" -> field[Seq[Int]](request, "at").map(x => Algos.encode(polynomial.evaluate(x.toByte).toByteArray)).asJson
+    )
+  }
+
+  /** Verifies a proof of a proposition, which is what a script reduces to. */
+  private def proof(request: Json): Json = {
+    val proposition = SigmaBoolean.serializer.fromBytes(hex(field[String](request, "proposition")))
+    val interpreter = ErgoInterpreter(MainnetLaunchParameters)
+    val valid = interpreter.verifySignature(
+      proposition, hex(field[String](request, "message")), hex(field[String](request, "proof")))(null)
+    Json.obj("valid" -> valid.asJson, "cost" -> Interpreter.estimateCryptoVerifyCost(proposition).value.asJson)
   }
 
   private def attempt(result: => Json): Json =

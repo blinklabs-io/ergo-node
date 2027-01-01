@@ -9,7 +9,7 @@ implemented; the table fixes where each responsibility belongs.
 |---|---|---|
 | Foundation | `params` | Consensus and network parameters of each network |
 | | `codec` | Variable-length integers, bounded readers and writers |
-| | `crypto` | Hashes, Merkle trees, group elements, Autolykos proof of work |
+| | `crypto` | Hashes, Merkle trees, group elements, the binary field of challenges, Autolykos proof of work |
 | | `avltree` | Authenticated AVL+ tree, its proofs and digests |
 | Scripts | `sigma` | Types, values, ErgoTree, addresses, boxes, headers, evaluation, costs, sigma protocols |
 | Ledger | `ledger` | Transactions, block sections and their identifiers |
