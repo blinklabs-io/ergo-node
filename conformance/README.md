@@ -72,7 +72,7 @@ explains a rejection and is not something to match.
 | `parse` | `type`, `bytes`, `scriptVersion`, and optional `treeVersion` | The object serialized again, its `id` where it has one, the `witnessId` of a transaction, and how many bytes were left unread |
 | `methods` | `scriptVersion`, `treeVersion` | Every type with methods and every method that a script can call, with its signature |
 | `script` | A spend and `input`, the index to evaluate | Whether the input verifies and its total cost, and the reduced proposition with the cost of reduction where the script can be reduced |
-| `evaluate` | `tree`, `scriptVersion`, optional `costLimit`, and the context: `registers` and `extension` of a box that holds the script, or `inputs`, `self`, `dataInputs`, `outputs`, `headers`, `preHeader` and `extensions` | The value of a script of any type, and its cost in tenths of a unit of block cost |
+| `evaluate` | `tree`, `scriptVersion`, optional `costLimit`, and the context: the `registers` of a box that holds the script, or `inputs` and `self`, the variables of the input in `extension`, or those of every input in `extensions`, and `dataInputs`, `outputs`, `headers` and `preHeader` | The value of a script of any type, and its cost in tenths of a unit of block cost |
 | `transaction` | A spend | Validation cost, and the binary form of everything in the request |
 | `pow` | `header` | Whether the proof of work is valid, and the values that it is derived from |
 | `tableSize` | `version`, `heights` | The size of the Autolykos table at each height |
@@ -107,7 +107,7 @@ explains a rejection and is not something to match.
 - A tree operation is its name, its key, and its value or added number. Its result is
   the old value, `null` if there was none, or `false` if it failed.
 - Blocks, headers, transactions and boxes in requests use the JSON of the
-  reference node's REST API.
+  reference node's REST API, except in `evaluate`, where they are serialized.
 
 `blocks` runs the reference node's history and state checks, including proof of
 work, difficulty and section roots, with its default checkpoint removed. Script

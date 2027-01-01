@@ -29,9 +29,10 @@ var ErrCost = errors.New("cost limit exceeded")
 // meter adds up the cost of a script.
 type meter struct{ total, limit int64 }
 
-// newMeter returns a meter for a limit in units of block cost.
+// newMeter returns a meter for a limit in units of block cost. A negative limit is the
+// same as zero.
 func newMeter(limit int64) meter {
-	return meter{limit: min(limit, math.MaxInt32/costScale) * costScale}
+	return meter{limit: max(0, min(limit, math.MaxInt32/costScale)) * costScale}
 }
 
 func (m *meter) add(cost int64) error {

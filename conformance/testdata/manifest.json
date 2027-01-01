@@ -29,8 +29,8 @@
     {
       "name": "evaluate.responses.jsonl",
       "command": "docker run --rm -i ergo-node-oracle < evaluate.requests.jsonl",
-      "sha256": "0ac361920c9ca9ecd7f97b8e8019332bed430a85dc1b17bf9c3bd344a2d28c3e",
-      "requestsSha256": "90859f63dbb55f5247bd3a9ab9bdaf69b8eac28463df7d95caf6cdfc0fe48f6a"
+      "sha256": "b84ac63b8c4a7ea3bb2720970b24df4ed4467c1cb697b87f9b6659667c394dc5",
+      "requestsSha256": "69f4ea2bd69404b45c447ae650e32b1a59a4ee789103732e511f4d9226914d3e"
     },
     {
       "name": "group.responses.jsonl",

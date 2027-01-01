@@ -105,7 +105,7 @@ func TestSuite(t *testing.T) {
 func TestEvaluation(t *testing.T) {
 	t.Parallel()
 	const parts = 16
-	// unsupported must only go down.
+	// unsupported is exact, so that a change that supports more scripts lowers it.
 	const unsupported = 22253
 	rules := committedSuite(t)
 	maps.DeleteFunc(rules, func(name string, _ *fstest.MapFile) bool {

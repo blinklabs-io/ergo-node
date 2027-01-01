@@ -30,7 +30,8 @@ type Context struct {
 	Extension       ContextExtension
 	InputExtensions []ContextExtension
 	// Headers holds the latest headers, starting with the parent of the block.
-	Headers   []*Header
+	Headers []*Header
+	// PreHeader is required.
 	PreHeader *PreHeaderData
 	// StateRoot is the state after the parent of the block.
 	StateRoot AvlTreeData

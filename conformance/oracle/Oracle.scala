@@ -687,7 +687,7 @@ object Oracle extends ApiCodecs {
     ).withErgoTreeVersion(tree.version)
 
     VersionContext.withVersions(activated, tree.version) {
-      val cost = new CostAccumulator(JitCost(0), Some(JitCost.fromBlockCost(context.costLimit.toInt)))
+      val cost = new CostAccumulator(JitCost(0), Some(JitCost.fromBlockCost(Math.toIntExact(context.costLimit))))
       val inline = tree.isConstantSegregation && tree.hasDeserialize
       val (result, _) = try CErgoTreeEvaluator.eval(
         context.toSigmaContext(), cost, tree.constants, tree.toProposition(replaceConstants = inline),

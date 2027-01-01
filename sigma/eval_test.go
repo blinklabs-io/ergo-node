@@ -15,6 +15,7 @@
 package sigma
 
 import (
+	"math"
 	"testing"
 
 	"github.com/blinklabs-io/ergo-node/crypto"
@@ -71,8 +72,10 @@ func TestCostLimit(t *testing.T) {
 	assert.Equal(t, int32(3), value)
 	assert.Positive(t, cost)
 
-	_, _, err = evaluate(sum, 2, 1)
-	require.Error(t, err)
+	for _, limit := range []int64{1, 0, -1, math.MinInt64, math.MinInt64 + 1} {
+		_, _, err = evaluate(sum, 2, limit)
+		require.ErrorIs(t, err, ErrCost, "limit %d", limit)
+	}
 	_, same, err := evaluate(sum, 2, cost/10+1)
 	require.NoError(t, err)
 	assert.Equal(t, cost, same)

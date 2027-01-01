@@ -46,7 +46,7 @@ type evaluator struct {
 
 // Evaluate runs the script and returns its result and its cost in units of a tenth
 // of a unit of block cost. The limit is in units of block cost. Activated is the
-// script version that miners have activated.
+// script version that miners have activated. The context is required.
 func (t *ErgoTree) Evaluate(c *Context, activated byte, limit int64) (any, int64, error) {
 	if t.Root == nil {
 		return nil, 0, malformed("script is not parsed: %v", t.Violation)

@@ -32,7 +32,7 @@ type evaluateRequest struct {
 	Version   byte              `json:"scriptVersion"`
 	Extension map[string]string `json:"extension"`
 	Registers []string          `json:"registers"`
-	CostLimit int64             `json:"costLimit"`
+	CostLimit *int64            `json:"costLimit"`
 }
 
 func (q *evaluateRequest) run() (any, int64, error) {
@@ -60,8 +60,8 @@ func (q *evaluateRequest) run() (any, int64, error) {
 		return nil, 0, err
 	}
 	limit := int64(evalCostLimit)
-	if q.CostLimit != 0 {
-		limit = q.CostLimit
+	if q.CostLimit != nil {
+		limit = *q.CostLimit
 	}
 	value, cost, err := tree.Evaluate(c, q.Version, limit)
 	if err != nil {
@@ -71,7 +71,7 @@ func (q *evaluateRequest) run() (any, int64, error) {
 	return encoded, cost, err
 }
 
-// The scripts combine operations at random. Some have operands of a wrong type, which
+// Most scripts combine operations at random. Some have operands of a wrong type, which
 // the reference node does not always reject.
 func TestReferenceEvaluations(t *testing.T) {
 	t.Parallel()
